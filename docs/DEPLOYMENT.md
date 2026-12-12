@@ -1,10 +1,31 @@
-# Local deployment and recovery
+# Judge distribution, local deployment and recovery
 
 The supported installation serves the studio and companion from one IPv4 loopback process. This is the deployment used in testing. No hosted URL or cloud account is required.
 
+## Browser-only Judge Mode
+
+**Prepared locally. No hosted application has been published.** After building, double-click `release/StateLens-Judge.html` in a modern desktop browser. The single file includes the synthetic device, saved evidence, recognition code and live controls. A judge receiving this file needs no installation or network connection. Open it in a browser, since a repository text viewer will show source.
+
+From a clean checkout run the following on the build machine. Chrome and the Playwright WebKit and Firefox builds are needed for the optional browser matrix. Set WEBKIT_PATH and FIREFOX_PATH for custom executable locations.
+
+```sh
+npm ci
+npm run build:public
+npm run test:public
+```
+
+The build writes `site/index.html`, `site/_headers` and the identical portable HTML under release. It uses an explicit module list, inert participant hooks and no publisher or database module. The page calls the real renderer, crop reader, classifier, event builder, log rule and optical bench. **Read browser API** uses `window.stateLens.events(1)` to return copies of this tab's synthetic events, newest first. At most 100 are returned. The studio version offers the separate loopback HTTP path. No device storage, camera, external notification or sponsor call is needed. Restart tour drops session data.
+
+### Static host configuration after explicit approval
+
+1. Build the reviewed Git SHA in a clean checkout with Node 24.2+ and npm using `npm ci && npm run build:public`. Leave environment secrets empty and disable automatic deployment. Use `site` as the only publish directory. Never upload the project root, personal exports, release directory, Node server or local environment.
+2. Serve index.html over HTTPS with UTF-8 HTML and the headers generated in `site/_headers`. If the host ignores that file, apply the same headers manually. The hash binds the script to this exact build. Disable HTML rewriting, analytics or script injection. The document also carries a restrictive meta policy. Keep this origin separate from studio data.
+3. Verify the approved URL signed out on phone and desktop. Check the received permissions and CSP headers, use Red → Covered → Teach → Record blue → Connect → Read browser API → Measure → Dial → Evidence, run checks, download JSON and restart. Check developer tools for failed requests. No secondary network calls are expected. Roll back by restoring the previously verified index and matching headers together.
+4. Only add a hosted URL to Devpost after these checks. The GitHub source repository and a local loopback link are not hosted demos. Publication requires separate approval. No workflow in this repository deploys automatically.
+
 ## Source checkout
 
-Install Node 24.2+ and npm. Open a terminal in the StateLens checkout. Run `npm ci` followed by `npm start`. Open http://127.0.0.1:4317 and leave the terminal running. Stop with Ctrl-C. If the port is in use, choose another with `PORT=4321 npm start`. Use the same port when returning to stored data. After installation the runtime works without internet. The optional signed receiver and sponsor experiments require connectivity.
+Install Node 24.2+ and npm. Open a terminal in the StateLens checkout. Run `npm ci` followed by `npm start`. Open http://127.0.0.1:4317 and leave the terminal running. Stop with Ctrl-C. If the port is in use, choose another with `PORT=4321 npm start`. Use the same port when returning to stored data. After installation the runtime works without internet. Signed delivery requires an approved destination. Adaption is disabled.
 
 ## Portable runtime
 
@@ -24,11 +45,11 @@ Open http://127.0.0.1:4317. Choose Judge Mode for a temporary session. Choose Tr
 
 ## Private source snapshots
 
-The local release directory also contains statelens-phase3-source.tgz and its SHA-256 file. The prior statelens-phase2-source.tgz is retained for the comparative harness. This is a private snapshot of the AI-assisted source, documentation and generated fixtures before participant engineering. Its inactive participant hooks are intentional. To verify it in the release directory, run `shasum -a 256 -c statelens-phase3-source.tgz.sha256`. Extract into a fresh directory and follow the source checkout commands. It excludes Git internals and cannot establish version history. Keep working in the actual checkout.
+The local release directory retains statelens-phase3-source.tgz and its SHA-256 file for baseline reproduction. The prior statelens-phase2-source.tgz is retained for the comparative harness. This is a private snapshot of the AI-assisted source, documentation and generated fixtures before participant engineering. Its inactive participant hooks are intentional. To verify it in the release directory, run `shasum -a 256 -c statelens-phase3-source.tgz.sha256`. Extract into a fresh directory and follow the source checkout commands. It excludes Git internals and cannot establish version history. Keep working in the actual checkout.
 
 ## Release boundary
 
-There is no public deployment. Do not expose the loopback writer to a LAN, a public port, or a public proxy. Public hosting needs HTTPS, separate per-user authorization for ingestion and reads, persistent tenant isolation, explicit retention and revocation, platform testing, and approval. Build a separate browser-only demo if judges need unauthenticated access. The local bundle supports reproducible judging without that infrastructure.
+There is no public deployment. Do not expose the loopback writer to a LAN, a public port, or a public proxy. Public hosting needs HTTPS, separate per-user authorization for ingestion and reads, persistent tenant isolation, explicit retention and revocation, platform testing, and approval. Only the isolated static Judge Mode above is prepared for anonymous viewing.
 
 ## Troubleshooting
 
@@ -43,4 +64,4 @@ There is no public deployment. Do not expose the loopback writer to a LAN, a pub
 | No tone or speech | Test the rule with a direct click. Check browser permissions, installed voices and system output. Retain a visual or logged alert |
 | Sponsor tooling unavailable | Keep using the local app. The optional Python CLI and external model server are isolated from monitoring |
 
-The full suite ran in Chrome on macOS. WebKit and Firefox received a narrow synthetic smoke test. No browser permission bypass is required for normal use. Mobile viewport checks do not establish physical phone compatibility. The release bundle needs Node installed. The source tree is required for development, sponsor tooling, the full test suite and building participant changes.
+The full suite ran in Chrome on macOS. WebKit and Firefox received synthetic studio smoke tests and browser-only tour checks. No browser permission bypass is required for normal use. Mobile viewport checks do not establish physical phone compatibility. The local studio runtime needs Node installed. The source tree is required for development, sponsor tooling, the full test suite and building participant changes.

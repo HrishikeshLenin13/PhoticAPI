@@ -1,3 +1,4 @@
+import { standalone, savedEvidence } from "./environment.js";
 import { el, put, show, esc, select, input } from "./ui.js";
 import type { Device, Region } from "./types.js";
 import { display, drawGraph } from "./views.js";
@@ -13,8 +14,10 @@ const tour = [
     "Try the API",
   ],
   [
-    "From a light to a local event",
-    "Warning triggers a log rule with a five-second cooldown. Select Share & read local API to fetch this session’s event from the local server.",
+    standalone ? "From a light to a browser event" : "From a light to a local event",
+    standalone
+      ? "Warning triggers a log rule with a five-second cooldown. Select Read browser API for a live event. The full studio also supports HTTP and streaming."
+      : "Warning triggers a log rule with a five-second cooldown. Select Share & read local API to fetch this session’s event from the local server.",
     "Read numbers",
   ],
   [
@@ -80,9 +83,7 @@ export async function proof(d: Device) {
   drawGraph(d, d.regions[0].id, true, false, "jEdges");
   put("jMetrics", "Reading saved results…");
   try {
-    const response = await fetch("/evidence", { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) throw Error();
-    const data = await response.json();
+    const data = await savedEvidence();
     if (data.source !== "synthetic") throw Error();
     const { classification: replay } = data.phase4;
     const { classification: c, groups } = data.light.phase4;
@@ -108,12 +109,17 @@ export async function proof(d: Device) {
 }
 export function resetGuide() {
   (el("jJson") as HTMLDetailsElement).open = false;
-  put("jStatus", "Only the synthetic events and region metadata will be shared.");
+  put(
+    "jStatus",
+    standalone
+      ? "In this tab only · no server connection"
+      : "Only the synthetic events and region metadata will be shared.",
+  );
   input("jAngle").value = "0";
   put("jValue", "0°");
   show("jResponse", false);
   put("jResponse", "");
   show("jStop", false);
   input("jRead").disabled = false;
-  put("jRead", "Share & read local API");
+  put("jRead", standalone ? "Read browser API" : "Share & read local API");
 }

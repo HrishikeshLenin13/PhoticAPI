@@ -27,7 +27,9 @@
     "stress": "npm run build && node tools/stress.mjs",
     "compare": "npm run build && node tools/compare.mjs",
     "bench:light": "npm run build && node tools/light.mjs",
-    "verify:personal": "npm run build && node --test tests/participant.test.mjs && playwright test tutorial.spec.mjs"
+    "verify:personal": "npm run build && node --test tests/participant.test.mjs && playwright test tutorial.spec.mjs",
+    "build:public": "npm run build && node tools/public.mjs",
+    "test:public": "npm run build:public && node tools/public-test.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

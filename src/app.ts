@@ -1,3 +1,4 @@
+import { standalone, savedEvidence } from "./environment.js";
 import { tutorial } from "./tutorial.js";
 import { field } from "./field.js";
 import { guide, indicators, present, proof, resetGuide } from "./judge.js";
@@ -47,7 +48,8 @@ const observations = new Map<string, Observation>(),
   confirmed = new Map<string, Decision>(),
   clock = new RuleClock();
 const peers = new Map<string, Observation>();
-const channel = "BroadcastChannel" in window ? new BroadcastChannel("statelens-local") : null;
+const channel =
+  !standalone && "BroadcastChannel" in window ? new BroadcastChannel("statelens-local") : null;
 function fleet() {
   const current = [...peers.values()].filter((o) => Date.now() - Date.parse(o.timestamp) < 3000);
   el("fleet").innerHTML = current.length
@@ -357,7 +359,7 @@ el("dispatchForm").onsubmit = (e) => e.preventDefault();
 const dispatchKey = () =>
   /^[0-9a-f]{40}$/.test(input("dispatchKey").value) ? input("dispatchKey").value : "";
 function startSharing(events: Observation[] = []) {
-  if (sharing) return;
+  if (sharing || standalone) return;
   sharing = true;
   put("share", "Disable sharing");
   publisher = new Publisher(
@@ -505,7 +507,7 @@ function tab(id: string) {
 async function route() {
   exit();
   const generation = routing;
-  const [page, id] = location.hash.slice(1).split("/");
+  const [page, id] = standalone ? ["judge"] : location.hash.slice(1).split("/");
   if (page === "device" && id) {
     const finish = await exclusive(id).catch(() => null);
     if (generation !== routing) {
@@ -768,6 +770,14 @@ click("jStop", () => {
 });
 click("jRead", async () => {
   if (!judging || currentStep !== 2) return;
+  if (standalone) {
+    const [event] = browserApi.events(1);
+    if (!event) return put("jStatus", "Waiting for an observation. Try again.");
+    put("jStatus", "window.stateLens.events(1) · browser only");
+    put("jResponse", JSON.stringify(event, null, 2));
+    show("jResponse");
+    return;
+  }
   if (!sharing) startSharing(d.events.slice(0, 8).reverse());
   const pub = publisher;
   if (!pub) return;
@@ -827,6 +837,7 @@ function lost() {
   toast("Source disconnected. Reconnect to resume.");
 }
 async function connect(kind: Source, file?: File) {
+  if (standalone && kind !== "synthetic") return;
   disconnect();
   pending = true;
   input("disconnect").disabled = false;
@@ -1924,30 +1935,57 @@ el("ruleList").onclick = (e) => {
   rules();
   void persist();
 };
-void fetch("/capabilities")
-  .then(async (resp) => {
-    if (resp.ok && (await resp.json()).webhook) {
-      show("dispatch");
-      select("action").add(new Option("Signed webhook", "webhook"));
-      put(
-        "webStatus",
-        "Use the per-launch webhook dispatch token from the local server terminal. Enable sharing and confirm the automation. Disabling sharing clears this token.",
-      );
-    } else
-      put(
-        "webStatus",
-        "Off. Configure a fixed HTTPS endpoint and signing key on the companion server. See docs/API.md.",
-      );
-  })
-  .catch(() => put("webStatus", "Local server unavailable."));
-try {
-  devices = await loadProfiles();
-} catch {
-  toast("Local storage unavailable. Enable IndexedDB.");
+const browserApi = Object.freeze({
+  events(limit = 1) {
+    if (!standalone || !judging || !Number.isSafeInteger(limit) || limit <= 0) return [];
+    return structuredClone(
+      d.events.filter((e) => e.source === "synthetic").slice(0, Math.min(100, limit)),
+    );
+  },
+});
+async function boot() {
+  if (standalone) {
+    Object.defineProperty(window, "stateLens", { value: browserApi });
+    for (const a of document.querySelectorAll<HTMLAnchorElement>(".brand,.judgeTitle a")) {
+      a.href = "#judge";
+      a.onclick = (e) => {
+        e.preventDefault();
+        void route();
+      };
+    }
+    const link = document.querySelector<HTMLAnchorElement>("#jReport a")!;
+    link.onclick = async (e) => {
+      e.preventDefault();
+      download("StateLens-evidence.json", await savedEvidence());
+    };
+  } else {
+    void fetch("/capabilities")
+      .then(async (resp) => {
+        if (resp.ok && (await resp.json()).webhook) {
+          show("dispatch");
+          select("action").add(new Option("Signed webhook", "webhook"));
+          put(
+            "webStatus",
+            "Use the per-launch webhook dispatch token from the local server terminal. Enable sharing and confirm the automation. Disabling sharing clears this token.",
+          );
+        } else
+          put(
+            "webStatus",
+            "Off. Configure a fixed HTTPS endpoint and signing key on the companion server. See docs/API.md.",
+          );
+      })
+      .catch(() => put("webStatus", "Local server unavailable."));
+    try {
+      devices = await loadProfiles();
+    } catch {
+      toast("Local storage unavailable. Enable IndexedDB.");
+    }
+  }
+  window.addEventListener("hashchange", route);
+  void route();
+  requestAnimationFrame(frame);
 }
-window.addEventListener("hashchange", route);
-route();
-requestAnimationFrame(frame);
+void boot();
 setInterval(() => {
   if (sharing) sync([]);
 }, 8000);
