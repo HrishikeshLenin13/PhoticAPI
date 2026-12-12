@@ -4,27 +4,27 @@ import { display, drawGraph } from "./views.js";
 const tour = [
   [
     "What if your instrument has no API?",
-    "StateLens learns what a light means from examples. Switch to Red to log a warning, or cover the light to see an unknown. Drag a box to sample a different area.",
+    "Select Red to turn a light into a logged warning. Try Covered to see when the reader says Unknown.",
     "Teach a color",
   ],
   [
     "Teach it what blue means",
-    "Blue starts unrecognized. Name it, record three steady seconds and switch colors to test the new example. Fit region restores the LED crop.",
+    "Blue starts as Unknown. Record three seconds as Standby or edit the label below. Switch to Green and back to test it.",
     "Try the API",
   ],
   [
     "From a light to a local event",
-    "A log rule fires when the LED reads Warning, with a five-second cooldown. Share this synthetic feed with the local companion and fetch the latest event. No external actions.",
+    "Warning triggers a log rule with a five-second cooldown. Select Share & read local API to fetch this session’s event from the local server.",
     "Read numbers",
   ],
   [
     "Read the instrument scale",
-    "The digits change every two seconds. Select Dial and move the angle to test a calibrated red needle. Both readers use pixels inside the box.",
+    "Watch the last digit change. Select Dial and move the angle to compare the needle with the reading.",
     "See evidence",
   ],
   [
     "What the prototype can prove",
-    "Compare the saved synthetic run with a fresh browser check. The graph below uses a separate fixture until confirmed transitions are available.",
+    "Compare the new light test with the original set. Run a fresh optical check in this browser. The graph uses separate sample events.",
     "Back to start",
   ],
 ];
@@ -84,13 +84,21 @@ export async function proof(d: Device) {
     if (!response.ok) throw Error();
     const data = await response.json();
     if (data.source !== "synthetic") throw Error();
-    const { classification: c, digits, dials } = data.phase3;
+    const { classification: replay } = data.phase4;
+    const { classification: c, groups } = data.light.phase4;
+    const baseline = data.light.phase3;
     const pct = (n: number) => (100 * n).toFixed(2) + "%";
     el("jMetrics").innerHTML = [
-      [pct(c.accuracy), "Accuracy · " + c.count + " crops"],
-      [c.macroF1.toFixed(3), "Macro F1 · 5 classes"],
-      [digits.correct + " / " + digits.total, "Exact numerical readings"],
-      [dials.withinOneUnit + " / " + dials.total, "Dial within one unit"],
+      [
+        pct(c.accuracy),
+        "Fresh · " + c.count + " crops, up from " + pct(baseline.classification.accuracy),
+      ],
+      [baseline.groups.dim.correct + " → " + groups.dim.correct, "Dim matches out of " + groups.dim.n],
+      [pct(c.unknownRejection), "Unknown rejection · 4800 crops"],
+      [
+        Math.round(replay.accuracy * replay.count) + " / " + replay.count,
+        "Original set · " + pct(replay.accuracy) + " correct",
+      ],
     ]
       .map(([v, k]) => "<div><strong>" + esc(v) + "</strong><span>" + esc(k) + "</span></div>")
       .join("");

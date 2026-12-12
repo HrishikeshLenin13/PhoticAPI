@@ -448,3 +448,43 @@ body.judging:has(#studio:not([hidden])) header .bar:after {
     height: 40px;
   }
 }
+#monitor,
+#jNext,
+#record {
+  transition: none;
+}
+#jLive {
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 48%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.judging #jConsole .between {
+  gap: 8px;
+}
+.judging .reading > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.judging #examples .item {
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.judging #examples .item > div {
+  min-width: 0;
+}
+.judging #result {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 610px) {
+  #jNext,
+  #jPatterns button {
+    min-height: 44px;
+  }
+  #jConsole strong {
+    font-size: 13px;
+  }
+}

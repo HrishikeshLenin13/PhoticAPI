@@ -199,7 +199,7 @@
           Enable local sharing in the studio to receive structured observations over HTTP and server-sent
           events. Frames stay in your browser.
         </p>
-        <pre>curl -N -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4317/stream</pre>
+        <pre tabindex="0">curl -N -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4317/stream</pre>
         <a class="btn" href="#devices">Open workspace <i data-icon="arrow"></i></a>
       </section>
     </main>
@@ -230,7 +230,7 @@
     <main id="studio" class="wrap" hidden>
       <div id="judging" hidden>
         <div class="between judgeTitle">
-          <div><strong>Judge Mode</strong><span>Synthetic · temporary session</span></div>
+          <div><strong>Judge Mode</strong><span>Synthetic · 45-second tour</span></div>
           <a href="#devices" class="btn">Exit to studio <i data-icon="diagonal"></i></a>
         </div>
         <nav id="tour" aria-label="Judge walkthrough">
@@ -315,7 +315,7 @@
             <div class="judgeOnly" id="jConsole">
               <div class="between">
                 <strong id="jInstrument">Bench power supply</strong
-                ><span class="tiny">Synthetic input</span>
+                ><span class="tiny" id="jLive" aria-hidden="true">Sampling…</span>
               </div>
               <div id="jPatterns" aria-label="Control the synthetic input" role="group">
                 <button data-pattern="0">Green</button><button data-pattern="1">Red</button>
@@ -470,7 +470,7 @@
               <div class="reading">
                 <canvas width="32" height="32" id="crop" aria-label="Selected region"></canvas>
                 <div>
-                  <strong id="result">Waiting</strong>
+                  <strong id="result" aria-live="polite" aria-atomic="true">Waiting</strong>
                   <div id="reason"></div>
                   <div id="channels" class="tiny"></div>
                 </div>
@@ -852,14 +852,14 @@
       <section hidden id="lab" class="panel">
         <div class="card pad judgeOnly" id="jReport">
           <div class="between">
-            <h3>Independent stress fixtures</h3>
-            <a class="btn" href="/evidence" download="STRESS.json">Download JSON</a>
+            <h3>How well does it generalize?</h3>
+            <a class="btn" href="/evidence" download="StateLens-evidence.json">Download JSON</a>
           </div>
           <div id="jMetrics" role="status"></div>
           <p>
-            Saved synthetic runs on three seeds. Each crop has one of four learned colors or an unknown
-            target. Every classification miss was a dim signal. Similarity is a distance score, never a
-            probability.
+            The fresh set uses 48 randomized palettes. The reader missed 304 dim signals and accepted 79
+            unfamiliar crops. The original set was reused during development. All measurements here are
+            synthetic. Similarity is a distance score.
           </p>
           <h3>Limits of this build</h3>
           <p>
@@ -922,7 +922,7 @@
           server copy.
         </p>
         <button id="share">Enable sharing</button>
-        <pre id="commands"></pre>
+        <pre id="commands" tabindex="0" aria-label="Local API commands"></pre>
         <div class="actions">
           <button id="schema">Event schema</button><button id="profile">Export profile</button>
         </div>
@@ -936,7 +936,7 @@
             Set STATELENS_TOKEN in your local MCP client's environment to match the server. Point its
             stdio command at this checkout.
           </p>
-          <pre>node /absolute/path/to/StateLens/tools/mcp.mjs</pre>
+          <pre tabindex="0">node /absolute/path/to/StateLens/tools/mcp.mjs</pre>
           <p>
             List devices, inspect their twins and schemas, or retrieve observations, readings and recent
             events. Only shared devices are available.
@@ -958,7 +958,7 @@
           </form>
         </details>
         <h3>Latest payload</h3>
-        <pre id="payload"></pre>
+        <pre id="payload" tabindex="0" aria-label="Latest event payload"></pre>
       </section>
     </main>
     <dialog id="new">

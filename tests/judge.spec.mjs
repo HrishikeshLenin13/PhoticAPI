@@ -330,3 +330,28 @@ test("external actions require separate authorization and it is cleared on stop 
   await p.click("#share");
   await expect(p.locator("#dispatchKey")).toHaveValue("");
 });
+
+test("short tour recovers from a misplaced crop, protects references and teaches from its main action", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 375, height: 815 });
+  await p.goto("/#judge");
+  await expect(p.locator("#jLive")).toHaveText("Ready");
+  await p.locator("#boxes").click({ position: { x: 12, y: 15 } });
+  await expect(p.locator("#result")).toHaveText("Unknown");
+  await p.click("#jNext");
+  await expect(p.locator("#examples button")).toHaveCount(0);
+  await p.fill("#label", "Ready");
+  await p.click("#jNext");
+  await expect(p.locator("#toast")).toContainText("new name");
+  await p.fill("#label", "");
+  await p.click("#jNext");
+  await expect(p.locator("#jNext")).toBeDisabled();
+  await expect(p.locator("#jLive")).toHaveText("Standby", { timeout: 6500 });
+  await p.click("#jNext");
+  await p.click("#jRead");
+  await expect(p.locator("#jStatus")).toContainText("HTTP 200");
+  expect(JSON.parse(await p.locator("#jResponse").textContent()).match.label).toBe("Warning");
+  await p.click('[data-step="4"]');
+  await expect(p.locator("#jMetrics")).toContainText("94.68%");
+});

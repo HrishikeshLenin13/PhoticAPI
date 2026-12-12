@@ -13,6 +13,8 @@ const files = [
   "public/judge.css",
   "public/workbench.css",
   "docs/STRESS.json",
+  "docs/RECOVERY.json",
+  "docs/LIGHT.json",
   "public/logo.svg",
   "tools/mcp.mjs",
   "AI_USAGE.md",

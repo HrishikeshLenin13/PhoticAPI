@@ -6,7 +6,10 @@ p.on("console", (m) => console.log(m.text()));
 await p.goto("http://127.0.0.1:4317/");
 const shot = async (name) => {
   await p.waitForTimeout(350);
-  await p.screenshot({ path: "docs/" + name + ".png", animations: "disabled" });
+  await p.screenshot({
+    path: (process.env.PREVIEW_PATH ?? "docs") + "/" + name + ".png",
+    animations: "disabled",
+  });
 };
 await shot("home");
 await p.click("#judge");
@@ -24,7 +27,7 @@ await shot("judge-api");
 await p.click('[data-step="4"]');
 await p.click("#runChecks");
 await p.waitForSelector("#checkResults .item");
-await p.screenshot({ path: "docs/evidence.png", fullPage: true });
+await p.screenshot({ path: (process.env.PREVIEW_PATH ?? "docs") + "/evidence.png", fullPage: true });
 await p.click(".brand");
 await p.waitForSelector("#home:not([hidden])");
 await p.setViewportSize({ width: 390, height: 844 });
@@ -36,7 +39,7 @@ await p.setViewportSize({ width: 1440, height: 960 });
 await p.click("#monitor");
 await p.waitForTimeout(1300);
 await shot("studio");
-await p.screenshot({ path: "docs/twin.png", fullPage: true });
+await p.screenshot({ path: (process.env.PREVIEW_PATH ?? "docs") + "/twin.png", fullPage: true });
 await p.selectOption("#pattern", { label: "Digits" });
 await p.waitForTimeout(700);
 console.log(await p.locator("#result").textContent());

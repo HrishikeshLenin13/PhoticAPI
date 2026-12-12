@@ -76,7 +76,7 @@ try {
     4600,
   );
   await page.click("#jNext");
-  await caption("Physical validation and a live sponsor experiment remain open.", 3400);
+  await caption("Device tests are pending. Sponsor access is disabled.", 3400);
 } finally {
   await page.close();
   await browser.close();

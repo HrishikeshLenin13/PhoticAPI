@@ -173,7 +173,7 @@ export function drawGraph(
       ? " · " + (sample.state_duration_ms / 1000).toFixed(1) + " s at last observation"
       : "";
   const note = last
-    ? "Last confirmed · " +
+    ? (example ? "Example edge · " : "Last confirmed · ") +
       name(last.current_state ?? null) +
       " from " +
       name(last.previous_state ?? null) +

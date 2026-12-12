@@ -1,3 +1,4 @@
+import { evidence } from "./backend/evidence.js";
 import { createServer, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { randomBytes, timingSafeEqual } from "node:crypto";
@@ -237,7 +238,7 @@ const server = createServer(async (req, res) => {
       return send(200, { failed: results.filter((ok) => !ok).length });
     }
     if (req.method !== "GET" && req.method !== "HEAD") return send(405, "GET only");
-    if (path === "/evidence") return send(200, JSON.parse(await readFile("docs/STRESS.json", "utf8")));
+    if (path === "/evidence") return send(200, await evidence());
     if (path === "/capabilities") return send(200, { webhook: !!endpoint });
     if (path.startsWith("/devices") || path === "/stream") {
       const previewId = path.match(/^\/devices\/([-a-z0-9]+)\/events$/i)?.[1];

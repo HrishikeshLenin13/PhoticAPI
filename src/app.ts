@@ -307,6 +307,7 @@ function resetTrace() {
   if (record) {
     record = null;
     put("record", "Record 3s");
+    lessonAction();
     toast("Example canceled because the input changed.");
   }
 }
@@ -663,10 +664,31 @@ function demo() {
   void create(entry);
 }
 let currentStep = 0;
+let waitingForFrame = false;
+function needsLesson() {
+  return currentStep === 1 && !r?.examples.some((e) => !e.recording.startsWith("fixture-"));
+}
+function lessonAction() {
+  if (!judging || currentStep !== 1) return;
+  input("jNext").disabled = !!record;
+  if (needsLesson()) guide(1);
+  else
+    put(
+      "jHint",
+      "Your example is in memory. Try Green and then Blue to see the label return. Select Try the API to inspect an event.",
+    );
+  put("jNextName", record ? "Recording…" : needsLesson() ? "Record blue · 3s" : "Try the API");
+}
 function fixtureAt(index: number) {
   select("pattern").selectedIndex = index;
   select("pattern").dispatchEvent(new Event("change"));
   indicators(r);
+  put("jLive", "Sampling…");
+  if (currentStep === 2) {
+    waitingForFrame = true;
+    input("jRead").disabled = true;
+    show("jResponse", false);
+  }
   lastLog = -Infinity;
 }
 function changeStep(step: number) {
@@ -674,6 +696,8 @@ function changeStep(step: number) {
   if (record) resetTrace();
   if (currentStep === 2 && sharing) turnOff();
   currentStep = step;
+  input("jNext").disabled = false;
+  waitingForFrame = false;
   guide(step);
   tab(step === 4 ? "lab" : "observe");
   if (step === 4) {
@@ -687,7 +711,10 @@ function changeStep(step: number) {
       put("jValue", scene.angle + "°");
     }
     fixtureAt([0, 2, 1, 4][step]);
-    if (step === 1 && !input("label").value) input("label").value = "Standby";
+    // A moved crop is a useful experiment within a step. Start each new lesson aligned.
+    el("align").click();
+    if (step === 1 && needsLesson() && !input("label").value) input("label").value = "Standby";
+    lessonAction();
     if (!monitoring) monitor(true);
   }
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -712,7 +739,16 @@ el("tour").onclick = (e) => {
   const next = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
   if (next !== undefined && Number(next) !== currentStep) changeStep(Number(next));
 };
-click("jNext", () => changeStep((currentStep + 1) % 5));
+click("jNext", () => {
+  if (needsLesson()) {
+    if (pattern() !== 2) fixtureAt(2);
+    if (!input("label").value.trim()) input("label").value = "Standby";
+    el("align").click();
+    (el("train") as HTMLFormElement).requestSubmit();
+    return;
+  }
+  changeStep((currentStep + 1) % 5);
+});
 el("jPatterns").onclick = (e) => {
   const selected = (e.target as HTMLElement).closest<HTMLElement>("[data-pattern]")?.dataset.pattern;
   if (selected !== undefined) fixtureAt(Number(selected));
@@ -1161,9 +1197,11 @@ function editor() {
         " · " +
         e.samples.length +
         (e.samples.length === 1 ? " frame" : " frames") +
-        '</div></div><button data-example="' +
-        e.id +
-        '">Remove</button></div>',
+        "</div></div>" +
+        (judging && e.recording.startsWith("fixture-")
+          ? '<span class="tiny">Reference</span>'
+          : '<button data-example="' + e.id + '">Remove</button>') +
+        "</div>",
     )
     .join("");
 }
@@ -1230,6 +1268,7 @@ el("examples").onclick = (e) => {
   const id = (e.target as HTMLElement).dataset.example;
   if (!r || !id) return;
   r.examples = r.examples.filter((x) => x.id !== id);
+  lessonAction();
   resetTrace();
   editor();
   void persist();
@@ -1245,6 +1284,11 @@ el("train").onsubmit = (e) => {
     return;
   }
   const label = input("label").value.trim();
+  if (judging && r?.examples.some((x) => x.label === label && x.recording.startsWith("fixture-"))) {
+    toast("Choose a new name for blue. Ready and Warning are the green and red references.");
+    input("label").focus();
+    return;
+  }
   if (judging && pattern() !== 2) {
     toast("Select Blue to teach the new example.");
     return;
@@ -1259,6 +1303,7 @@ el("train").onsubmit = (e) => {
   }
   record = { held: input("held").checked, label, samples: [], region: r };
   put("record", "Cancel");
+  lessonAction();
 };
 let lastTwin = 0;
 function analyze(now: number) {
@@ -1363,6 +1408,7 @@ function analyze(now: number) {
       if (record && record.region === a) {
         record = null;
         put("record", "Record 3s");
+        lessonAction();
         toast("Recording canceled · " + issue);
       }
     } else {
@@ -1378,6 +1424,7 @@ function analyze(now: number) {
         const { label, samples, held } = record;
         record = null;
         put("record", "Record 3s");
+        lessonAction();
         if (samples.length < 8 || a.w * feed.width < 4 || a.h * feed.height < 4)
           toast("Too few usable pixels or frames. Enlarge the region or try another recording.");
         else {
@@ -1393,6 +1440,7 @@ function analyze(now: number) {
           });
           tr.model = train(a.examples, !!d.timing, a.checkAppearance);
           input("label").value = "";
+          lessonAction();
           editor();
           void persist();
           toast((held ? "Held out · " : "Example saved for ") + label);
@@ -1430,6 +1478,7 @@ function analyze(now: number) {
         "result",
         match.reliable ? (numeric ? value + " " + a.unit : (match.label ?? "Unknown")) : "Unknown",
       );
+      if (judging) put("jLive", el("result").textContent ?? "");
       el("result").classList.toggle("uncertain", !match.reliable);
       put(
         "reason",
@@ -1578,7 +1627,13 @@ function logBatch(events: Observation[]) {
   });
   void persist();
   recent();
-  if (judging) present(d);
+  if (judging) {
+    present(d);
+    if (waitingForFrame) {
+      waitingForFrame = false;
+      input("jRead").disabled = false;
+    }
+  }
   if (!el("api").hidden) payload();
   if (!el("rules").hidden && out.some((e) => e.event_type === "rule.fired")) ruleHistory();
   if (!el("events").hidden) {
