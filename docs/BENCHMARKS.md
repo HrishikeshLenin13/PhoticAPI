@@ -8,13 +8,15 @@ The [fresh light evaluation](LIGHT.json) reached 6,817 correct of 7,200. Dim mat
 
 | December 12 software checks | Result | Scope |
 |---|---|---|
-| TypeScript, Biome and Node | Type check, build and lint passed. 31 tests passed and six conditional cases skipped | Hooks remain inactive |
+| TypeScript, Biome and Node | Type check, build and lint passed. 32 tests passed and six conditional cases skipped | Hooks remain inactive |
 | Chrome | 36 scenarios passed | Generated camera and replay fixtures, input denial and loss, studio, Judge Mode, rules, report, tutorial, HTTP, streaming, MCP and recovery |
 | Automated accessibility | No violations reported in 17 screen states for the selected axe WCAG A and AA tags. Five viewport widths per state checked for overflow | Additional Judge tour coverage at eight widths. Manual screen reader and real phone checks outstanding |
 | Browser-only release | File and HTTP each passed in Chrome 158, WebKit 26.5 and Firefox 157 | Six runs, opt-in browser event read, restart and no secondary requests. No hosted origin tested |
 | Local runtime | Extracted package passed. WebKit and Firefox passed narrow studio checks | Mobile-sized desktop views |
 | GitHub reproduction | Clean installation at 8618f6f, build, lint, unit tests and extracted runtime passed. Both paired comparisons reproduced from the published snapshots | macOS arm64, Node 26.8.1 and npm 11.19.0. Timing fields excluded from replay equality |
 | Optional integration | Ten Python checks passed using local mocks. Dependency check passed | No Adaption calls, credentials or sponsor results |
+
+The first full Chrome run passed 36 cases. A later clean-clone run on c0263f9 exposed a test-reader race, with 35 passes and one failure. A stream heartbeat arrived between the connection message and the expected rule event. Two test clients had assumed one whole event per network chunk. The [shared test reader](../tests/stream.mjs) now buffers UTF-8, ignores comments and checks the first complete event. A deterministic test covers split bytes, combined events, malformed data and early close. Both affected browser scenarios passed three consecutive runs each. The application's stream transport was unchanged.
 
 The regression command is `npm run e2e`. Use `npm run test:public` for both standalone paths and `npm run audit:release` to inspect tracked files and historical objects against the release filters. A passing automated audit does not certify accessibility, privacy or security. The previous release records below preserve their original measurement scopes.
 

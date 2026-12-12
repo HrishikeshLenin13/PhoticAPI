@@ -16,7 +16,7 @@ The repository owner's verified login and GitHub-provided private commit address
 
 ## Phase 4 milestones
 
-The following work is dated December 12, 2026 in Chicago. The two earlier entries above are snapshot imports. The order below matches the fast-forward history on main and codex/statelens. Run `git log --reverse --format='%h %aI %cI %s'` for exact author and commit times. The release verification commit that adds this table also records the second stream run.
+The following work is dated December 12, 2026 in Chicago. The two earlier entries above are snapshot imports. The order below matches the fast-forward history on main and codex/statelens. Run `git log --reverse --format='%h %aI %cI %s'` for exact author and commit times. The subsequent test correction is described in the [regression record](BENCHMARKS.md).
 
 | Revision | Work |
 |---|---|
@@ -30,3 +30,4 @@ The following work is dated December 12, 2026 in Chicago. The two earlier entrie
 | d4eacbd | Metadata filtering and release audit |
 | 8ce5462 | Optical report, first stream test and captioned demo |
 | 8618f6f | Submission copy, rubric, storyboard and handoff |
+| c0263f9 | Second stream run and benchmark reproduction from the published snapshots |

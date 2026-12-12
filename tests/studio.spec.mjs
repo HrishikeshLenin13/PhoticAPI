@@ -1,3 +1,4 @@
+import { firstEvent } from "./stream.mjs";
 import { test, expect } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
@@ -288,8 +289,8 @@ test("filtered subscriptions and invalid write boundaries", async ({ page: p, re
     headers,
     signal: AbortSignal.timeout(12000),
   });
+  expect(stream.status).toBe(200);
   const reader = stream.body.getReader();
-  await reader.read();
   try {
     await p.click("[data-tab=rules]");
     await p.fill("#target", "Ready");
@@ -297,9 +298,9 @@ test("filtered subscriptions and invalid write boundaries", async ({ page: p, re
     await p.click("[data-tab=api]");
     await p.click("#share");
     await p.click("#monitor");
-    const next = await reader.read();
-    const msg = new TextDecoder().decode(next.value);
-    expect(JSON.parse(msg.slice(6)).event_type).toBe("rule.fired");
+    const event = await firstEvent(reader);
+    expect(event.device_id).toBe(id);
+    expect(event.event_type).toBe("rule.fired");
     await p.click("#share");
   } finally {
     await reader.cancel();

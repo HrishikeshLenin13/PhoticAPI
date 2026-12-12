@@ -222,3 +222,23 @@ test("bounded dim-light recovery keeps brightness ambiguity, shadow and threshol
   assert.equal(classify(model, known.samples[0], 0.85).reason, "Single frame");
   assert.equal(classify(model, dark, 0.85, null).label, null);
 });
+
+test("SSE fixture ignores heartbeat comments, handles split UTF-8, and validates the first complete event", async () => {
+  const { firstEvent } = await import("./stream.mjs");
+  const bytes = new TextEncoder().encode(
+    ': connected\n\n: heartbeat\r\n\r\ndata: {"label":"Prêt",\r\ndata: "signal":1}\r\n\r\ndata: {"later":true}\n\n',
+  );
+  function reader(chunks) {
+    return new ReadableStream({
+      start(controller) {
+        for (const c of chunks) controller.enqueue(c);
+        controller.close();
+      },
+    }).getReader();
+  }
+  for (const chunks of [[bytes], Array.from(bytes, (b) => Uint8Array.of(b))]) {
+    assert.deepEqual(await firstEvent(reader(chunks)), { label: "Prêt", signal: 1 });
+  }
+  await assert.rejects(firstEvent(reader([bytes.slice(0, 33)])), /closed/);
+  await assert.rejects(firstEvent(reader([new TextEncoder().encode("data: invalid\n\n")])), SyntaxError);
+});

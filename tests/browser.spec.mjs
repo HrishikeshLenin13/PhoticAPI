@@ -1,3 +1,4 @@
+import { firstEvent } from "./stream.mjs";
 import { test, expect } from "@playwright/test";
 const token = "statelens-test-fixture-private-loopback-only";
 const headers = { Authorization: "Bearer " + token };
@@ -140,12 +141,16 @@ test("API authorization, opt-in SSE, filtered REST reads and removal", async ({ 
     prefix = "/devices/" + id;
   await expect.poll(async () => (await get("/devices")).length).toBe(1);
   const res = await fetch(base + "/stream", { headers, signal: AbortSignal.timeout(8000) });
+  expect(res.status).toBe(200);
   const reader = res.body.getReader();
-  await reader.read();
-  await p.click("#monitor");
-  const message = new TextDecoder().decode((await reader.read()).value);
-  expect(JSON.parse(message.slice(6)).match.label).toBe("Ready");
-  await reader.cancel();
+  try {
+    await p.click("#monitor");
+    const event = await firstEvent(reader);
+    expect(event.device_id).toBe(id);
+    expect(event.match.label).toBe("Ready");
+  } finally {
+    await reader.cancel();
+  }
   expect((await get(prefix + "/events"))[0].source).toBe("synthetic");
   expect(await get(prefix + "/events?type=state.changed")).toEqual([]);
   expect((await get(prefix + "/signals")).length).toBeGreaterThan(0);
