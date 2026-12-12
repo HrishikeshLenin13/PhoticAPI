@@ -59,6 +59,7 @@ function generate(seed) {
   );
   const cases = [],
     times = [];
+  const misses = new Map();
   let rejectedSimilar = 0,
     skips = 0,
     simultaneous = 0,
@@ -110,6 +111,10 @@ function generate(seed) {
       const ms = performance.now() - tick;
       times.push(ms);
       cases.push({ expected, predicted: match.label, group, ms });
+      if (expected !== match.label) {
+        const key = [group, expected ?? "unknown", match.reason].join(" / ");
+        misses.set(key, (misses.get(key) ?? 0) + 1);
+      }
       if (expected === match.label) correct++;
       if (k === 0) {
         if (expected === "red") observedRed++;
@@ -217,6 +222,7 @@ function generate(seed) {
   return {
     seed,
     classification: result,
+    misses: Object.fromEntries(misses),
     groups: Object.fromEntries(
       [...new Set(cases.map((e) => e.group))].map((g) => {
         const a = cases.filter((e) => e.group === g);
