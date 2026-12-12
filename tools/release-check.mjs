@@ -14,6 +14,8 @@ const approved = new Set([
     "devices",
     "evidence",
     "graph",
+    "field",
+    "tutorial",
     "home",
     "judge-api",
     "judge-mobile",

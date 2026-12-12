@@ -34,7 +34,7 @@ try {
     document.body.append(bar);
   });
   await caption("A bench supply has no data port. Its front panel already shows what matters.", 3900);
-  await caption("Two reference crops teach the camera what green and red mean.", 3000);
+  await caption("Two labeled crops teach the reader what green and red mean.", 3000);
   await pattern(1, "Warning");
   await expect(page.locator("#jAlert")).toHaveClass(/triggered/);
   await caption("The sampled light matches Warning. A log rule records the alert.", 3100);
@@ -69,7 +69,7 @@ try {
   await page.click("#jNext");
   await page.click("#runChecks");
   await page.waitForSelector("#checkResults .item");
-  await caption("The saved stress results and this browser check are both synthetic.", 4200);
+  await caption("On 7,200 fresh synthetic crops, accuracy rose from 91.42% to 94.68%.", 4200);
   await page.locator("#jGraph").scrollIntoViewIfNeeded();
   await caption(
     "A separate graph fixture illustrates transitions. The participant logic is pending.",

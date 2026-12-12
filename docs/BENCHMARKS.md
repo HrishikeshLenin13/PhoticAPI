@@ -1,5 +1,22 @@
 # Evidence ledger
 
+## Phase 4 release
+
+[Engineering report and reproduction](PHASE4.md) · [New light test](LIGHT.json) · [Original regression set](RECOVERY.json) · [Controlled browser run](CONTROLLED_PHASE4.json) · [Streaming run](SOAK_PHASE4.json)
+
+The [fresh light evaluation](LIGHT.json) reached 6,817 correct of 7,200. Dim matches rose from 661 to 896 of 1,200. Counts of false accepts held at 79 of 4,800 unknowns. These are synthetic crop classifications. A hardware report must follow the participant's [evaluation decisions](#physical-evaluation--participant-design-required). Capture with [Device test](PHYSICAL_TESTING.md) and keep identifiable files off GitHub.
+
+| December 12 software checks | Result | Scope |
+|---|---|---|
+| TypeScript, Biome and Node | Type check, build and lint passed. 31 tests passed and six conditional cases skipped | Hooks remain inactive |
+| Chrome | 36 scenarios passed | Generated camera and replay fixtures, input denial and loss, studio, Judge Mode, rules, report, tutorial, HTTP, streaming, MCP and recovery |
+| Automated accessibility | No violations reported in 17 screen states for the selected axe WCAG A and AA tags. Five viewport widths per state checked for overflow | Additional Judge tour coverage at eight widths. Manual screen reader and real phone checks outstanding |
+| Browser-only release | File and HTTP each passed in Chrome 158, WebKit 26.5 and Firefox 157 | Six runs, opt-in browser event read, restart and no secondary requests. No hosted origin tested |
+| Local runtime | Extracted package passed. WebKit and Firefox passed narrow studio checks | Mobile-sized desktop views |
+| Optional integration | Ten Python checks passed using local mocks. Dependency check passed | No Adaption calls, credentials or sponsor results |
+
+The regression command is `npm run e2e`. Use `npm run test:public` for both standalone paths and `npm run audit:release` to inspect tracked files and historical objects against the release filters. A passing automated audit does not certify accessibility, privacy or security. The previous release records below preserve their original measurement scopes.
+
 ## Phase 3 evidence
 
 See the [paired comparison, engineering audit and reproduction commands](PHASE3.md) for the December 12 seeded stress cases and four-client foreground sessions. [Judge Mode](JUDGES.md) shows the saved independent results and can run the in-browser controlled checks. The release [controlled bench](CONTROLLED.json) and [repeat monitoring run](SOAK_REPEAT.json) are also available. The earlier figures below belong to a different workload. Keep the two sets separate.
@@ -68,7 +85,7 @@ Choose the questions, definitions, recording groups, trial counts, reference clo
 
 **Time alignment.** Use source-relative sample_ms for frame alignment. UTC timestamp marks event creation. A seek or reconnect can restart the source clock. Scheduled observations are sampled about once per source second per region. Use raw example sequences for debugging. A scheduled observation is not confirmation. Save the whole event log before retention rotates it.
 
-## Regression record · December 12, 2026
+## Phase 3 regression record · December 12, 2026
 
 | Suite | Actual outcome | Boundary |
 |---|---|---|

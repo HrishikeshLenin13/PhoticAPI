@@ -42,6 +42,8 @@ sequenceDiagram
 
 [Seven-segment sampling](../src/digits.ts) uses a 36 × 60 patch per cell and small median neighborhoods at expected segments. The decimal uses a trimmed patch mean and a one-pixel search when resolution permits. Automatic contrast uses the low and high brightness tails. Ambiguous masks return null. [Dial sampling](../src/vision.ts) searches clockwise radial angles for a red shaft, rejects competing directions, then refines using a chroma-weighted principal axis before scaling to configured endpoints. A wrong crop can still yield a legal value. Neither reader reports calibration accuracy.
 
+On rejected spatial matches only, a [bounded gain fit](PHASE4.md) tests whether scalar dimming explains a uniformly colored patch. The reader tests all references and vetoes multiple plausible taught labels. This path changes no accepted raw label and cannot confirm a state transition.
+
 ## State and rules
 
 [Studio](../src/app.ts) keeps a three-second sample window capped at 140 frames, up to 240 plot samples, 50 examples per region and 2,000 events per profile. A typical observation arrives roughly once per source second per region. Rendering is throttled independently. A state change can be published at processing cadence only when the [participant factory](../personal/transitions.ts) explicitly emits it. The [graph](../src/insight.ts) aggregates these events by region and directed edge. Duration is measured from a supplied decision on the same sample clock. No decision means no duration.
@@ -65,6 +67,8 @@ For steady visual regions, **Unusual appearances** can reject a match that is un
 
 ## Offline experiment
 
+The diagram below describes a proposed comparison. Live Adaption access is disabled. Only the local planner and test doubles are available.
+
 ```mermaid
 flowchart LR
     P[Calibration export] --> R[Participant inventory and grouped split]
@@ -86,3 +90,23 @@ The split, interpretation of negative examples, trial selection, event alignment
 [Storage v2](../src/storage.ts) keeps profile metadata, examples and cooldowns in profiles and individual observations under a monotonically increasing local index per profile in history. A write updates both stores atomically. After a reload, the first save rebuilds that profile’s bounded sequence. Existing v1 profiles remain readable and migrate on their first save. Clear and delete remove history in the same transaction. Failed validation isolates a broken profile. Do not clear all site data to resolve one failed import.
 
 [Judge Mode](../src/judge.ts) constructs a temporary two-example device, selects the active region and reuses the studio renderer, capture crop, classifier, recorder, measurement, event and rule paths. Nothing is saved to IndexedDB or sent to the peer broadcast channel for this device. The only action is a local log rule. Sharing is optional and scoped to synthetic events. Evidence pauses the monitor and runs a separate browser test bench. The [graph preview](../src/views.ts) displays an independent fixed sequence and never appends it to the device.
+
+
+## Release boundaries
+
+```mermaid
+flowchart LR
+    F[Controlled synthetic frames] --> R[Shared optical reader]
+    C[Local camera or replay] --> R
+    R --> E[Typed observations]
+    E --> J[Judge session in memory]
+    J --> A[Browser API for synthetic data]
+    E --> T[Device test in local studio]
+    G[Operator reference] --> T
+    T --> D[Local benchmark JSON]
+    E --> H[Local studio history]
+    H -->|Explicit opt-in| L[Loopback companion]
+    L --> S[Authenticated REST and SSE]
+```
+
+The [static entry point](../tools/public.mjs) accepts the synthetic branch only. It embeds the reviewed artwork and evidence, excludes storage, publication and personal implementations, and binds the compiled script to its hash. The [field recorder](../src/field.ts) uses the current studio source, requires a reference before starting and stops on interruption. The [report builder](../src/trials.ts) stores derived measurements in tab memory. It does not send reports to the companion. The [interactive tutorial](../src/tutorial.ts) exercises installed interfaces on its own synthetic input, without device history or downstream effects.
