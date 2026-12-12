@@ -1,0 +1,82 @@
+# Architecture and operating limits
+
+The browser owns the capture session, calibration, local decisions and history. The Node process serves compiled static files and provides actual loopback access for another process. Neither the optional Python tools nor an internet connection sit in the monitoring path. See [the system diagram](../README.md#system-boundary).
+
+## A frame through the system
+
+```mermaid
+sequenceDiagram
+    participant C as Capture
+    participant V as Vision
+    participant P as Participant hooks
+    participant S as Studio and rules
+    participant B as Browser storage
+    participant L as Loopback
+    participant X as Other process
+    C->>V: Frame and source time
+    V->>V: Register outside signals, sample crops
+    opt Participant temporal module enabled
+        V->>P: Ordered spatial samples
+        P-->>V: Signature or abstention
+    end
+    V->>S: Match or reading with quality
+    opt Monitoring and state machine present
+        S->>P: Match and source time
+        P-->>S: Decision or no event
+    end
+    S->>S: Scheduled observation, explicit decisions and rules
+    S->>B: Bounded event history
+    opt Sharing enabled
+        S->>L: Metadata and new events only
+        L-->>X: Filtered SSE
+        X->>L: Authenticated GET
+        L-->>X: History or twin
+    end
+```
+
+[Capture](../src/capture.ts) requests video only. Choosing another source releases tracks and object URLs. It prefers decoded media time, with a playhead fallback. The studio caps preview width at 1,280 pixels, samples at the selected target rate and skips repeated media frames. A seek, geometry edit or connection change resets the affected processing context. Camera and replay clocks can restart. UTC event creation time is a separate field. Hiding a tab can suspend processing. A gap over 1.5 seconds between processed frames resets the working window and cancels an incomplete example to avoid combining disconnected intervals.
+
+[Scene registration](../src/vision.ts) stores an in-memory grayscale reference at reduced resolution, excluding defined signals. It samples textured surroundings, compares translations using normalized cross-correlation and measures a brightness ratio. A displacement on the search boundary, correlation below 0.82 or gain outside 0.54–2.4 makes the registration unusable. A lock can fail on blank, repetitive or moving backgrounds. It does not handle perspective, zoom or rotation. The lock is temporary. Reframe and relock after moving the camera.
+
+[Spatial classification](../src/optics.ts) reduces a visual region to 32 × 32 pixels and calculates color, intensity statistics and quadrant brightness. The baseline uses RGB divided by 255, the four quadrant means divided by 510 and brightness deviation divided by 255. Each class takes its best example score, max(0, 1 − Euclidean distance / 2). The default threshold is 0.85, with a spatial distance ceiling equivalent to 0.74 similarity and a 0.04 minimum lead over the next class. Dark and clipped crops can abstain. These are engineering settings awaiting validation. Held-out examples stay out of the model, class means and shared label vocabulary. A previously unseen appearance can still look close to a known one.
+
+[Seven-segment sampling](../src/digits.ts) uses a 36 × 60 patch per cell and small median neighborhoods at expected segments. Automatic contrast uses the low and high brightness tails. Ambiguous masks return null. [Dial sampling](../src/vision.ts) searches clockwise radial angles for a red shaft, rejects competing directions, then refines using a chroma-weighted position before scaling to configured endpoints. A wrong crop can still yield a legal value. Neither reader reports calibration accuracy.
+
+## State and rules
+
+[Studio](../src/app.ts) keeps a three-second sample window capped at 140 frames, up to 240 plot samples, 50 examples per region and 2,000 events per profile. A typical observation arrives roughly once per source second per region. Rendering is throttled independently. A state change can be published at processing cadence only when the [participant factory](../personal/transitions.ts) explicitly emits it. The [graph](../src/insight.ts) aggregates these events by region and directed edge. Duration is measured from a supplied decision on the same sample clock. No decision means no duration.
+
+[Rule conditions](../src/automation.ts) consume logged events. Hold measures consecutive qualifying observations in wall time. A gap of at least 2.2 seconds breaks a hold. Cooldown allows repeats after its interval. A peer condition requires a reliable matching observation no older than three seconds, received through same-origin BroadcastChannel. An alert means a rule fired. It does not certify notification delivery. Unknown, low similarity, source loss and registration failures are explicit anomaly indicators. The optional [spatial outlier check](../src/anomaly.ts) adds a separate reason for rejection.
+
+For steady visual regions, **Unusual appearances** can reject a match that is unusually different along one spatial dimension despite high overall similarity. For each label with three or more non-held examples, the check builds a robust reference for RGB, four quadrant brightnesses and within-frame brightness deviation. Each example contributes equally. The center is the median of the example medians. The scale is 1.4826 times the median of the per-example median absolute deviations from that center, floored at eight intensity levels. A deviation over four scaled units on any dimension rejects the frame. The alert names the largest deviation. The check ignores sample clocks, runs only for spatial classification and is disabled by default. A poor training set can cause false alarms. It cannot diagnose equipment faults.
+
+## Data boundaries
+
+| Location | Contents | Lifetime and control |
+|---|---|---|
+| Browser memory | Source video, transient pixel buffers, reference points and active trace | Disconnect to stop capture. Close the tab to discard working memory |
+| IndexedDB | Profile, regions, features, conditions, labels, rules and bounded events | Until deletion, storage eviction or browser clearing. Web Locks prevent duplicate edits where supported |
+| Other same-origin windows | Refresh requests and recent observed labels, readings and evidence | Used for the device list and peer rules. Keep other pages on this origin trusted |
+| Server memory | Opt-in region metadata, state and bounded recent events | Disable sharing to request removal. Stale registrations expire. Restart to clear everything |
+| Export files | Calibration with examples or separate event records | Managed by the operator. Treat labels, measurements and conditions as private |
+| Optional external endpoints | Signed alert events or separately approved training rows | Disabled by default. Recipient retention is outside this application |
+
+[Profile import](../src/profiles.ts) validates known values and constructs new objects. Identity is regenerated, history ignored, rules disabled and peer bindings omitted. Recording IDs remain available for provenance. External readers must use the newly issued device and region IDs. The browser updates a profile as a snapshot. Long histories or many high-rate examples can increase write cost. There is no background daemon, multi-user isolation, guaranteed delivery or durable synchronization. See [the API trust model](API.md).
+
+## Offline experiment
+
+```mermaid
+flowchart LR
+    P[Calibration export] --> R[Participant inventory and grouped split]
+    R --> T[Training rows only]
+    R --> H[Held-out cases]
+    T --> B[Local baseline]
+    T -. approved upload .-> A[Adaption job and manual review]
+    A -. approved training .-> C[Checkpoint served locally]
+    B --> S[Same trial list and scorer]
+    H --> S
+    C -. optional .-> S
+    S --> L[Local JSON report in Lab]
+```
+
+The split, interpretation of negative examples, trial selection, event alignment and validity judgments belong to the participant. [Sponsor commands](ADAPTION.md) are separate from monitoring. The candidate is evaluated offline and has no authority to change an observation or fire a rule.

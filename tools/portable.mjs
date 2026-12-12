@@ -1,0 +1,32 @@
+import { execFileSync, spawn } from "node:child_process";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { chromium, expect } from "@playwright/test";
+const folder = await mkdtemp(join(tmpdir(), "statelens-review-"));
+execFileSync("tar", ["-xzf", "release/statelens-local.tgz", "-C", folder]);
+const port = Number(process.env.REVIEW_PORT ?? 4397);
+const server = spawn(process.execPath, ["dist/server.js"], {
+  cwd: folder,
+  env: { PORT: String(port) },
+  stdio: "ignore",
+});
+try {
+  const browser = await chromium.launch({ channel: "chrome" });
+  try {
+    if (server.exitCode !== null) throw Error("Local smoke server failed");
+    const page = await browser.newPage();
+    await page.goto("http://127.0.0.1:" + port + "/");
+    await page.click("#demo");
+    await expect(page.locator("#result")).toHaveText("Ready");
+    await page.click("#monitor");
+    await expect(page.locator("#recent")).toContainText("Ready");
+    await page.selectOption("#pattern", { label: "Dial" });
+    await expect(page.locator("#result")).toHaveText("50 %");
+    console.log("Verified extracted runtime, synthetic demo, local event log and dial");
+  } finally {
+    await browser.close();
+  }
+} finally {
+  server.kill();
+}

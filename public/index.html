@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StateLens · Optical monitoring studio</title>
+    <link rel="icon" href="/logo.svg">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content" id="skip">Skip to workspace</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="/logo.svg" width="35" alt="">StateLens</a>
+        <nav id="siteNav">
+          <a href="#workflow">How it works</a><a href="#uses">Use cases</a
+          ><a href="#calculator">Calculator</a><a href="#developers">Developers</a>
+        </nav>
+        <div class="actions" id="topActions">
+          <a class="btn light" href="#devices">Launch app <i data-icon="diagonal"></i></a>
+        </div>
+      </div>
+    </header>
+    <div id="content" tabindex="-1"></div>
+    <main id="home">
+      <section class="hero wrap">
+        <div class="pitch">
+          <div class="eyebrow"><span class="dot"></span>Optical device monitoring</div>
+          <h1>Give the <br>physical world<br>an <em>API.</em></h1>
+          <p>
+            Teach a camera to read lights, displays, and switches. Stream what it sees as software
+            events, without wiring or firmware changes.
+          </p>
+          <div class="actions">
+            <a class="btn primary big" href="#devices">Launch app <i data-icon="arrow"></i></a
+            ><button class="big" id="demo"><i data-icon="play"></i>Try demo</button>
+          </div>
+          <div class="note">
+            <i data-icon="lock"></i> Local processing <span>·</span> No sign-up required
+          </div>
+        </div>
+        <div class="visual">
+          <div class="grid"></div>
+          <img
+            src="/instrument.png"
+            alt="Synthetic laboratory power supply with illuminated voltage display"
+            class="machine"
+          >
+          <div class="scan"><span>DISPLAY_01</span><b></b><b></b><b></b><b></b></div>
+          <svg class="leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M43 56H54L64 66V75"
+              fill="none"
+              stroke="currentColor"
+              stroke-width=".23"
+              stroke-dasharray=".65 .5"
+            />
+            <circle cx="43" cy="56" r=".8" fill="currentColor" />
+          </svg>
+          <div class="payload">
+            <div class="between">
+              <strong><i data-icon="pulse"></i> Signal preview</strong><small>Synthetic</small>
+            </div>
+            <div class="readout">
+              <span>12.48 <em>V</em></span
+              ><svg viewBox="0 0 128 32" aria-label="Illustrative waveform">
+                <path
+                  d="M0 18H11L15 15 19 19H27L31 16 34 18H42L46 13 50 24 55 3 60 29 64 14 68 18H77L80 16 83 19 87 18H100L104 14 108 20 111 18H128"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <code><em>signal.observed</em> <span>·</span> DC supply</code>
+          </div>
+        </div>
+      </section>
+      <div class="under">
+        <section id="workflow" class="wrap block">
+          <div class="sectiontitle">
+            <h2>How it works</h2>
+            <span>From camera feed to event stream</span>
+          </div>
+          <div class="steps">
+            <article>
+              <i data-icon="camera"></i>
+              <h3>Connect a camera</h3>
+              <p>Use your webcam or replay a video from your device.</p>
+            </article>
+            <article>
+              <i data-icon="focus"></i>
+              <h3>Select a signal</h3>
+              <p>Draw a box around a status light, switch, or display.</p>
+            </article>
+            <article>
+              <i data-icon="layers"></i>
+              <h3>Teach a state</h3>
+              <p>Record labeled examples of each appearance.</p>
+            </article>
+            <article>
+              <i data-icon="code"></i>
+              <h3>Stream events</h3>
+              <p>Monitor matches, trigger alerts, or subscribe locally.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section id="uses" class="wrap block">
+        <h2>Use cases</h2>
+        <div class="steps three">
+          <article>
+            <h3>Lab instruments</h3>
+            <p>Log aligned seven-segment readings to a CSV for analysis.</p>
+          </article>
+          <article>
+            <h3>Legacy equipment</h3>
+            <p>Observe indicator colors on machines that have no network interface.</p>
+          </article>
+          <article>
+            <h3>Accessible alerts</h3>
+            <p>Turn a visible indicator into a spoken update or audible tone.</p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block" id="calculator">
+        <div class="sectiontitle">
+          <h2>What could a lab save?</h2>
+          <span class="badge">Hypothetical estimate</span>
+        </div>
+        <div class="business">
+          <div>
+            <p>
+              Model a month of manual equipment checks. Change the assumptions to reflect your own
+              workflow.
+            </p>
+            <div class="assumptions">
+              <label
+                >Checks per day<input id="checks" type="number" min="0" max="100000" value="24"></label
+              >
+              <label
+                >Minutes per check<input
+                  id="minutes"
+                  type="number"
+                  min="0"
+                  max="1440"
+                  step="any"
+                  value="2"
+                ></label
+              >
+              <label>Days per month<input type="number" min="0" max="31" value="20" id="days"></label>
+              <label
+                >Hourly cost ($)<input
+                  id="hourly"
+                  type="number"
+                  min="0"
+                  max="100000"
+                  step="any"
+                  value="25"
+                ></label
+              >
+              <label
+                >Manual work left (%)<input
+                  id="remaining"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="40"
+                ></label
+              >
+              <label
+                >Monthly costs ($)<input
+                  id="cost"
+                  type="number"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  value="50"
+                ></label
+              >
+            </div>
+          </div>
+          <div class="card pad" aria-live="polite">
+            <span>Estimated time freed</span><output id="hours"></output><span>Net value per month</span
+            ><output id="savings"></output>
+            <p>
+              Time freed × hourly cost, less monthly costs. Include setup, hardware and follow-up in your
+              assumptions. Actual savings are unverified.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="developers" class="wrap block">
+        <h2>For developers</h2>
+        <p>
+          Enable local sharing in the studio to receive structured observations over HTTP and server-sent
+          events. Frames stay in your browser.
+        </p>
+        <pre>curl -N -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4317/stream</pre>
+        <a class="btn" href="#devices">Open workspace <i data-icon="arrow"></i></a>
+      </section>
+    </main>
+    <main id="devices" class="wrap block" hidden>
+      <div class="between">
+        <h2>Devices</h2>
+        <div class="actions">
+          <input type="file" accept=".json" hidden id="profileFile"><button id="import">
+            <i data-icon="upload"></i>Import profile
+          </button><button class="primary" id="create"><i data-icon="plus"></i>New device</button>
+        </div>
+      </div>
+      <p>Profiles and observations are stored in this browser.</p>
+      <p class="tiny">
+        Import a calibration as a new device. History and cross-device conditions stay behind. Review and
+        enable imported rules individually.
+      </p>
+      <div id="fleet" aria-live="polite"></div>
+      <div id="cards"></div>
+      <div class="demoCard between">
+        <div>
+          <h3>Bench power supply</h3>
+          <p>Synthetic demo · Explore color recognition and display readings without a camera.</p>
+        </div>
+        <button id="try"><i data-icon="play"></i>Try demo</button>
+      </div>
+    </main>
+    <main id="studio" class="wrap" hidden>
+      <div class="between title">
+        <div><a href="#devices" class="muted">Devices /</a> <strong id="name"></strong></div>
+        <div class="actions">
+          <span class="tiny" id="health"></span
+          ><button id="monitor" class="primary">Start monitoring</button>
+        </div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button data-tab="observe">Monitor</button><button data-tab="events">Event log</button
+        ><button data-tab="rules">Automations</button><button data-tab="api">Developer</button
+        ><button data-tab="lab">Lab</button>
+      </div>
+      <div id="setup" class="setup">
+        <span>Connect a source</span><span>Frame a signal</span><span>Teach or calibrate</span
+        ><span>Start monitoring</span>
+      </div>
+      <div id="observe" class="panel">
+        <div class="left">
+          <section class="card">
+            <div class="tools">
+              <button id="camera"><i data-icon="camera"></i>Camera</button>
+              <button id="upload"><i data-icon="upload"></i>Open video</button><input
+                id="file"
+                type="file"
+                accept="video/*"
+                hidden
+              >
+              <button id="fixture">Synthetic</button
+              ><button id="settings" aria-label="Capture settings" title="Capture settings">
+                <i data-icon="settings"></i>
+              </button>
+            </div>
+            <div id="options" class="tools" hidden>
+              <label
+                >Camera<select id="cameras">
+                  <option value="">Default</option>
+                </select></label
+              >
+              <label
+                >Preferred width<select id="width">
+                  <option>1280</option>
+                  <option>640</option>
+                  <option>1920</option>
+                </select></label
+              >
+              <label
+                >Processing fps<select id="fps">
+                  <option>20</option>
+                  <option>15</option>
+                  <option>30</option>
+                  <option>5</option>
+                </select></label
+              >
+              <p>Reconnect the camera to apply a new width or input.</p>
+              <label id="timingControl" hidden
+                ><input id="timing" type="checkbox"> Use temporal signatures for this profile</label
+              >
+              <label id="stateControl" hidden
+                ><input id="confirmations" type="checkbox"> Confirm state changes for this profile</label
+              >
+            </div>
+            <div id="stage">
+              <canvas id="feed" width="800" height="480" aria-label="Source preview"></canvas>
+              <div id="boxes"></div>
+              <div id="blank">
+                <i data-icon="camera"></i>
+                <h3>Choose a source above</h3>
+                <p>Camera frames stay on this device.</p>
+              </div>
+            </div>
+            <div class="between strip">
+              <span id="source" role="status">Disconnected</span><code id="rate"></code
+              ><button id="disconnect">Disconnect</button>
+            </div>
+            <div id="sim" hidden class="tools">
+              <span>Fixture</span
+              ><select id="pattern" aria-label="Synthetic signal">
+                <option>Green</option>
+                <option>Red</option>
+                <option>Blue</option>
+                <option>Covered</option>
+                <option>Digits</option>
+                <option>Pulse</option>
+                <option>Dial</option>
+              </select><button id="align">Fit region</button
+              ><button id="stress" aria-expanded="false">Simulate conditions</button>
+              <p hidden class="amber" id="aliasWarning">
+                This sampling rate may miss pulses. Increase processing fps or widen the pulse.
+              </p>
+              <div hidden id="scene">
+                <label>Light (%)<input id="light" min="30" max="150" type="number" value="100"></label>
+                <label>Noise (± RGB)<input id="noise" min="0" max="60" type="number" value="0"></label>
+                <label
+                  >Shift (px)<input
+                    id="offset"
+                    min="-40"
+                    max="40"
+                    step="2"
+                    type="number"
+                    value="0"
+                  ></label
+                >
+                <label
+                  >Pulse (Hz)<input id="hz" min=".1" max="12" step=".1" type="number" value="2"></label
+                >
+                <label>Duty (%)<input id="duty" min="1" max="99" type="number" value="50"></label>
+                <label
+                  >Dial angle (°)<input id="angle" min="-135" max="135" type="number" value="0"></label
+                >
+                <label><input type="checkbox" id="occluded"> Block scene</label
+                ><button id="resetScene">Reset fixture</button>
+                <p>
+                  Choose Pulse or Dial for their controls. Pulse tests the sampling path only. Lock the
+                  scene before adjusting light or shift.
+                </p>
+              </div>
+            </div>
+            <div class="tools" id="visionControls" hidden>
+              <button id="lock" aria-pressed="false"><i data-icon="focus"></i>Lock scene</button
+              ><button id="find">Find LED</button><span id="alignment" class="tiny"></span>
+            </div>
+            <div id="transport" hidden class="tools">
+              <button id="play">Pause</button><input
+                type="range"
+                aria-label="Playback position"
+                id="seek"
+                min="0"
+                max="1"
+                step=".01"
+                value="0"
+              ><code id="position"></code>
+            </div>
+          </section>
+          <section class="card pad twin">
+            <div class="between">
+              <h3>Device twin</h3>
+              <code id="twinStatus"></code>
+            </div>
+            <div id="signals"></div>
+          </section>
+          <section class="card pad chart">
+            <div class="between">
+              <h3>Signal history</h3>
+              <code id="range">Brightness</code>
+            </div>
+            <canvas id="wave" width="960" height="150" aria-label="Most recent signal samples"></canvas>
+            <p id="summary"></p>
+          </section>
+        </div>
+        <div class="right">
+          <section class="card pad">
+            <div class="between">
+              <h3>Signal regions</h3>
+              <button id="add"><i data-icon="plus"></i>Region</button>
+            </div>
+            <p id="guide">Draw on the preview or add a centered region.</p>
+            <div id="regions"></div>
+            <div id="editor" hidden>
+              <div class="row">
+                <input id="regionName" aria-label="Region name" maxlength="36"><select
+                  id="mode"
+                  aria-label="Signal mode"
+                >
+                  <option value="color">Visual state</option>
+                  <option value="digits">7-segment</option>
+                  <option value="gauge">Red dial</option>
+                </select><button id="remove" aria-label="Delete region">
+                  <i data-icon="trash"></i>
+                </button>
+              </div>
+              <div id="dial" hidden>
+                <p>
+                  Center a straight-on dial with a red needle. Enter clockwise angles from 12 o’clock.
+                </p>
+                <div class="assumptions">
+                  <label>Start (°)<input id="begin" type="number" min="-360" max="360"></label
+                  ><label>End (°)<input id="end" type="number" min="-360" max="360"></label
+                  ><label>Minimum<input type="number" id="minDial" step="any"></label
+                  ><label>Maximum<input type="number" id="maxDial" step="any"></label
+                  ><label>Unit<input id="gaugeUnit" maxlength="8"></label>
+                </div>
+              </div>
+              <div id="numeric" hidden>
+                <div class="row">
+                  <label>Cells<input type="number" min="1" max="8" id="count"></label
+                  ><label>Unit<input maxlength="8" id="unit"></label
+                  ><label>Cutoff<input type="number" min="15" max="240" id="cutoff"></label>
+                </div>
+                <label><input type="checkbox" id="autoCutoff"> Automatic contrast</label
+                ><label><input type="checkbox" id="invert"> Dark digits</label>
+                <p>
+                  Align tightly to equal-width cells. Include any minus sign as a cell. Verify readings
+                  manually.
+                </p>
+              </div>
+              <div class="reading">
+                <canvas width="32" height="32" id="crop" aria-label="Selected region"></canvas>
+                <div>
+                  <strong id="result">Waiting</strong>
+                  <div id="reason"></div>
+                  <div id="channels" class="tiny"></div>
+                </div>
+              </div>
+              <div id="teach">
+                <h3>Teach a state</h3>
+                <p>
+                  Keep the appearance steady during each 3-second example. Add a second label to compare.
+                </p>
+                <form id="train" class="row">
+                  <input
+                    id="label"
+                    placeholder="State name"
+                    aria-label="State name"
+                    required
+                    maxlength="40"
+                  ><button id="record">Record 3s</button>
+                </form>
+                <label
+                  >Recording conditions (optional)<input
+                    id="conditions"
+                    placeholder="Lighting, distance, camera"
+                    maxlength="100"
+                  ></label
+                >
+                <label><input id="held" type="checkbox"> Hold out next example from training</label>
+                <div id="examples"></div>
+                <details>
+                  <summary>Compare learned states</summary>
+                  <p>
+                    Distance between average spatial signatures. Larger values indicate greater visual
+                    separation.
+                  </p>
+                  <div id="comparison"></div>
+                </details>
+                <label class="between" for="threshold"
+                  >Minimum similarity <output id="level"></output></label
+                ><input type="range" min="50" max="100" id="threshold">
+                <p id="method"></p>
+                <details id="appearance">
+                  <summary>Unusual appearances</summary>
+                  <p>
+                    For steady visual states, check each match against the usual color and brightness of
+                    that label. Requires three training examples per label.
+                  </p>
+                  <label><input type="checkbox" id="checkAppearance"> Reject unusual matches</label>
+                  <p id="appearanceInfo" role="status"></p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section class="card pad">
+            <div class="between">
+              <h3>Recent events</h3>
+              <button id="view">View log</button>
+            </div>
+            <div id="recent"></div>
+            <p>Keep this tab visible during monitoring. A hidden tab can miss observations.</p>
+          </section>
+        </div>
+      </div>
+      <section id="events" class="panel card pad" hidden>
+        <div class="between">
+          <h3>Event log</h3>
+          <div class="actions">
+            <button id="json">JSON</button><button id="csv">CSV</button
+            ><button id="clear">Clear log</button>
+          </div>
+        </div>
+        <div class="tools">
+          <input id="search" placeholder="Filter events" aria-label="Filter events"><select
+            id="period"
+            aria-label="Time range"
+          >
+            <option value="0">All times</option>
+            <option value="60">Last minute</option>
+            <option value="3600">Last hour</option>
+          </select><span id="total"></span>
+        </div>
+        <p>Newest first · Up to 2,000 events per profile. Expand a row for the full payload.</p>
+        <div id="timeline" aria-label="Brightness of up to 100 observations"></div>
+        <p id="coverage"></p>
+        <details id="graph">
+          <summary>State graph</summary>
+          <label>Region<select id="graphRegion"></select></label>
+          <label><input id="graphDemo" type="checkbox"> Preview synthetic graph</label>
+          <div id="edges"></div>
+        </details>
+        <div id="history"></div>
+        <button id="refresh">Refresh log</button>
+      </section>
+      <section id="rules" class="panel card pad" hidden>
+        <h3>Automations</h3>
+        <p>
+          Rules run while monitoring in this tab. Matching observations can repeat after the cooldown.
+        </p>
+        <form id="rule" class="tools">
+          <label>Region<select id="which" required></select></label>
+          <label
+            >When<select id="trigger">
+              <option value="observed">Label observed</option>
+              <option value="unknown">Unknown signal</option>
+              <option value="anomaly">Unusual appearance</option>
+              <option value="above">Reading above</option>
+              <option value="below">Reading below</option>
+              <option value="low">Similarity below (%)</option>
+              <option value="lost">Source lost</option>
+            </select></label
+          >
+          <label id="targetWrap"
+            ><span id="targetCaption">Label or value</span><input
+              id="target"
+              required
+              maxlength="40"
+              list="stateNames"
+            ></label
+          >
+          <datalist id="stateNames"></datalist>
+          <label
+            >Then<select id="action">
+              <option value="banner">Notify in app</option>
+              <option value="sound">Play tone</option>
+              <option value="speak">Speak label</option>
+              <option value="browser">Browser notification</option>
+              <option value="log">Log alert</option>
+            </select></label
+          >
+          <label
+            >Cooldown (s)<input
+              type="number"
+              value="30"
+              min="1"
+              max="3600"
+              required
+              id="cooldown"
+            ></label
+          ><label id="holdLabel"
+            >Hold (s)<input type="number" id="hold" min="0" max="3600" value="0" required></label
+          >
+          <label
+            >Also require<select id="peer">
+              <option value="">No other device</option>
+            </select></label
+          >
+          <label hidden id="peerWrap">Observed label<input id="peerLabel" maxlength="40"></label>
+          <button id="addRule" class="primary">Add rule</button>
+        </form>
+        <p id="ruleHelp">
+          Hold applies to consecutive logged observations. For a second device, open both studios in
+          visible windows and monitor both. The other label expires after three seconds.
+        </p>
+        <div id="ruleList"></div>
+        <h3>Recent alerts</h3>
+        <div id="alerts"></div>
+      </section>
+      <section hidden id="lab" class="panel">
+        <div class="card pad">
+          <div class="between">
+            <h3>Optical test bench</h3>
+            <span class="badge">Synthetic only</span>
+          </div>
+          <p>
+            Run a local check of motion compensation, recognition and numerical sampling. No camera,
+            saved data or cloud services are used. For representative timing, pause other work.
+          </p>
+          <div class="actions">
+            <button class="primary" id="runChecks">Run checks</button
+            ><button id="saveChecks" hidden>Export results</button>
+          </div>
+          <div id="checkResults" role="status"></div>
+        </div>
+        <div class="card pad">
+          <h3>Model comparison</h3>
+          <p>
+            Compare the selected baseline with a candidate on a participant-defined trial list. Load a
+            local report from tools/score.mjs. Reports stay in this tab.
+          </p>
+          <button id="loadScore">Load report</button><input
+            id="scoreFile"
+            type="file"
+            hidden
+            accept=".json"
+          >
+          <div id="scores" role="status"></div>
+          <details>
+            <summary>Prepare an Adaption experiment</summary>
+            <p>
+              Capture separate, labeled sessions. Hold out validation and test examples. Export your
+              profile from Developer, then use the offline training converter and split manifest. See
+              docs/ADAPTION.md for approval gates and commands.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="api" class="panel card pad" hidden>
+        <h3>Local API</h3>
+        <p>
+          Share new events, region metadata, labels and your device name with the loopback server in
+          memory. Clients need the bearer token from the server terminal. Turning this off clears the
+          server copy.
+        </p>
+        <button id="share">Enable sharing</button>
+        <pre id="commands"></pre>
+        <div class="actions">
+          <button id="schema">Event schema</button><button id="profile">Export profile</button>
+        </div>
+        <p>
+          Profiles include calibration features and rules. Use Event log to export history separately.
+          They contain no source video.
+        </p>
+        <details>
+          <summary>Read-only agent connection</summary>
+          <p>
+            Set STATELENS_TOKEN in your local MCP client's environment to match the server. Point its
+            stdio command at this checkout.
+          </p>
+          <pre>node /absolute/path/to/StateLens/tools/mcp.mjs</pre>
+          <p>
+            List devices, inspect their twins and schemas, or retrieve observations, readings and recent
+            events. Only shared devices are available.
+          </p>
+        </details>
+        <details>
+          <summary>Webhook delivery</summary>
+          <p id="webStatus">Checking local configuration…</p>
+        </details>
+        <h3>Latest payload</h3>
+        <pre id="payload"></pre>
+      </section>
+    </main>
+    <dialog id="new">
+      <form id="newForm">
+        <h2>New device</h2>
+        <label
+          >Device name<input
+            required
+            maxlength="50"
+            id="device"
+            placeholder="Lab supply"
+            autofocus
+          ></label
+        ><label>Category<input id="category" maxlength="40" value="Instrument"></label>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button><button class="primary">Create device</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <footer class="wrap between">
+      <span>StateLens · Local workspace</span><span>For observation only · No safety-critical use</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+# Evidence ledger
+
+## Measured software behavior
+
+The saved observations below come from a local synthetic run on an Apple Silicon Mac using Node 26.8.1 and foreground Chrome 158.0.8127.108. Component and transport measurements were made on December 11, 2026 in Chicago. Both [optical results](SYNTHETIC.json) and [delivery results](STREAM.json) are available as JSON. These are development checks on generated inputs. No physical device, human experiment or sponsor model has been evaluated.
+
+| Check | Observed result | Scope |
+|---|---:|---|
+| Position within two source pixels | 48/48 | Generated translated supply at 800 × 480 with a textured reference |
+| Correct class or requested rejection | 48/48 | Same frames and artwork. Green and red were known. Blue and covered were expected to abstain |
+| Blocked scene rejected | 1/1 | One severe synthetic occlusion with scene lock |
+| Aligned digit strings | 20/20 | Four cells, 12.40–12.49 at two brightness settings |
+| Centered dial within 0.5 unit | 31/31 | −135° through 135° in 9° steps. Maximum absolute error about 0.0134 on the generated 0–100 scale |
+| Registration, crop and classification | 2.40 ms reported median, 3.70 ms p95 | Single LED over 48 processed inputs. Excludes capture, fixture rendering, event delivery and training |
+| Foreground rate, one region | 20.13 fps mean | Six displayed rates at 1.1-second intervals, 20 fps target |
+| Foreground rate, eight regions | 20.01 fps mean | 120 displayed rates over 120.798 s. One taught LED, seven overlapping untrained regions, scene lock on |
+| Browser event to separate SSE client | 5 ms median, 9 ms p95, 16 ms max | Same machine, integer wall milliseconds from event creation to receipt. Includes browser and loopback transport. Excludes waiting for recognition or scheduled logging |
+| Stream reconciliation | 944 unique IDs matched all 944 server records | Eight regions. Stored browser count verified after reload. No assertion of guaranteed future delivery |
+
+The optical harness uses known inputs from [the generated scene](../src/simulation.ts) and the same render used for the color references. It cycles brightness through 60%, 78%, 92% and 100%, uses bounded seeded noise of 0, ±5 or ±10 levels and horizontal offsets from −16 to 16 pixels. The independent code path for registration tests additional two-axis shifts and excessive motion. The pulse generator checks five frequency settings from 0.5 to 8 Hz at 10%, 25%, 50% and 90% duty. Those verify generated pulse widths and sampling inputs only. The participant's timing estimator is inactive.
+
+The optional spatial outlier check was exercised separately using synthetic examples and a dimmed image. It was off for the stored optical timing run. The fixed inputs make regressions easy to spot. They also constrain the problem heavily. The digit generator shares expected segment geometry with the decoder. The dial was drawn to match the reader's optical assumptions. The reported median uses the middle order statistic at zero-based index 24 for 48 timings. Latency and throughput depend on browser load. There is no hardware accuracy estimate, statistically independent validation, proof of all-day reliability or evidence that a general instrument can be read.
+
+## Reproduction
+
+Use the [source setup](DEPLOYMENT.md) with Chrome installed. With the default server running, open **Lab → Run checks** or run the two commands below from another terminal. Save a dated copy before replacing any earlier evidence. The second command starts an isolated local server on port 4396.
+
+```sh
+mkdir -p datasets
+node tools/bench.mjs datasets/optical-repeat.json
+node tools/stream-bench.mjs datasets/stream-repeat.json
+```
+
+Run `npm run check`, `npm run lint`, `npm test`, `npm run e2e` and `npm run test:package` from the checkout. The default suite uses isolated Playwright contexts and Chrome's fake camera. The generated VP8 replay in [tests/fixtures](../tests/fixtures/colors.webm) is six seconds at 320 × 180 and 15 fps, split between solid red and blue. Browser speech, audible output and operating-system notifications use intercepted interfaces. The [browser tests](../tests/studio.spec.mjs) launch a real Node MCP child against the live test API. One browser test intercepts the two participant imports and supplies fixed outputs. That test verifies transport and presentation only. Neither participant algorithm is part of the installed fixture.
+
+Install the matching Playwright Firefox and WebKit binaries for `npm run test:compat` or provide FIREFOX_PATH and WEBKIT_PATH pointing at existing Playwright executables. It opens a narrow 390 × 844 viewport on the default local server. Run `.venv/bin/python sponsor/test_adaptive.py` after [optional SDK setup](ADAPTION.md). No live sponsor call is needed. Recreate screenshots with `node tools/preview.mjs` and the captioned synthetic clip with `node tools/walkthrough.mjs`. The latter needs Playwright's video encoder and FFmpeg with libx264.
+
+## Defects encountered
+
+- Replay seek initially mixed the playhead and decoded sample timestamps. The interface now shows the playhead and keeps decoded media time for analysis when available.
+- A coarse angular maximum biased the centered dial. A refined weighted needle position improved the fixture. Off-axis dials, alternate colors and nonlinear scales remain outside scope.
+- Two windows could race during profile handoff. Exclusive locks now wait briefly for a release. The duplicate-window and fixed-interface checks passed five consecutive repetitions each.
+- A long interruption caused a capture test to exceed its deadline. The studio now cancels an incomplete example and resets working buffers after a processing gap longer than 1.5 seconds. The holdout and simulated-resume checks each passed three consecutive repetitions.
+- The scorer originally changed the macro F1 denominator when one model predicted an extra class. It now averages the classes with ground-truth support, preserving false predictions in the matrix.
+- A transport harness initially raised a stream error during cleanup. The reader now explicitly cancels its subscription before aborting.
+
+## Physical evaluation · participant design required
+
+Choose the questions, definitions, recording groups, trial counts, reference clocks and scoring procedure yourself. Use [physical operating instructions](PHYSICAL_TESTING.md) and [the scoring interface](ADAPTION.md). Complete the design section **before** collecting final evidence. Preserve failures and denominators, including abstentions.
+
+| Decision or result | Participant record |
+|---|---|
+| Question, hypotheses, success criteria and baseline revision | Pending |
+| Devices or controlled scenarios, camera, mount, settings and provenance | Pending |
+| Independent recording groups, repetitions and split rationale | Pending |
+| Source of truth, ambiguous intervals, alignment policy and evaluation units | Pending |
+| Light, distance, movement, occlusion, unfamiliar patterns and controls | Pending |
+| Freeze point, intended analyses, exclusions and treatment of invalid output | Pending |
+| Accuracy, confusion matrix, per-class precision and recall, macro F1 | Unmeasured |
+| Unknown rejection, false events per unit time, missed event rate | Unmeasured |
+| Detection latency, throughput, reading error, time to onboard | Unmeasured |
+| Matched baseline and candidate including per-condition results | Unmeasured |
+| Failure cases, uncertainty, proposed corrections and retest evidence | Pending |
+
+**Time alignment.** Use source-relative sample_ms for frame alignment. UTC timestamp marks event creation. A seek or reconnect can restart the source clock. Scheduled observations are sampled about once per source second per region. Use raw example sequences for debugging. A scheduled observation is not confirmation. Save the whole event log before retention rotates it.
+
+## Regression record · December 12, 2026
+
+| Suite | Actual outcome | Boundary |
+|---|---|---|
+| TypeScript checks, production compile and Biome lint | Passed | No type or lint diagnostics in the final run |
+| Node tests | 22 passed, 2 skipped, 0 failed | The two skipped contracts are the participant's irregular 2 Hz and transition-spike cases |
+| Playwright Chrome | 22 passed, 0 failed | Camera path uses fake media. Includes real loopback subscriptions, all seven stdio tools, held-out calibration, profile handoff, interrupted capture, spatial outlier alerts, held numerical rules and fixed participant interface fixtures |
+| WebKit 26.5 and Firefox 157 | Both smoke runs passed | Synthetic color, observation log, aligned digits and persistence in narrow desktop-browser viewports |
+| Optional Adaption SDK | 5 passed | Mocked requests, approvals, re-quoting, upload and download flow. No external execution |
+| Portable runtime | Passed | SHA-256 verified. Extracted to a new directory and exercised synthetic recognition, the local event log and dial |
+| npm audit | Zero reported vulnerabilities with optional packages omitted | Dependency advisory check only. This does not certify the application |
+
+Screenshots and the captioned clip are representative local runs. The browser regression suite checks narrow and desktop layouts at 320, 360, 390, 768, 1024 and 1440 pixels. No real mobile device, physical camera, operating-system alert delivery, screen-reader user study, external webhook endpoint, third-party agent application or hosted model was tested.

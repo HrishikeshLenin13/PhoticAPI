@@ -1,0 +1,39 @@
+# Assistance record
+
+The participant supplied the StateLens brief and specified the product, competition constraints, hardware goals and human-owned components. Document any additional tools used to prepare the brief when filing the final disclosure.
+
+During December 11, 2026, Chicago time, OpenAI Codex generated the initial application code, tests, original Blender scene, synthetic fixtures, build configuration, research summaries and documentation in this checkout. It ran the local server and automated checks, inspected screenshots and corrected defects. No specific model variant or reasoning setting is asserted. No code was reused from prior projects.
+
+As of this record, there is no participant-authored algorithm in this checkout. The temporal extractor and transition factory contain intentional inactive integration points. The participant owns their implementations and the evaluation design. Update this record with actual contributions, reasons, tests and any later AI review. Do not submit the current checkout as a completed human-authored entry.
+
+## External resources
+
+- [Competition rules](https://launchhacks-v.devpost.com/rules) require original work in the competition window, participant code, source, a video and attribution of code-generation tools. The [event page](https://launchhacks-v.devpost.com/) lists a December 15, 2026, 6 p.m. Pacific deadline. Verify changes and eligibility before entry.
+- The wording on external code does not clearly exempt ordinary libraries or sponsor SDKs. Confirm build and test tooling with organizers before entry. The monitoring application uses browser and Node built-ins at runtime. TypeScript, Node type declarations, Biome and Playwright are development tools. System fonts, custom SVG paths and native web APIs are used. Blender generated the product render from tools/instrument.py. FFmpeg produced the solid-color test recording. Chrome rendered the screenshots.
+- The [related-work review](docs/RELATED_WORK.md) and [sponsor notes](docs/ADAPTION.md) link research sources. No external code excerpts, preexisting project files or stock imagery were included. No Adaption calls, uploads, credit use, repository publication or deployment took place.
+
+## Draft attribution for the project description
+
+OpenAI Codex assisted with architecture, implementation of the browser studio and companion server, spatial recognition, test fixtures, debugging, research and documentation. See AI_USAGE.md for the contribution record. Add the actual human engineering contributions before submission.
+
+Codex also authored tools/walkthrough.mjs. Playwright recorded the local studio operating on synthetic inputs with explanatory captions. FFmpeg encoded the clip. It demonstrates the current interface and makes no physical performance claim.
+
+## Phase 2 update · December 11, 2026 in Chicago
+
+OpenAI Codex wrote the additional application code, optional integrations, scoring utilities, documentation, visual refinements, scripts and tests in this revision. This includes spatial scene registration and normalization, fixture generation, automatic region suggestions, numeric readers, the observational twin, display of supplied decisions and duration, automation conditions, profile validation, event service, webhook transport, MCP bridge, local packaging, benchmark views and the cost calculator. It also created the revised synthetic walkthrough and screenshots. The rule hold timer measures matches for a user-selected alert. It never confirms device transitions.
+
+The temporal extractor and state-transition factory remain inactive. Their original hashes were checked. Sample contract tests, example data, documentation and pseudocode were AI-assisted. No participant experiment design, measured physical results, personal algorithm authorship or eligibility is claimed. The participant must write these contributions personally and record what they did, which tools they used, what they changed and how they tested it. Current software work in this checkout is overwhelmingly AI-authored.
+
+Codex used local shell tools, browser automation, public web research and Context7 documentation lookup. The optional isolated Python environment uses the Adaption SDK pinned in [requirements](sponsor/requirements.txt) and HTTPX as a mock transport. The browser app, Node companion and stdio bridge have no third-party runtime package dependencies. Build and verification use npm, TypeScript, Node type definitions, Biome, Playwright, Chrome, Firefox, WebKit, Python, Blender and FFmpeg. See package-lock.json, [prior art](docs/RELATED_WORK.md), [API references](docs/API.md), [sponsor references](docs/ADAPTION.md) and [evidence](docs/BENCHMARKS.md). Source code was generated in this checkout. External tooling and dependencies remain subject to organizer clarification.
+
+The verification used generated signals, a fake camera, a generated replay, loopback processes, mock sponsor calls and a local stand-in for model responses. It did not exercise physical equipment, an external webhook, live Adaption jobs, hosted inference or real notification hardware. No sponsor dataset was uploaded or credit spent. No project code or submission was published in this work.
+
+Suggested project-description wording before participant additions
+
+> I used OpenAI Codex extensively to build and test StateLens, including the browser studio, spatial recognition, local event and agent services, optional Adaption tooling, fixtures, visuals and documentation. The contribution record and linked sources are in AI_USAGE.md.
+
+Before submission, replace this draft with a truthful final description of both the assistance and the participant's actual work. Keep the original attribution in the project description as well as in the repository.
+
+## Verification and handoff · December 12, 2026 in Chicago
+
+Codex completed the operating, competition and business documents, added regression coverage for interrupted capture, implemented an optional per-label spatial outlier check, and filtered automation conditions by region type. The outlier check uses robust spatial statistics without timestamps or pulse interpretation. Codex also prepared per-profile activation for the two participant hooks. A single browser contract test intercepts module requests and injects a literal signature and a prewritten decision. The supplied values do not interpret frames. The fixtures are local to the test and absent from the application and runtime bundle. The participant code and experiment design remain outstanding. All example economics, planned customer interviews and release milestones are hypothetical.

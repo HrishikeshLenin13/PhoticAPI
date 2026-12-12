@@ -1,0 +1,34 @@
+{
+  "name": "statelens",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HrishikeshLenin13/StateLens.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/server.js",
+    "check": "tsc --noEmit",
+    "lint": "biome lint backend src personal tests tools/*.mjs server.ts playwright.config.ts",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "e2e": "playwright test",
+    "format": "biome format --write backend src personal server.ts tests tools/*.mjs public/*.html public/*.css playwright.config.ts tsconfig.json biome.json",
+    "mcp": "node tools/mcp.mjs",
+    "bench": "node tools/bench.mjs",
+    "package": "npm run build && node tools/package.mjs",
+    "test:package": "npm run package && node tools/portable.mjs",
+    "test:compat": "node tools/compatibility.mjs",
+    "bench:stream": "npm run build && node tools/stream-bench.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
