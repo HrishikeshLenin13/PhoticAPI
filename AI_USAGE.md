@@ -9,7 +9,7 @@ As of this record, there is no participant-authored algorithm in this checkout. 
 ## External resources
 
 - [Competition rules](https://launchhacks-v.devpost.com/rules) require original work in the competition window, participant code, source, a video and attribution of code-generation tools. The [event page](https://launchhacks-v.devpost.com/) lists a December 15, 2026, 6 p.m. Pacific deadline. Verify changes and eligibility before entry.
-- The wording on external code does not clearly exempt ordinary libraries or sponsor SDKs. Confirm build and test tooling with organizers before entry. The monitoring application uses browser and Node built-ins at runtime. TypeScript, Node type declarations, Biome and Playwright are development tools. System fonts, custom SVG paths and native web APIs are used. Blender generated the product render from tools/instrument.py. FFmpeg produced the solid-color test recording. Chrome rendered the screenshots.
+- The wording on external code does not clearly exempt ordinary libraries or sponsor SDKs. Confirm build and test tooling with organizers before entry. The monitoring application uses browser and Node built-ins at runtime. TypeScript, Node type declarations, Biome, Playwright and axe-core are development tools. System fonts, custom SVG paths and native web APIs are used. Blender generated the product render from tools/instrument.py. FFmpeg produced the solid-color test recording. Chrome rendered the screenshots.
 - The [related-work review](docs/RELATED_WORK.md) and [sponsor notes](docs/ADAPTION.md) link research sources. No external code excerpts, preexisting project files or stock imagery were included. No Adaption calls, uploads, credit use, repository publication or deployment took place.
 
 ## Draft attribution for the project description
@@ -55,3 +55,11 @@ Before filing, add an accurate account of the code the participant actually wrot
 ## Phase 4 release work · December 12, 2026
 
 At the owner's direction, OpenAI Codex inspected the Git data, source snapshots, development logs and GitHub identity and published verified snapshots using actual import dates. [Development history](docs/HISTORY.md) records what could be recovered. This supersedes earlier statements about publication. Codex authored the Phase 4 software changes, test fixtures, review materials and documentation unless specifically credited otherwise. The account attribution reflects authorization to commit, separate from the source of the implementation. The owner reserved temporal extraction, transition decisions and the design of physical experiments. Adaption's live path is disabled pending eligibility confirmation. No sponsor usage or hardware results are claimed.
+
+
+### Release detail
+
+- Codex diagnosed the old failures and authored the separate randomized optical generator, constrained gain check and synthetic differential tests. The same assistant designed the software checks and the correction. The results have no independent field validation.
+- Codex wrote the device interval recorder, report summaries, interactive tutorial and six conditional contract tests. Browser fixtures use fake camera inputs and fixed module outputs for wiring verification. The personal TypeScript files remained byte-identical to their archived versions.
+- Codex refined Judge Mode, generated the standalone distribution and headers, hardened event boundaries and wrote release checks. It ran Chrome, WebKit and Firefox tests, axe-core automated checks and mock-only optional Python tests. It captured the [short video](docs/judge-demo.mp4) using the real synthetic pipeline and scripted captions. It drafted the README, Devpost copy, storyboard and evidence matrix.
+- The [rules](https://launchhacks-v.devpost.com/rules) and [event page](https://launchhacks-v.devpost.com/) were consulted again for the submission review. No application hosting, sponsor calls, physical recording or Devpost filing occurred. Future participant implementation and any later AI review should be logged separately with commit links.

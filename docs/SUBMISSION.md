@@ -1,90 +1,64 @@
-# StateLens · Devpost draft and recording plan
+# StateLens · Devpost submission copy
 
-**Draft only.** Rewrite the personal sections in the participant's voice after implementation. Replace the status with measured results and keep attribution in the description. No entry, deployment or video has been submitted.
+**Release draft.** The copy below describes verified work as of December 12. Complete the [participant checklist](HANDOFF.md), then revise the authorship and physical-results paragraphs with actual evidence before filing. The [storyboard](STORYBOARD.md) is a filming plan. A competition video has not been submitted.
 
-## Give the physical world an API
+## Project name
 
-**One-line pitch.** Teach a camera what a front-panel signal means, then let another program subscribe to observations with a timestamp, a crop identity and a reason to trust or question each reading.
+StateLens
 
-[Rehearse the first 30 seconds and questions](JUDGES.md) · [See the synthetic proof](judge-demo.mp4) · [Review the official criteria](RUBRIC.md)
+## Elevator pitch
 
-### Inspiration
+Teach a camera what an instrument’s light means. StateLens turns visible changes into inspectable events another program can read, even when the instrument has no usable API.
 
-The light on a bench instrument can tell the person standing beside it that a job is done. The software recording that job may have no way to know. I wanted the person who understands the machine to be able to teach that meaning directly.
+## Inspiration
 
-### What it does
+A lab instrument can announce that a job is finished to everyone standing beside it and still leave the software recording the experiment completely unaware. Its front panel already carries useful information. Could the person who understands the equipment teach a camera how to read it?
 
-StateLens watches selected parts of a camera feed or a local recording. You draw a region, show it an appearance and give that appearance a name. The studio displays the match, explains uncertain results and publishes time-stamped observations. Another program can subscribe locally, a rule can notify an operator and an aligned numerical display can become a CSV log.
+## What it does
 
-The current build supports single-frame visual matches, equal-cell seven-segment displays and a constrained red-needle dial. Blink recognition, confirmed state changes and physical evaluation await the participant contributions.
+StateLens lets an operator draw a box around a signal and name a short example. The studio shows the sampled crop, a similarity score and a reason for accepting or declining the match. A local rule can log an alert. A separate program can subscribe to observations and check their source, timestamp, region and evidence.
 
-### How it was built
+A browser-only tour uses a generated bench supply. Change the light, cover it, teach a new color and read the resulting event. The local studio adds camera input, private video replay, profile storage, calibrated numerical readers, an HTTP event stream and read-only tools. Camera frames stay in the browser. Sharing derived measurements is optional.
 
-The studio uses TypeScript, browser video capture, Canvas, IndexedDB, SVG and Web Locks. It compares normalized spatial samples with demonstrations. A scene lock uses stationary background detail to compensate for small shifts and brightness changes. A Node companion provides bearer-protected reads, a live event stream, optional signed notifications and a read-only MCP bridge. The browser can work locally without a cloud model.
+## How it was built
 
-### Challenges and accomplishments
+The TypeScript pipeline uses Canvas to sample a selected region. It compares color, quadrant brightness and variation with labeled examples. A scene lock can correct modest translation and illumination changes. If a dim patch fails the initial comparison, a second check asks whether one brightness adjustment explains its color and structure. A competing taught label with a compatible color direction vetoes the adjustment.
 
-A plausible wrong reading can be harder to catch than a missing one. The studio exposes the signal crop, similarity, uncertainty reason and source. It rejects weak or ambiguous matches and keeps observations separate from confirmed transitions. The graph preview is explicitly synthetic.
+The Node companion exposes selected observations over authenticated loopback endpoints and Server-Sent Events. IndexedDB retains profiles and bounded history. A log rule can fire directly on an observation. The separate participant interfaces for temporal features and confirmed transitions are still inactive in this release.
 
-Across three fresh synthetic seeds, the spatial classifier got 3,521 of 3,600 crops right. All 79 misses were dim signals. The revised gauge reader brought 540 of 540 generated dial readings within one unit, up from 475 on the same inputs. The decimal reader returned 705 correct numbers and declined 15. The previous reader got one more right but also made two incorrect readings.
+## Challenges
 
-In a 330-second software run, four separate subscribers each received the same 2,576 events in order. For the first subscriber, the time from event creation to receipt was 7 ms at the median and 13 ms at the 95th percentile. This excludes capture and recognition. The [paired report](PHASE3.md) records both builds and the [evidence ledger](BENCHMARKS.md) separates physical work still needed.
+A lower threshold can make a dim light easier to recognize while accepting more unfamiliar inputs. Of the original 79 misses, 75 amber examples lacked a clear lead over a competing label and four green ones were below threshold. Keeping the threshold fixed and fitting a constrained brightness change recovered those examples. Replaying those same cases was only a first check, so a second generator with different palettes and lighting was committed before revising the reader.
 
-### What the engineering showed
+## Accomplishments
 
-The replay position a user sees and the timestamp of the last decoded frame can differ. Separating them made the playback controls easier to interpret while preserving sample timing. A second lesson came from evaluation. A model that predicts an extra class can change the apparent macro F1 denominator. The scorer now uses the same supported truth classes for both systems.
+On 7,200 fresh synthetic crops, correct classifications rose from 6,582 to 6,817, or 91.42% to 94.68%. The revised reader recognized 896 of 1,200 dim examples, up from 661. It still missed 304. Both versions accepted 79 of 4,800 unknown examples. An aligned digit reader returned 705 exact strings and declined 15 of 720 generated cases.
 
-### Adaption status
+In a separate synthetic stream run of roughly five and a half minutes, four local subscribers received the same 2,584 event IDs in order. The first subscriber measured 15 ms at the 95th percentile from event creation to receipt. That clock excludes camera acquisition, recognition and confirmation. The [engineering report](https://github.com/HrishikeshLenin13/StateLens/blob/main/docs/PHASE4.md) includes data, reproduction commands and limitations. Physical performance remains unmeasured.
 
-An optional SDK workflow prepares structured training examples from reviewed signals, requests transformation estimates and can compare a locally served checkpoint with the baseline on identical trials. Only offline and mocked paths have been verified so far. There has been no live sponsor run. Before claiming sponsor use, include actual data provenance, a redacted job record, model and objective, comparison and limitations. Omit a prize claim without that evidence.
+## What the engineering showed
 
-### Impact and next steps
+The most informative result was the breakdown of errors. A high overall score obscured weaker performance on dim signals. Keeping unknowns, rejected known states and wrong labels separate showed exactly where the correction helped. An operator can inspect why a reading was withheld and decide whether to reposition the camera.
 
-A teaching lab could try a supervised log before buying a replacement instrument. That case depends on actual setup time, reading errors and review effort. The calculator shows how the conclusion changes if the operator still needs to check every result. The next steps are independent hardware testing, measuring useful coverage and understanding which setups repeatedly fail.
+Related products already use cameras to inspect meters and classify appearances. The design explored here combines operator-defined labels, local uncertainty evidence and a programmable event stream. The [prior-work comparison](https://github.com/HrishikeshLenin13/StateLens/blob/main/docs/RELATED_WORK.md) explains those overlaps.
 
-### Assistance and links
+## What comes next
 
-I used OpenAI Codex extensively for implementation, research, debugging, tests, synthetic assets and documentation. The [full disclosure](../AI_USAGE.md) records the division of work and tools. The final description must also describe the code and evaluation I personally completed.
+A teaching lab could try StateLens on existing equipment before replacing an instrument solely for logging. That idea needs operator feedback, independent trials, setup time, failure counts and a measurement of how often a person still has to check the reading. There are no verified savings or field results. The current tool is for observation only.
 
-[Target source repository](https://github.com/HrishikeshLenin13/StateLens) · [Local setup](../README.md) · [Technical overview](ARCHITECTURE.md) · [Prior work](RELATED_WORK.md) · [Captioned software preview](synthetic-demo.mp4). The current work is local. No public deployment link is available.
+## AI assistance and sponsor status
 
-## Recording script · about 150 seconds
+I used OpenAI Codex extensively. It generated most of the application, including the studio, spatial readers, companion, synthetic fixtures, release tooling, tests and documentation. It also provided debugging, design guidance and pseudocode. The current release reserves temporal extraction, state confirmation and the physical evaluation design for my own work. The [AI assistance record](https://github.com/HrishikeshLenin13/StateLens/blob/main/AI_USAGE.md) and [development history](https://github.com/HrishikeshLenin13/StateLens/blob/main/docs/HISTORY.md) explain the division of work and archived snapshot imports.
 
-Shoot only verified actions. Use a continuous take for the critical physical sequence where possible. Label every replay, screen-generated target and synthetic example throughout. Keep private tokens, unrelated surroundings and personal data off camera.
+Adaption is disabled pending eligibility confirmation. Optional offline planning and mock tests supplied no live sponsor results. No sponsor credits were used.
 
-| Time | Picture and evidence | Suggested narration |
-|---|---|---|
-| 0–12 s | Show the actual device and the visible indicator. Establish its real meaning | “This machine already tells me when its job is done. My software can't hear it.” |
-| 12–35 s | Connect the camera, draw the region, show the crop and record a named state | “I can teach that signal using a camera and a few examples. The instrument stays untouched.” |
-| 35–58 s | Show a separate, unfamiliar signal. Demonstrate independent recognition only if it works. Briefly show the participant code and explain the actual decision | “The important question is how much evidence is enough.” Explain the chosen timing and confirmation rules in the participant's own words |
-| 58–82 s | Change the device normally. Show client and studio side by side. Match the event ID, time and source. Show an alert | “Here is the event arriving in another program.” Identify the actual event type. Show the graph only if it reflects a real decision |
-| 82–98 s | Introduce a real unfamiliar or obstructed view. Keep an incorrect result visible if it happens | Explain exactly what happened, how the operator would notice and why the limitation matters |
-| 98–119 s | Show the separate physical display, the changing reading, chart and a matching CSV entry | “The same workflow can record an instrument reading. I can check the value against the original display.” |
-| 119–141 s | Show the participant's actual evaluation table and one failure. Include Adaption evidence only if real | Give denominators, conditions, measured results and limitations. Separate classification from delivery time |
-| 141–150 s | Return to the machine and the receiving program | “StateLens gives the physical world an API, without requiring the physical world to be rebuilt.” |
+## Built with
 
-The [short synthetic walkthrough](synthetic-demo.mp4) is a software preview. A competition recording still needs the participant's own explanation and original physical evidence.
+TypeScript, JavaScript, HTML, CSS, Canvas, MediaDevices, IndexedDB, Web Locks, Node.js, Server-Sent Events, SVG, MCP, Python for optional offline tooling, Blender for the synthetic instrument, FFmpeg, Playwright, axe-core and Biome.
 
-## Evidence to fill after human work
+## Project links and filing notes
 
-| Required before making this claim | Missing evidence |
-|---|---|
-| Participant engineering | Exact source revisions, design decisions in the participant’s words, self-written tests and a genuine debugging trace |
-| Physical validation | Device and camera, conditions, independent truth, split provenance, denominators, misses, wrong readings, abstentions, confirmed-event latency and missed or extra events |
-| Sponsor contribution, conditional | Eligibility, approved data digest, actual cost, redacted job ID, accepted and rejected derived rows, checkpoint and matched results. Omit sponsor performance claims if this stays empty |
-| Customer or economic impact | Consented evidence of workflow, actual setup and verification effort and relevant alternatives. Keep all unmeasured estimates labeled hypothetical |
-
-## Final gate
-
-The [LaunchHacks V rules](https://launchhacks-v.devpost.com/rules) require original project work within the competition window, participant-written code, source, a video and project-description attribution for code-generation tools. The [event page](https://launchhacks-v.devpost.com/) lists **December 15, 2026 at 6 p.m. Pacific, 8 p.m. Chicago time**. Recheck the listing and submit with time to verify receipt.
-
-- [x] Local application, setup guide, API reference, controlled optical checks, regression suites and evidence matrix prepared.
-- [x] Synthetic walkthrough and screenshots labeled. Sponsor paths separated from live monitoring.
-- [ ] Participant writes and explains the temporal extractor and state machine, adds original tests and personally designs the experiment. Keep real revision history.
-- [ ] Confirm eligibility, team size and organizer interpretation of the outside-code restrictions for npm development tools, the optional Adaption SDK and other tooling. The rule text does not expressly exempt standard libraries.
-- [ ] Complete [physical checks](PHYSICAL_TESTING.md), verify indicator meanings and independent truth, record errors and amendment history, then rerun all tests including the four participant contracts.
-- [ ] If pursuing the sponsor prize, verify the [age and account restrictions](ADAPTION.md), confirm credit redemption and approve the exact data release and costs separately. Preserve genuine platform evidence. Otherwise remove sponsor-performance language.
-- [ ] Update the write-up and [AI disclosure](../AI_USAGE.md) with actual human work, tools, resources and limitations. Check that every screenshot and number comes from the described build.
-- [ ] With approval, publish the reviewed source and genuine version history. Exclude keys, datasets, recordings without consent and local credentials. Verify access and a clean install as a judge. The local API must stay on loopback.
-- [ ] Record and caption the final video. Verify audio, permissions and the share link from a signed-out browser. Confirm any size or duration limits in the submission form.
-- [ ] Confirm applicable award selections. Review the final entry, submit with permission and verify receipt before the cutoff.
+- [GitHub source and history](https://github.com/HrishikeshLenin13/StateLens) · [Setup](https://github.com/HrishikeshLenin13/StateLens#try-it-in-under-a-minute) · [Captioned synthetic preview](https://github.com/HrishikeshLenin13/StateLens/blob/main/docs/judge-demo.mp4)
+- Use a real signed-out-accessible final video URL once filmed. The software preview alone omits required human work. Add a hosted demo only after approval and a successful live check. No public app URL exists at this checkpoint.
+- For the gallery, lead with the real device beside its result. Follow with a cropped, redacted event view, [desktop Judge Mode](judge.png), [mobile controls](judge-mobile.png) and [synthetic evidence](evidence.png). Label each source.
+- Before submission, keep direct AI attribution and add exactly what you personally wrote, the relevant commit links, tests and the measured outcomes of your own design. Check the [rules](https://launchhacks-v.devpost.com/rules), [rubric](RUBRIC.md) and [event listing](https://launchhacks-v.devpost.com/). No score or sponsor prize is claimed.

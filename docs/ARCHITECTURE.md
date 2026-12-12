@@ -1,6 +1,6 @@
 # Architecture and operating limits
 
-The browser owns the capture session, calibration, local decisions and history. The Node process serves compiled static files and provides actual loopback access for another process. Neither the optional Python tools nor an internet connection sit in the monitoring path. See [the system diagram](../README.md#system-boundary).
+The browser owns the capture session, calibration, local decisions and history. The Node process serves compiled static files and provides actual loopback access for another process. Neither the optional Python tools nor an internet connection sit in the monitoring path. See [the system diagram](../README.md#from-pixels-to-a-second-program).
 
 ## A frame through the system
 

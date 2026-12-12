@@ -58,7 +58,7 @@ Reopening a video creates a new session ID. Group those IDs under one original r
 
 ## Work one small revision at a time
 
-1. Open the project in your editor. Read [Sample, Temporal, Match and Decision](../src/types.ts) beside the two participant files. Trace one small hand-drawn signal through the boxes in the [architecture diagram](../README.md#system-boundary). A function receives data and returns one answer. A closure retains its own memory between calls. Write down which data you want to remember and why.
+1. Open the project in your editor. Read [Sample, Temporal, Match and Decision](../src/types.ts) beside the two participant files. Trace one small hand-drawn signal through the boxes in the [architecture diagram](../README.md#from-pixels-to-a-second-program). A function receives data and returns one answer. A closure retains its own memory between calls. Write down which data you want to remember and why.
 2. Make an initial baseline record before editing. Save the output from the commands below with the date and your notes. Four conditional cases should skip while both hooks abstain. A skip is unfinished work.
 3. Work on the timing file first. Write your own function in stages and try it on paper before turning on the feature. Use the sample clock, report frequencies in cycles per second and duty as a fraction. Check the vector against itself and an unrelated example. A reliable signature with an empty or changing vector cannot support meaningful distance comparisons.
 4. Enable only your first hook. Run the focused test command. Two timing cases should now execute. Compare the first unexpected value with your hand calculation. If the shift test fails, check whether the absolute recording start leaked into a relative measurement. Explain your own choices about noise and insufficient evidence. Preserve failing examples.
@@ -82,7 +82,7 @@ npm run e2e
 | The graph is empty | Verify that confirmations are enabled, monitoring is active, the correct region is selected and real state.changed rows exist |
 | A test passes but a new recording fails | Keep the recording in its original split. Document the failure and decide how a future revision should be judged on fresh evidence |
 
-The four bundled checks are AI-authored **software interface examples**. Their fixture tolerances do not choose any physical trial, acceptance criterion, adjudication rule or experimental design for you.
+The six bundled checks are AI-authored **software interface examples**. Their fixture tolerances do not choose any physical trial, acceptance criterion, adjudication rule or experimental design for you.
 
 ## Interactive review
 
