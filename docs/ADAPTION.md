@@ -22,7 +22,7 @@ python3.13 -m venv .venv
 .venv/bin/python sponsor/test_adaptive.py
 ```
 
-The prepared development environment was created with uv. Its dependency check is `uv pip check --python .venv/bin/python`. The fresh standard-library virtual environment above includes pip. Both passed the nine mock tests. The SDK is pinned to adaption 0.21.0. Keep all input, output and credentials private. The scripts refuse to overwrite existing outputs. Use a new file for each revision.
+The prepared development environment was created with uv. Its dependency check is `uv pip check --python .venv/bin/python`. The fresh standard-library virtual environment above includes pip. Both environments passed the nine Phase 3 checks. Phase 4 adds an enforced eligibility hold test. The SDK is pinned to adaption 0.21.0. Keep all input, output and credentials private. The scripts refuse to overwrite existing outputs. Use a new file for each revision.
 
 ## Inventory and recording groups
 
@@ -75,7 +75,9 @@ Open **Lab → Load report**. The JSON contains the input digest, source types, 
 
 An optional top-level adjudication object accepts integer hits, extras and misses, positive minutes and optional arrays latencyMs and readingErrors. Those must come from your own independent event alignment. The scorer computes false events per minute, missed fraction, mean latency and mean absolute reading error. It does not derive event counts from classification trials. Report absent metrics as unmeasured.
 
-## Only after separate permission for data release and costs
+## Disabled integration reference
+
+**The public release has no live SDK client factory.** All CLI actions except the local plan fail closed, even if credentials and approval flags are present. The following historical operator reference is inactive. Keep it disabled pending organizer confirmation of eligibility under applicable sponsor terms, a separately reviewed implementation change and explicit permission for any transfer or expense. Do not enter or share credentials while this hold is active.
 
 The following are operator instructions for future approved use. Nothing here has been run against the sponsor. Check the competition's third-party tooling rules, credit balance and service terms. Verify destination, contents, budget and scope before each remote operation. Do not paste keys into chat or save them in the repository. Use an isolated shell. Read the key silently, then read the reviewed SHA-256 from plan.
 
@@ -154,7 +156,7 @@ Documentation checked on December 12, 2026.
 
 | What was checked | Consequence for this project |
 |---|---|
-| [Python SDK authentication and errors](https://docs.adaptionlabs.ai/api/python/) | The Python process uses ADAPTION_API_KEY, a fixed API host and zero SDK retries. A missing key fails locally. Check authentication for 401, permissions for 403, IDs for 404 and schema for 422. After 429, timeouts or server errors, check status and credit history before any retry. Never send an API key through the browser |
+| [Python SDK authentication and errors](https://docs.adaptionlabs.ai/api/python/) | The SDK supports ADAPTION_API_KEY. The disabled release does not read a live key or construct a real client. A missing key fails locally. Check authentication for 401, permissions for 403, IDs for 404 and schema for 422. After 429, timeouts or server errors, check status and credit history before any retry. Never send an API key through the browser |
 | [File ingestion](https://docs.adaptionlabs.ai/api/python/resources/datasets/methods/create/) and [ready training data](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) | StateLens accepts a reviewed two-column JSONL with a string instruction and a JSON-encoded string response. Standard upload prepares material for adaptation. The raw branch explicitly maps prompt to instruction and completion to response for a training-ready table. The SDK also uses a presigned storage URL during upload. Remote transfers require prior approval |
 | [Adapt estimates](https://docs.adaptionlabs.ai/api/python/resources/datasets/methods/adapt/) and [similar-row expansion](https://docs.adaptionlabs.ai/adaptive-data/expand-data/) | Quotes contact the service. An adaptation estimate can save configuration without launching the job. The runner requests a fresh quote and rejects missing, non-finite or excessive amounts. Expansion requests new rows. Neither quote covers a separate training job. Reconcile actual costs in the account |
 | [Dataset evaluation](https://docs.adaptionlabs.ai/adaptive-data/evaluate-dataset-quality/) | Run the separate evaluation command below using the resulting dataset ID. Wait for a terminal status. A skipped, failed or incomplete evaluation supplies no improvement claim. Sponsor grades describe dataset quality. Device classification still requires identical independent trials on the local baseline and candidate |
@@ -168,4 +170,4 @@ After the approved adaptation and its ingestion checks, query dataset quality se
 .venv/bin/python sponsor/adaptive.py evaluation --id "$DERIVED" --remote
 ```
 
-**Offline verification.** Nine tests use a synthetic row, intercepted SDK calls, an intercepted object-store PUT and local temporary files. They exercise the exact-byte approval boundary, stricter JSON parsing, SDK request construction, quote rejection, training guards, model listing, checkpoint retrieval, rate limiting, download staging and separate quality status. No account, acceptance response, credit balance, dataset, deployment, checkpoint or measured sponsor improvement exists from these tests. Keep the [receipt checklist](SUBMISSION.md) empty for live work until it happens.
+**Offline verification.** Ten tests use a synthetic row, intercepted SDK calls, an intercepted object-store PUT and local temporary files. They exercise the exact-byte approval boundary, stricter JSON parsing, SDK request construction, quote rejection, training guards, model listing, checkpoint retrieval, rate limiting, download staging and separate quality status. No account, acceptance response, credit balance, dataset, deployment, checkpoint or measured sponsor improvement exists from these tests. Keep the [receipt checklist](SUBMISSION.md) empty for live work until it happens.

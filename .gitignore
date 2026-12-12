@@ -14,3 +14,26 @@ __pycache__/
 .env.*
 !.env.example
 release/
+
+# Physical evidence and credentials stay on the operator's machine.
+private/
+recordings/
+measurements/
+exports/
+site/
+*.pem
+*.p12
+*.key
+*.jsonl
+*.csv
+*.mov
+*.m4v
+*.mp4
+*.webm
+!docs/judge-demo.mp4
+!docs/synthetic-demo.mp4
+!tests/fixtures/colors.webm
+device*.json
+events*.json
+statelens-trial*.json
+statelens-benchmark*.json

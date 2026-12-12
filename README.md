@@ -99,4 +99,4 @@ Install Chrome for the browser checks. Playwright uses a fake media device and a
 - [Prior work](docs/RELATED_WORK.md) · [Commercial hypotheses](docs/BUSINESS.md) · [Judging evidence](docs/RUBRIC.md) · [Submission draft and checklist](docs/SUBMISSION.md)
 - [Landing page](docs/home.png) · [Phone layout](docs/phone.png) · [Mobile studio](docs/mobile.png) · [Profiles](docs/devices.png) · [Automation](docs/rules.png) · [Graph fixture](docs/graph.png) · [Developer](docs/api.png) · [Lab](docs/lab.png) · [Hypothetical calculator](docs/calculator.png)
 
-The [target repository](https://github.com/HrishikeshLenin13/StateLens) has no published copy of this local work yet. Review the [assistance record](AI_USAGE.md) and confirm competition tooling rules before release.
+See the [repository and snapshot history](docs/HISTORY.md). Review the [assistance record](AI_USAGE.md) and confirm competition tooling rules before release.

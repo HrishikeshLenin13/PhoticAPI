@@ -51,3 +51,7 @@ The participant's two inactive files were checked against their original hashes.
 > I used OpenAI Codex extensively. It generated most of the current implementation, including the browser studio, spatial readers, local API, optional sponsor tooling, synthetic artwork, Judge Mode, tests and documentation. It also helped with research, debugging, interface specifications and pseudocode. The contribution history is in AI_USAGE.md.
 
 Before filing, add an accurate account of the code the participant actually wrote, their evaluation design, evidence of tests and any additional tools or AI assistance. Keep the attribution in the Devpost description itself. A source archive alone is insufficient evidence of individual work.
+
+## Phase 4 release work · December 12, 2026
+
+At the owner's direction, OpenAI Codex inspected the Git data, source snapshots, development logs and GitHub identity and published verified snapshots using actual import dates. [Development history](docs/HISTORY.md) records what could be recovered. This supersedes earlier statements about publication. Codex authored the Phase 4 software changes, test fixtures, review materials and documentation unless specifically credited otherwise. The account attribution reflects authorization to commit, separate from the source of the implementation. The owner reserved temporal extraction, transition decisions and the design of physical experiments. Adaption's live path is disabled pending eligibility confirmation. No sponsor usage or hardware results are claimed.

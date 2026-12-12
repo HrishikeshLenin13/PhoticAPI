@@ -1,4 +1,4 @@
-"""Opt-in Adaption job runner. No SDK import or network access during a local plan."""
+"""Eligibility hold. Only offline plans and injected test transports are enabled. No SDK import or network access during a local plan."""
 import argparse
 import hashlib
 import json
@@ -60,7 +60,7 @@ def parse(argv):
     p.add_argument("--operation", choices=["adapt", "expand"], default="adapt")
     p.add_argument("--raw", action="store_true")
     p.add_argument("--model")
-    p.add_argument("--remote", action="store_true", help="Allow a sponsor connection")
+    p.add_argument("--remote", action="store_true", help="Reserved for offline transport tests during the eligibility hold")
     p.add_argument("--approve-upload", help="Reviewed training file SHA-256")
     p.add_argument("--approve-estimate", type=float, help="Maximum acceptable quoted credits")
     p.add_argument("--approve-training", help="Reviewed dataset ID after manual pricing check")
@@ -76,6 +76,8 @@ def parse(argv):
 
 def run(args, client_factory=None):
     action, uid = args.action, args.id
+    if action != "plan" and client_factory is None:
+        raise ValueError("Adaption is disabled pending organizer confirmation of eligibility. Offline plan only.")
     if action in ("plan", "upload"):
         approved = args.file.read_bytes()
         stats = inspect_rows(args.file, approved)
@@ -92,14 +94,8 @@ def run(args, client_factory=None):
     if action in ("adapt", "expand") and (args.approve_estimate is None or
             not math.isfinite(args.approve_estimate) or args.approve_estimate < 0):
         raise ValueError("Request a quote first and approve the estimate")
-    if client_factory is None:
-        from adaption import Adaption
-        if not os.getenv("ADAPTION_API_KEY"):
-            raise ValueError("Missing ADAPTION_API_KEY")
-        # Keep the target fixed and retries explicit. Never use an arbitrary environment URL.
-        client = Adaption(base_url="https://api.prod.adaptionlabs.ai", max_retries=0)
-    else:
-        client = client_factory()
+    # Only an injected offline test double reaches the SDK contract checks.
+    client = client_factory()
     if action == "upload":
         opts = dict(processing_mode="raw", column_mapping=COLUMNS) if args.raw else {}
         # Upload the exact approved bytes even if the original path is replaced.

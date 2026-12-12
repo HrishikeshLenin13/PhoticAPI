@@ -42,6 +42,17 @@ class Sponsor(unittest.TestCase):
     def invoke(self,*args):
         return run(parse(list(args)),lambda:self.sdk)
 
+    def test_eligibility_hold_blocks_all_real_actions_even_with_flags(self):
+        from adaptive import ACTIONS
+        for action in ACTIONS:
+            if action == "plan":
+                continue
+            args = parse([action,"--id","x","--file",str(self.path),"--remote",
+                          "--model","test","--approve-training","x","--approve-estimate","99"])
+            with self.assertRaisesRegex(ValueError,"eligibility"):
+                run(args)
+        self.assertFalse(self.requests)
+
     def test_gates(self):
         for args in [["status","--id","x"],["upload","--file",str(self.path),"--remote"],
                      ["train","--id","x","--remote"],["adapt","--remote","--id","x"]]:

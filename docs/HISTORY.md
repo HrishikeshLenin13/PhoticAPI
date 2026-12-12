@@ -1,0 +1,14 @@
+# Development and contribution record
+
+The public history starts with two verified snapshot imports on December 12, 2026. Those commits have the timestamps of the imports. The development dates below describe the work. There were zero earlier Git commits to preserve or attribute.
+
+| Chicago date | Work and evidence | Git history |
+|---|---|---|
+| December 11 | Initial implementation, fake-camera and synthetic browser checks. The surviving development log recorded eight browser passes. No standalone Phase 1 tree was available | Included in the first complete snapshot |
+| December 11–12 | Studio, numerical readers, event service, local storage, optional tooling, generated fixtures and documentation. The Phase 2 source archive contained 79 files | [First complete snapshot](https://github.com/HrishikeshLenin13/StateLens/commit/07e3a9cd6c7bd5f4035f091161a470ba9d2615f3) |
+| December 12 | Phase 3 Judge Mode, spatial reliability work, storage and transport changes and evidence. The Phase 3 archive contained 99 files | [Phase 3 snapshot](https://github.com/HrishikeshLenin13/StateLens/commit/4635e446af725c0e9d38d8fe609a43cb8e966504) |
+| December 12 onward | Release engineering, usability, analysis, security and verification | [Current commit history](https://github.com/HrishikeshLenin13/StateLens/commits/main/) |
+
+Before importing, the checkout had an unborn codex/statelens branch, zero Git objects, no valid refs, reflog entries, tags, stashes or recoverable dangling objects. The remote advertised no refs. The archived sources passed SHA-256 verification and both staged trees were checked byte for byte. Development notes, test logs and generated files establish milestones but cannot recover exact edit history or individual authorship.
+
+The repository owner's verified login and GitHub-provided private commit address are used for work performed at their direction. [AI_USAGE.md](../AI_USAGE.md) records the extensive work done by OpenAI Codex. GitHub account association does not demonstrate that the owner wrote AI-generated code. Participant contributions must be identifiable through actual subsequent changes. No historical author or timestamp was synthesized.
