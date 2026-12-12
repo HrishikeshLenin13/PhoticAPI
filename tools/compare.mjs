@@ -3,8 +3,9 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { metrics } from "./score.mjs";
 import { resolve } from "node:path";
+const release = process.argv[4] === "--phase4";
 const old = process.argv[2];
-if (!old || resolve(old) === process.cwd()) throw Error("Supply a separate, built Phase 2 checkout");
+if (!old || resolve(old) === process.cwd()) throw Error("Supply a separate, built baseline checkout");
 const seeds = [916247, 20261215, 78243];
 function run(root) {
   const runs = seeds.map((seed) =>
@@ -68,11 +69,16 @@ const report = {
   developmentSeed: 3107,
   scope:
     "Pooled confusion matrices include null. Timing percentiles per seed only. Identical generated inputs. Two independent identical log rules. No physical or transition results.",
-  phase2: run(old),
-  phase3: run("."),
+  [release ? "phase3" : "phase2"]: run(old),
+  [release ? "phase4" : "phase3"]: run("."),
 };
-writeFileSync(process.argv[3] ?? "docs/STRESS.json", JSON.stringify(report, null, 2) + "\n");
-for (const { classification: c, runs, ...rest } of [report.phase2, report.phase3])
+writeFileSync(
+  process.argv[3] ?? (release ? "docs/RECOVERY.json" : "docs/STRESS.json"),
+  JSON.stringify(report, null, 2) + "\n",
+);
+for (const { classification: c, runs, ...rest } of release
+  ? [report.phase3, report.phase4]
+  : [report.phase2, report.phase3])
   console.log(
     c.accuracy,
     c.macroPrecision,

@@ -195,3 +195,26 @@ test("stalled local companion bounds the pending queue and stale work cannot res
   await pub.ready();
   assert.equal(errors, 1);
 });
+
+test("bounded dim-light recovery keeps brightness ambiguity, shadow and threshold safeguards", () => {
+  const lamp = (rgb) => {
+    const data = new Uint8ClampedArray(12 * 12 * 4);
+    for (let i = 0; i < data.length; i += 4) data.set([...rgb, 255], i);
+    return sample({ width: 12, height: 12, data }, 0);
+  };
+  const example = (label, rgb) => ({ label, samples: [lamp(rgb)] });
+  const known = example("A", [204, 62, 22]),
+    model = train([known]);
+  const dark = lamp([132, 40, 14]);
+  const recovered = classify(model, dark, 0.85);
+  assert.equal(recovered.label, "A");
+  assert.match(recovered.reason, /gain adjusted/);
+  assert.ok(recovered.similarity < 1);
+  assert.equal(classify(model, dark, 0.99).label, null);
+  assert.equal(classify(model, lamp([64, 20, 7]), 0.85).label, null);
+  assert.equal(classify(model, lamp([118, 108, 116]), 0.85).label, null);
+  assert.equal(classify(model, { ...dark, cells: [10, 70, 70, 70] }, 0.85).label, null);
+  assert.equal(classify(train([known, example("B", [211, 64, 24])]), dark, 0.85).label, null);
+  assert.equal(classify(model, known.samples[0], 0.85).reason, "Single frame");
+  assert.equal(classify(model, dark, 0.85, null).label, null);
+});

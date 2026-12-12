@@ -1,0 +1,351 @@
+{
+  "source": "synthetic",
+  "seeds": [
+    540823,
+    191107,
+    220665,
+    937741
+  ],
+  "threshold": 0.85,
+  "scope": "48 randomized four-color palettes, two references per label. Independent spatial crops, no physical camera or timing claims.",
+  "phase3": {
+    "classification": {
+      "count": 7200,
+      "accuracy": 0.9141666666666667,
+      "classes": [
+        "A",
+        null,
+        "B",
+        "C",
+        "D"
+      ],
+      "matrix": [
+        [
+          516,
+          156,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          4721,
+          25,
+          14,
+          25
+        ],
+        [
+          0,
+          121,
+          455,
+          0,
+          0
+        ],
+        [
+          0,
+          130,
+          0,
+          446,
+          0
+        ],
+        [
+          0,
+          132,
+          0,
+          0,
+          444
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "A",
+          "total": 672,
+          "precision": 0.9717514124293786,
+          "recall": 0.7678571428571429,
+          "f1": 0.85785536159601
+        },
+        {
+          "label": null,
+          "total": 4800,
+          "precision": 0.8975285171102662,
+          "recall": 0.9835416666666666,
+          "f1": 0.9385685884691849
+        },
+        {
+          "label": "B",
+          "total": 576,
+          "precision": 0.9479166666666666,
+          "recall": 0.7899305555555556,
+          "f1": 0.8617424242424242
+        },
+        {
+          "label": "C",
+          "total": 576,
+          "precision": 0.9695652173913043,
+          "recall": 0.7743055555555556,
+          "f1": 0.861003861003861
+        },
+        {
+          "label": "D",
+          "total": 576,
+          "precision": 0.9466950959488273,
+          "recall": 0.7708333333333334,
+          "f1": 0.8497607655502393
+        }
+      ],
+      "macroF1": 0.8737862001723439,
+      "unknownRejection": 0.9835416666666666
+    },
+    "counts": {
+      "n": 7200,
+      "correct": 6582,
+      "wrongLabel": 0,
+      "missed": 539,
+      "falseAccept": 79
+    },
+    "groups": {
+      "dim": {
+        "n": 1200,
+        "correct": 661,
+        "wrongLabel": 0,
+        "missed": 539,
+        "falseAccept": 0
+      },
+      "ordinary": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "unseen hue": {
+        "n": 1200,
+        "correct": 1124,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 76
+      },
+      "partial shadow": {
+        "n": 1200,
+        "correct": 1197,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 3
+      },
+      "unlit": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "near neutral": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      }
+    },
+    "perSeed": {
+      "191107": {
+        "n": 1800,
+        "correct": 1641,
+        "wrongLabel": 0,
+        "missed": 134,
+        "falseAccept": 25
+      },
+      "220665": {
+        "n": 1800,
+        "correct": 1648,
+        "wrongLabel": 0,
+        "missed": 133,
+        "falseAccept": 19
+      },
+      "540823": {
+        "n": 1800,
+        "correct": 1649,
+        "wrongLabel": 0,
+        "missed": 136,
+        "falseAccept": 15
+      },
+      "937741": {
+        "n": 1800,
+        "correct": 1644,
+        "wrongLabel": 0,
+        "missed": 136,
+        "falseAccept": 20
+      }
+    }
+  },
+  "phase4": {
+    "classification": {
+      "count": 7200,
+      "accuracy": 0.9468055555555556,
+      "classes": [
+        "A",
+        null,
+        "B",
+        "C",
+        "D"
+      ],
+      "matrix": [
+        [
+          587,
+          85,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          4721,
+          25,
+          14,
+          25
+        ],
+        [
+          0,
+          81,
+          495,
+          0,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          507,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          0,
+          507
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "A",
+          "total": 672,
+          "precision": 0.9750830564784053,
+          "recall": 0.8735119047619048,
+          "f1": 0.9215070643642073
+        },
+        {
+          "label": null,
+          "total": 4800,
+          "precision": 0.939502487562189,
+          "recall": 0.9835416666666666,
+          "f1": 0.9610178117048346
+        },
+        {
+          "label": "B",
+          "total": 576,
+          "precision": 0.9519230769230769,
+          "recall": 0.859375,
+          "f1": 0.9032846715328468
+        },
+        {
+          "label": "C",
+          "total": 576,
+          "precision": 0.9731285988483686,
+          "recall": 0.8802083333333334,
+          "f1": 0.9243391066545124
+        },
+        {
+          "label": "D",
+          "total": 576,
+          "precision": 0.9530075187969925,
+          "recall": 0.8802083333333334,
+          "f1": 0.9151624548736462
+        }
+      ],
+      "macroF1": 0.9250622218260094,
+      "unknownRejection": 0.9835416666666666
+    },
+    "counts": {
+      "n": 7200,
+      "correct": 6817,
+      "wrongLabel": 0,
+      "missed": 304,
+      "falseAccept": 79
+    },
+    "groups": {
+      "dim": {
+        "n": 1200,
+        "correct": 896,
+        "wrongLabel": 0,
+        "missed": 304,
+        "falseAccept": 0
+      },
+      "ordinary": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "unseen hue": {
+        "n": 1200,
+        "correct": 1124,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 76
+      },
+      "partial shadow": {
+        "n": 1200,
+        "correct": 1197,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 3
+      },
+      "unlit": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "near neutral": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      }
+    },
+    "perSeed": {
+      "191107": {
+        "n": 1800,
+        "correct": 1697,
+        "wrongLabel": 0,
+        "missed": 78,
+        "falseAccept": 25
+      },
+      "220665": {
+        "n": 1800,
+        "correct": 1707,
+        "wrongLabel": 0,
+        "missed": 74,
+        "falseAccept": 19
+      },
+      "540823": {
+        "n": 1800,
+        "correct": 1709,
+        "wrongLabel": 0,
+        "missed": 76,
+        "falseAccept": 15
+      },
+      "937741": {
+        "n": 1800,
+        "correct": 1704,
+        "wrongLabel": 0,
+        "missed": 76,
+        "falseAccept": 20
+      }
+    }
+  }
+}

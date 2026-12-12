@@ -2,7 +2,7 @@
   "name": "statelens",
   "private": true,
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HrishikeshLenin13/StateLens.git"
@@ -25,7 +25,8 @@
     "test:compat": "node tools/compatibility.mjs",
     "bench:stream": "npm run build && node tools/stream-bench.mjs",
     "stress": "npm run build && node tools/stress.mjs",
-    "compare": "npm run build && node tools/compare.mjs"
+    "compare": "npm run build && node tools/compare.mjs",
+    "bench:light": "npm run build && node tools/light.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
