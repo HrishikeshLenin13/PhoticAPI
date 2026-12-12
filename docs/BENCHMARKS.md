@@ -2,7 +2,7 @@
 
 ## Phase 4 release
 
-[Engineering report and reproduction](PHASE4.md) · [New light test](LIGHT.json) · [Original regression set](RECOVERY.json) · [Controlled browser run](CONTROLLED_PHASE4.json) · [Streaming run](SOAK_PHASE4.json)
+[Engineering report and reproduction](PHASE4.md) · [New light test](LIGHT.json) · [Original regression set](RECOVERY.json) · [Controlled browser run](CONTROLLED_PHASE4.json) · [Streaming run](SOAK_PHASE4.json) · [Post-filtering repeat](SOAK_PHASE4_REPEAT.json)
 
 The [fresh light evaluation](LIGHT.json) reached 6,817 correct of 7,200. Dim matches rose from 661 to 896 of 1,200. Counts of false accepts held at 79 of 4,800 unknowns. These are synthetic crop classifications. A hardware report must follow the participant's [evaluation decisions](#physical-evaluation--participant-design-required). Capture with [Device test](PHYSICAL_TESTING.md) and keep identifiable files off GitHub.
 
@@ -13,6 +13,7 @@ The [fresh light evaluation](LIGHT.json) reached 6,817 correct of 7,200. Dim mat
 | Automated accessibility | No violations reported in 17 screen states for the selected axe WCAG A and AA tags. Five viewport widths per state checked for overflow | Additional Judge tour coverage at eight widths. Manual screen reader and real phone checks outstanding |
 | Browser-only release | File and HTTP each passed in Chrome 158, WebKit 26.5 and Firefox 157 | Six runs, opt-in browser event read, restart and no secondary requests. No hosted origin tested |
 | Local runtime | Extracted package passed. WebKit and Firefox passed narrow studio checks | Mobile-sized desktop views |
+| GitHub reproduction | Clean installation at 8618f6f, build, lint, unit tests and extracted runtime passed. Both paired comparisons reproduced from the published snapshots | macOS arm64, Node 26.8.1 and npm 11.19.0. Timing fields excluded from replay equality |
 | Optional integration | Ten Python checks passed using local mocks. Dependency check passed | No Adaption calls, credentials or sponsor results |
 
 The regression command is `npm run e2e`. Use `npm run test:public` for both standalone paths and `npm run audit:release` to inspect tracked files and historical objects against the release filters. A passing automated audit does not certify accessibility, privacy or security. The previous release records below preserve their original measurement scopes.

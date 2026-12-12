@@ -47,6 +47,8 @@ The separate [Chrome optical bench](CONTROLLED_PHASE4.json) recorded 48 of 48 po
 
 The [first foreground run](SOAK_PHASE4.json) used eight regions, one learned LED and seven overlapping untrained crops with the scene lock enabled. Four same-host subscribers each received 2,584 identical ordered event IDs in 330.954 seconds. The first subscriber measured 6 ms median, 15 ms p95 and 77 ms maximum from browser event creation to receipt. The mean displayed analysis rate was 20.00 fps. The companion retained the newest 2,000 IDs and the browser reported the same history count after a reload. Sampling, device response and any confirmation delay occur before that timer. There was other browser test activity on the host. The run preceded the final metadata filtering change.
 
+A [second run after metadata filtering](SOAK_PHASE4_REPEAT.json) delivered 2,584 ordered IDs per subscriber in 330.877 seconds with four subscribers. The first reader measured 6 ms median, 14 ms p95 and 61 ms maximum. Mean displayed rate was 20.00 fps. Both retention checks passed again. The one-millisecond p95 difference is too small to support a performance improvement claim.
+
 ## Reproduce the comparison
 
 Use Node 24.2+ and npm in a full checkout with history. These commands use temporary paths and keep the checked-in evidence unchanged. The historical source is an authentic archived snapshot imported on December 12. See the [history record](HISTORY.md).
@@ -62,7 +64,7 @@ node tools/compare.mjs "$scratch/baseline" "$scratch/replay.json" --phase4
 node tools/light.mjs "$scratch/baseline" "$scratch/light.json"
 ```
 
-Results include seed lists, matrices, counts and runtime version. The generated classification counts should reproduce. Timing will vary. Run `node tools/bench.mjs` with the local studio running to check browser behavior. Run `BENCH_SECONDS=330 npm run bench:stream` to measure four subscribers on an isolated loopback server.
+A fresh GitHub clone of revision 8618f6f rebuilt both readers on December 12 with Node 26.8.1. The fresh light report matched byte for byte. The replay report matched after omitting the p50 and p95 timing fields. Results include seed lists, matrices, counts and runtime version. The generated classification counts should reproduce. Timing will vary. Run `node tools/bench.mjs` with the local studio running to check browser behavior. Run `BENCH_SECONDS=330 npm run bench:stream` to measure four subscribers on an isolated loopback server.
 
 ## What remains unmeasured
 

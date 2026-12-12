@@ -10,7 +10,7 @@ As of this record, there is no participant-authored algorithm in this checkout. 
 
 - [Competition rules](https://launchhacks-v.devpost.com/rules) require original work in the competition window, participant code, source, a video and attribution of code-generation tools. The [event page](https://launchhacks-v.devpost.com/) lists a December 15, 2026, 6 p.m. Pacific deadline. Verify changes and eligibility before entry.
 - The wording on external code does not clearly exempt ordinary libraries or sponsor SDKs. Confirm build and test tooling with organizers before entry. The monitoring application uses browser and Node built-ins at runtime. TypeScript, Node type declarations, Biome, Playwright and axe-core are development tools. System fonts, custom SVG paths and native web APIs are used. Blender generated the product render from tools/instrument.py. FFmpeg produced the solid-color test recording. Chrome rendered the screenshots.
-- The [related-work review](docs/RELATED_WORK.md) and [sponsor notes](docs/ADAPTION.md) link research sources. No external code excerpts, preexisting project files or stock imagery were included. No Adaption calls, uploads, credit use, repository publication or deployment took place.
+- The [related-work review](docs/RELATED_WORK.md) and [sponsor notes](docs/ADAPTION.md) link research sources. No external code excerpts, preexisting project files or stock imagery were included. During the initial pass there were no Adaption calls, uploads, credit use, repository publication or deployment. The Phase 4 entry below covers the later GitHub publication.
 
 ## Draft attribution for the project description
 

@@ -12,3 +12,21 @@ The public history starts with two verified snapshot imports on December 12, 202
 Before importing, the checkout had an unborn codex/statelens branch, zero Git objects, no valid refs, reflog entries, tags, stashes or recoverable dangling objects. The remote advertised no refs. The archived sources passed SHA-256 verification and both staged trees were checked byte for byte. Development notes, test logs and generated files establish milestones but cannot recover exact edit history or individual authorship.
 
 The repository owner's verified login and GitHub-provided private commit address are used for work performed at their direction. [AI_USAGE.md](../AI_USAGE.md) records the extensive work done by OpenAI Codex. GitHub account association does not demonstrate that the owner wrote AI-generated code. Participant contributions must be identifiable through actual subsequent changes. No historical author or timestamp was synthesized.
+
+
+## Phase 4 milestones
+
+The following work is dated December 12, 2026 in Chicago. The two earlier entries above are snapshot imports. The order below matches the fast-forward history on main and codex/statelens. Run `git log --reverse --format='%h %aI %cI %s'` for exact author and commit times. The release verification commit that adds this table also records the second stream run.
+
+| Revision | Work |
+|---|---|
+| 0eba9f9 | Snapshot provenance, exclusions and sponsor hold |
+| f7a239a | Independent synthetic generator and error categories |
+| bc50e4e | Spatial gain correction and paired comparisons |
+| f5bdbd8 | Guided measurement, reports and fixture tests |
+| ca4bc9c | Participant tutorial and conditional integration tests |
+| 1f7ad93 | Judge flow, evidence panel and accessibility checks |
+| 2b6467a | Self-contained static build and browser matrix |
+| d4eacbd | Metadata filtering and release audit |
+| 8ce5462 | Optical report, first stream test and captioned demo |
+| 8618f6f | Submission copy, rubric, storyboard and handoff |
