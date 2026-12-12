@@ -1,0 +1,60 @@
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 18px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.workbench .wide {
+  grid-column: 1 / -1;
+}
+.workbench .card {
+  min-width: 0;
+}
+.workbench p,
+.workbench li {
+  color: #b4c6ce;
+  max-width: 68ch;
+  margin: 12px 0;
+}
+.workbench h2,
+.workbench h3 {
+  margin: 12px 0;
+}
+.workbench ol {
+  padding-left: 21px;
+  margin: 22px 0;
+}
+.workbench li::marker,
+.workbench [role="status"] {
+  color: var(--mint);
+}
+.workbench fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.workbench label {
+  margin: 12px 0;
+}
+.workbench small {
+  color: var(--muted);
+}
+.workbench progress {
+  display: block;
+  margin: 18px 0;
+  width: 100%;
+  accent-color: var(--mint);
+}
+.workbench button {
+  white-space: normal;
+}
+.workbench .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

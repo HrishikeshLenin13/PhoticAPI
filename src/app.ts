@@ -1,3 +1,4 @@
+import { field } from "./field.js";
 import { guide, indicators, present, proof, resetGuide } from "./judge.js";
 import { Publisher } from "./publisher.js";
 import { lab } from "./lab.js";
@@ -267,6 +268,18 @@ const currentSource = () =>
       : source === "synthetic"
         ? "Synthetic"
         : "Disconnected";
+const bench = field(
+  () => ({
+    device: d,
+    region: r,
+    source,
+    session,
+    monitoring,
+    recording: !!record,
+    ready: ready && !(source === "replay" && video.paused),
+  }),
+  () => tab("observe"),
+);
 function blank() {
   el("result").classList.remove("uncertain");
   put("channels", "");
@@ -276,6 +289,7 @@ function blank() {
   plot([], false);
 }
 function resetTrace() {
+  bench.stop("Capture reset");
   traces.clear();
   confirmed.clear();
   observations.clear();
@@ -296,6 +310,8 @@ function resetTrace() {
 }
 function monitor(on: boolean) {
   monitoring = on;
+  if (!on) bench.stop("Monitoring stopped");
+  if (!el("field").hidden) bench.refresh();
   clock.reset();
   confirmed.clear();
   if (!on && d && !judging) channel?.postMessage({ offline: d.id });
@@ -463,6 +479,8 @@ function tab(id: string) {
   for (const panel of document.querySelectorAll<HTMLElement>(".panel")) panel.hidden = panel.id !== id;
   for (const btn of document.querySelectorAll<HTMLElement>("[data-tab]"))
     btn.classList.toggle("selected", btn.dataset.tab === id);
+  if (id === "field") bench.refresh();
+  else bench.stop("Left device test");
   if (id === "events") {
     select("graphRegion").replaceChildren(...d.regions.map((a) => new Option(a.name, a.id)));
     if (r) select("graphRegion").value = r.id;
@@ -1277,7 +1295,10 @@ function analyze(now: number) {
   }
   lastFrameAt = wall;
   const t = source === "synthetic" ? now : lastMedia * 1000;
-  ready = true;
+  if (!ready) {
+    ready = true;
+    if (!el("field").hidden) bench.refresh();
+  }
   nFrames++;
   if (now - fpsStart >= 1000) {
     put(
@@ -1319,6 +1340,8 @@ function analyze(now: number) {
       numeric = a.mode !== "color";
     const { dx, dy, gain } = alignment;
     const bounds = { ...a, x: a.x + dx, y: a.y + dy };
+    const measuring = bench.active && a === r;
+    const origin = measuring ? performance.now() : 0;
     const frame = cropFrame(feed, bounds, tr.crop);
     correct(frame, gain);
     const s = sample(frame, t);
@@ -1395,6 +1418,7 @@ function analyze(now: number) {
           : { label: null, similarity: null, reason: "Single-frame reading", reliable: true }
         : classify(tr.model, s, d.threshold, timing);
     const value = match.reliable ? reading : null;
+    const analysisMs = measuring ? performance.now() - origin : 0;
     tr.values.push(issue ? null : numeric ? value : s.mean);
     if (tr.values.length > 240) tr.values.shift();
     if (a === r && ui) {
@@ -1418,10 +1442,11 @@ function analyze(now: number) {
     }
     const decision = monitoring && !numeric ? tr.machine?.(match, t) : null;
     if (decision) confirmed.set(a.id, decision);
-    if (ui || log || decision) {
+    if (ui || log || decision || measuring) {
       const event = eventFor(d, a, source, match, s, value, null, timing?.hz);
       event.quality = { scene: reference ? alignment.score : null, gain, dx, dy, issue };
       annotateState(event, confirmed.get(a.id));
+      if (measuring) bench.add(event, analysisMs);
       observations.set(a.id, event);
       if (log) batch.push(event);
       if (decision)

@@ -7,6 +7,7 @@
     <link rel="icon" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/judge.css">
+    <link rel="stylesheet" href="/workbench.css">
     <script type="module" src="/src/app.js"></script>
   </head>
   <body>
@@ -259,7 +260,7 @@
       <div class="tabs" id="tabs">
         <button data-tab="observe">Monitor</button><button data-tab="events">Event log</button
         ><button data-tab="rules">Automations</button><button data-tab="api">Developer</button
-        ><button data-tab="lab">Lab</button>
+        ><button data-tab="lab">Lab</button><button data-tab="field">Device test</button>
       </div>
       <div id="setup" class="setup">
         <span>Connect a source</span><span>Frame a signal</span><span>Teach or calibrate</span
@@ -642,6 +643,108 @@
         <h3>Recent alerts</h3>
         <div id="alerts"></div>
       </section>
+      <section hidden id="field" class="panel workbench">
+        <div class="card pad">
+          <span class="badge" id="fieldSource"></span>
+          <h2>Test a device</h2>
+          <p id="fieldSetup" role="status"></p>
+          <ol>
+            <li>
+              Mount a camera facing an indicator or display. Keep people and private details out of view.
+            </li>
+            <li>
+              In Monitor, frame one region. Teach its labels or calibrate the display on separate
+              material. Start monitoring.
+            </li>
+            <li>
+              Follow your written test plan. Check the true state independently and keep it steady for
+              the full interval.
+            </li>
+          </ol>
+          <button id="fieldBack">Return to Monitor</button>
+          <p>
+            Leaving this tab interrupts measurement. Reports live in memory until reload. Normal
+            monitoring still saves derived events. Turn off sharing for private work.
+          </p>
+        </div>
+        <div class="card pad">
+          <h3>Reference interval</h3>
+          <form id="fieldForm">
+            <fieldset id="fieldInputs">
+              <label id="fieldCamera"
+                >Camera subject<select required id="fieldOrigin">
+                  <option value="">Choose a source</option>
+                  <option value="operator-reported device">Actual device · self-reported</option>
+                  <option value="controlled target">Controlled optical target</option>
+                  <option value="test fixture">Virtual camera · test fixture</option>
+                </select></label
+              >
+              <label
+                >Recording group<input
+                  required
+                  id="fieldGroup"
+                  maxlength="64"
+                  placeholder="Anonymous session ID"
+                ></label
+              >
+              <label
+                >Condition<input
+                  required
+                  id="fieldCondition"
+                  maxlength="100"
+                  placeholder="Your test condition"
+                ></label
+              >
+              <label
+                ><span id="fieldLabel">Reference</span><input
+                  required
+                  step="any"
+                  id="fieldTruth"
+                  maxlength="64"
+                  aria-describedby="fieldKnown"
+                ></label
+              >
+              <small id="fieldKnown"></small>
+              <label><input type="checkbox" id="fieldUnknown">Unknown or unreadable reference</label>
+              <label
+                >Duration in seconds<input
+                  required
+                  type="number"
+                  id="fieldSeconds"
+                  min="1"
+                  max="300"
+                  step="1"
+                ></label
+              >
+              <button id="fieldStart" class="primary">Measure interval</button>
+            </fieldset>
+          </form>
+          <progress
+            hidden
+            id="fieldProgress"
+            max="1"
+            value="0"
+            aria-label="Interval progress"
+          ></progress>
+          <span id="fieldClock"></span>
+          <button hidden id="fieldStop">Stop and exclude</button>
+          <p id="fieldStatus" role="status"></p>
+        </div>
+        <div class="card pad wide">
+          <h3>Session report</h3>
+          <p id="fieldStats"></p>
+          <p id="fieldErrors"></p>
+          <div class="actions">
+            <button id="fieldExport">Download benchmark</button
+            ><button id="fieldReset">Clear session</button>
+          </div>
+          <p>
+            JSON includes reference labels, timings and frame predictions. It excludes images and
+            interrupted intervals from scores. A camera source alone cannot establish physical
+            validation.
+          </p>
+        </div>
+      </section>
       <section hidden id="lab" class="panel">
         <div class="card pad judgeOnly" id="jReport">
           <div class="between">
@@ -697,7 +800,8 @@
           >
           <div id="scores" role="status"></div>
           <details>
-            <summary>Adaption · offline planning only</summary><p>Remote actions are disabled pending organizer confirmation of eligibility.</p>
+            <summary>Adaption · offline planning only</summary>
+            <p>Remote actions are disabled pending organizer confirmation of eligibility.</p>
             <p>
               Capture separate, labeled sessions. Hold out validation and test examples. Export your
               profile from Developer, then use the offline training converter and split manifest. See

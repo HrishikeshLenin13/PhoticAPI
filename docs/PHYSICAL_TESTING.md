@@ -10,6 +10,16 @@
 4. Frame the subject front-on with some stationary texture around it. Avoid reflections and overexposed highlights. Verify that the displayed picture and the physical device agree. A camera permission failure, source loss, glare or insufficient resolution is a result to record. Reconnect after correcting it.
 5. Keep a session log outside the app. Record source, dates, camera settings, actual distance, lighting, expected values, reference timestamps and reasons for any exclusions. A local profile stores derived features and events. It does not save the source video. Use an independent recording method with permission if you need reviewable video or timing truth.
 
+## Guided measurement and export
+
+Open **Device test** after following the relevant calibration instructions below. This panel measures stable intervals of the selected region, using its real predictions at processing cadence. Choose your own protocol and freeze it before gathering test data.
+
+1. Confirm the source and region. When using a camera, declare the subject as an actual device, controlled target or virtual fixture. The browser cannot verify that declaration. Synthetic and replay sources are labeled automatically. Disable sharing and external actions before working with private data.
+2. Enter a nonidentifying recording group and condition. Independently establish the true label or number, or explicitly select the unknown reference. Enter your own interval length from 1 to 300 seconds. Start monitoring if prompted.
+3. Select **Measure interval** and keep the target stable and the tab visible. The panel measures automatically and hides live answers while the interval runs. Leaving the panel, stopping monitoring, hiding the window or a long capture gap interrupts the interval. Stop and exclude if truth changes. Preserve interrupted attempts and explain exclusions. Use a separate clock and event log for state boundaries.
+4. Review the counts and choose **Download benchmark** before reloading or changing source, subject, profile or calibration. Move the JSON to a private folder. A tab holds up to 200 intervals or 60,000 analyzed frames. **Clear session** discards the in-memory report. Saved profiles and event histories are managed separately.
+5. Review individual trials and the pooled summary. Matrix rows are true labels and columns predictions. Null means unknown. Macro F1 includes labels present in truth or predictions. A missed known reference is an abstention. A false accept is a prediction on an unknown reference. Numeric MAE excludes unreadable samples and is paired with coverage. Missing denominators produce null. Frame rates use elapsed time. The p95 timer measures crop through regional prediction, excluding camera, whole-scene registration, rendering and actions. Repeated frames within an interval are correlated. Never describe these as independent device trials.
+
 ## Indicator or switch
 
 1. Verify the meaning of the visible appearance with the device's own documentation or a known action. Draw a tight box over the signal. **Find LED** can suggest a saturated area. Verify the crop and rename the region. Select **Visual state**. Drag to move or use the corner to resize. With a region button focused, arrow keys move it and Shift plus arrows resize it.

@@ -11,6 +11,7 @@ const files = [
   "public/instrument.png",
   "public/style.css",
   "public/judge.css",
+  "public/workbench.css",
   "docs/STRESS.json",
   "public/logo.svg",
   "tools/mcp.mjs",
