@@ -51,7 +51,7 @@ Reopening a video creates a new session ID. Group those IDs under one original r
 
 1. Start from your own notes and edit only the relevant participant source for each algorithm. `extractTemporal(window: readonly Sample[]): Temporal | null` is the timing hook. Set `temporalEnabled` in that same file only after you have written it. Leave the spatial baseline intact. Empty, repeated and irregular samples are good tests for your own choices.
 2. In the other file return a `Machine` from `createMachine()`. Its call signature is `(observation: Match, t: number) => Decision | null`. There is a capability check during startup. Keep the factory free of side effects. The runtime creates new instances per region for monitoring. Confirmations must use the supplied source clock. The host adds duration only after a decision. It does not infer state changes.
-3. Run `npm run check`, `npm run lint`, `npm test` and `npm run e2e`. The four skipped contract tests in [participant.test.mjs](../tests/participant.test.mjs) activate independently. Add your own tests to the suite. Neither a contract pass nor the browser test that injects fixed fixture outputs measures real algorithm quality.
+3. Run `npm run check`, `npm run lint`, `npm test` and `npm run e2e`. The six conditional contract tests in [participant.test.mjs](../tests/participant.test.mjs) activate independently. Add your own tests to the suite. Neither a contract pass nor the browser test that injects fixed fixture outputs measures real algorithm quality.
 4. Reload the app after building. Open **Monitor → Capture settings**. Enable **Use temporal signatures for this profile** and **Confirm state changes for this profile** when the implementations are installed. The switches appear only for available hooks or previously enabled profiles. Both start off on new profiles. Changing them stops monitoring. Recheck calibration and then explicitly restart. Store the spatial reference export before switching. Use fresh sequences for a timing profile and keep the one-frame demo for the spatial path.
 5. A reliable temporal signature is compared by the same distance and score-gap policy as other examples. Missing timing evidence abstains. The comparison chart always describes spatial separation. Inspect the waveform, optional evidence.hz and reason. Check that only your confirmations reach **Event log → State graph** with the synthetic preview off. Try state-entered, exited, changed and maintained rules and inspect raw event IDs.
 6. Complete your own design record in [the evidence ledger](BENCHMARKS.md) and follow [the collection guide](PHYSICAL_TESTING.md). Fill the manifest and trial list yourself. The scorer respects the exported profile's timing flag and rejects a timing profile if the module is unavailable. Review your errors before updating the [assistance record](../AI_USAGE.md) with personal contributions. Document any later AI review honestly.
@@ -83,3 +83,17 @@ npm run e2e
 | A test passes but a new recording fails | Keep the recording in its original split. Document the failure and decide how a future revision should be judged on fresh evidence |
 
 The four bundled checks are AI-authored **software interface examples**. Their fixture tolerances do not choose any physical trial, acceptance criterion, adjudication rule or experimental design for you.
+
+## Interactive review
+
+Open any profile → **Tutorial**. Complete Timing and Changes by hand and use Integration to check your work. The panel has no arbitrary code runner. Edit your own TypeScript files locally and rebuild. From the project directory run the following commands with the development dependencies and Chrome installed.
+
+```sh
+npm run verify:personal
+npm run check
+npm run lint
+npm test
+npm run e2e
+```
+
+The first command builds, runs six conditional Node tests and exercises the tutorial in Chrome. Pending modules produce skips. A second browser test supplies literal answers solely to verify feedback. It does not measure your code. After installing both modules, require six Node passes with zero skips. Reload the studio, choose **Run interface checks**, inspect the two individual results, then test the actual profile switches as described above. Review source, tests and failure examples before using any result in the submission. Your protocol and evaluation remain separate work.

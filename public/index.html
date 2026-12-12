@@ -260,7 +260,8 @@
       <div class="tabs" id="tabs">
         <button data-tab="observe">Monitor</button><button data-tab="events">Event log</button
         ><button data-tab="rules">Automations</button><button data-tab="api">Developer</button
-        ><button data-tab="lab">Lab</button><button data-tab="field">Device test</button>
+        ><button data-tab="lab">Lab</button><button data-tab="field">Device test</button
+        ><button data-tab="tutorial">Tutorial</button>
       </div>
       <div id="setup" class="setup">
         <span>Connect a source</span><span>Frame a signal</span><span>Teach or calibrate</span
@@ -642,6 +643,109 @@
         <div id="ruleList"></div>
         <h3>Recent alerts</h3>
         <div id="alerts"></div>
+      </section>
+      <section hidden id="tutorial" class="panel workbench">
+        <div class="card pad wide">
+          <span class="badge">Participant workshop</span>
+          <h2>From samples to state changes</h2>
+          <p>
+            Work through each example, then write your code in your own editor. Read
+            <code>src/types.ts</code> and <code>docs/BUILD_YOUR_CORE.md</code> for interfaces and
+            pseudocode. This page runs compiled local modules only.
+          </p>
+          <div class="actions">
+            <button id="lessonTime" aria-controls="timeTask">1 · Timing</button
+            ><button id="lessonChange" aria-controls="changeTask">2 · Changes</button
+            ><button id="lessonReview" aria-controls="reviewTask">3 · Integration</button>
+          </div>
+        </div>
+        <div class="card pad">
+          <div id="timeTask">
+            <h3>Measure one cycle by hand</h3>
+            <p>
+              In this synthetic sketch the light rises at 130 ms, falls at 330 ms and rises at 630 ms.
+              What are the frequency and the fraction of the cycle with the light on?
+            </p>
+            <form id="timeQuiz">
+              <label>Frequency in Hz<input type="number" step="any" id="timeHz" required></label>
+              <label
+                >Duty fraction from 0 to 1<input type="number" step="any" id="timeDuty" required></label
+              >
+              <button class="primary">Check calculation</button>
+            </form>
+            <p role="status" id="timeHelp"></p>
+            <h3>Write your extractor</h3>
+            <p>
+              Open <code>personal/temporal.ts</code>. Write <code>extractTemporal</code> for an ordered
+              window of Sample objects. Return null on insufficient evidence or provide a fixed-length
+              finite vector with reliability. Decide how to handle gaps, noise and steady light. Set
+              <code>temporalEnabled</code> when ready.
+            </p>
+          </div>
+          <div id="changeTask" hidden>
+            <h3>Separate a match from a decision</h3>
+            <p>
+              Suppose A is confirmed. A single unreliable B is followed by A. Which event is justified by
+              that single frame under the spike-rejection contract?
+            </p>
+            <form id="changeQuiz">
+              <label
+                >Choose a response<select id="changeAnswer" required>
+                  <option value="">Choose an event</option>
+                  <option>state.changed</option>
+                  <option>signal.observed</option>
+                </select></label
+              >
+              <button class="primary">Check choice</button>
+            </form>
+            <p role="status" id="changeHelp"></p>
+            <h3>Write your state machine</h3>
+            <p>
+              Open <code>personal/transitions.ts</code>. Make <code>createMachine()</code> return a fresh
+              function per region. Accept a Match and a time in milliseconds. Return null or one Decision
+              with previous, current and at. Choose your initialization, confirmation and unknown
+              policies. Use the supplied clock.
+            </p>
+          </div>
+          <div id="reviewTask" hidden>
+            <h3>Verify the whole path</h3>
+            <p>
+              Run <code>npm run verify:personal</code> in the project folder. Read the test names and
+              skipped count. Run <code>npm test</code> and <code>npm run e2e</code> and reload this tab.
+            </p>
+            <ol>
+              <li>
+                Enable installed modules in Monitor → Capture settings on a separate profile. Teach fresh
+                sequences. Keep a spatial baseline.
+              </li>
+              <li>
+                Check unknowns, source gaps and two independent regions. Compare observed and confirmed
+                events in Event log. Leave the preview graph off.
+              </li>
+              <li>
+                Document your choices, add tests and request a review of your diff and redacted failures.
+                Design your own evaluation in <code>docs/BENCHMARKS.md</code>.
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="card pad">
+          <span class="badge">Isolated synthetic fixtures</span>
+          <h3>Check installed code</h3>
+          <p>
+            Test the actual modules loaded in this browser. These examples never enter profiles, rules or
+            device reports.
+          </p>
+          <button id="testHooks" class="primary">Run interface checks</button>
+          <div role="status">
+            <p id="timeResult"></p>
+            <p id="changeResult"></p>
+          </div>
+          <p>
+            A passing example verifies one interface path. Review the source and test new cases before
+            drawing conclusions about performance.
+          </p>
+        </div>
       </section>
       <section hidden id="field" class="panel workbench">
         <div class="card pad">

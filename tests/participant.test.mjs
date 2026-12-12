@@ -73,3 +73,49 @@ test("participant transition interface · two independent regions use supplied c
   }
   assert.equal(changes.filter((e) => e.previous === "A" && e.current === "B").length, 1);
 });
+
+test("participant timing output reaches both training and prediction, held-out fixtures stay excluded", {
+  skip: !temporalEnabled,
+}, async () => {
+  const { train, classify } = await import("../dist/src/optics.js");
+  const samples = Array.from({ length: 61 }, (_, i) =>
+    sample({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(i % 10 < 5 ? 240 : 30) }, i * 50),
+  );
+  const model = train(
+    [
+      { label: "Pulse", samples },
+      { label: "Unseen", samples, held: true },
+    ],
+    true,
+  );
+  assert.equal(model.length, 1);
+  const timing = extractTemporal(samples.map((x) => ({ ...x, t: x.t + 8000 })));
+  assert.ok(timing?.reliable);
+  const match = classify(model, samples.at(-1), 0.85, timing);
+  assert.equal(match.label, "Pulse");
+  assert.equal(classify(model, samples[0], 0.85, null).label, null);
+});
+test("participant decision reaches a typed change event with correct sample time", {
+  skip: !createMachine(),
+}, async () => {
+  const { device, region, eventFor, annotateState } = await import("../dist/src/model.js");
+  const d = device("Test", "Synthetic fixture"),
+    r = region("Test"),
+    next = createMachine();
+  const changes = [];
+  for (let t = 0; t < 8000; t += 50) {
+    const match = { label: t < 4000 ? "A" : "B", reliable: true, similarity: 1, reason: "Fixture" };
+    const decision = next(match, t);
+    if (decision?.current !== "B") continue;
+    const event = eventFor(d, r, "synthetic", match, null, null, decision);
+    changes.push(event);
+    assert.equal(event.event_type, "state.changed");
+    assert.equal(event.previous_state, "A");
+    assert.ok(event.sample_ms >= 4000 && event.sample_ms <= t);
+    const observed = eventFor(d, r, "synthetic", match, { t: t + 250, rgb: [1, 2, 3], mean: 2 }, null);
+    annotateState(observed, decision);
+    assert.equal(observed.current_state, "B");
+    assert.equal(observed.state_duration_ms, t + 250 - decision.at);
+  }
+  assert.equal(changes.length, 1);
+});

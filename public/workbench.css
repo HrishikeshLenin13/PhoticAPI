@@ -58,3 +58,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.workbench [aria-pressed="true"] {
+  color: var(--mint);
+  border-color: var(--mint);
+  background: #142b2c;
+}
+#tutorial code {
+  color: #d3f6f2;
+}
+#tutorial form {
+  padding-bottom: 8px;
+}

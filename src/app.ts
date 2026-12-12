@@ -1,3 +1,4 @@
+import { tutorial } from "./tutorial.js";
 import { field } from "./field.js";
 import { guide, indicators, present, proof, resetGuide } from "./judge.js";
 import { Publisher } from "./publisher.js";
@@ -192,6 +193,7 @@ function steps() {
 calculator();
 lab();
 const transitionReady = createMachine() !== null;
+tutorial(transitionReady);
 function newMachine() {
   return d.confirmations && transitionReady ? createMachine() : null;
 }
