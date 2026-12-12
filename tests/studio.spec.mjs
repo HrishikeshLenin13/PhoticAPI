@@ -46,7 +46,12 @@ test("scene lock compensates for motion, dimming and noise and rejects severe oc
   await expect(p.locator("#result")).toHaveText("50 %");
   await p.fill("#angle", "81");
   await p.press("#angle", "Tab");
-  await expect(p.locator("#result")).toHaveText(/^8[0-1](\.\d+)? %$/);
+  // 81° maps to 80% of the calibrated span. Check both sides of the target
+  // within the bench's half-unit tolerance, including fractional readings.
+  await expect
+    .poll(async () => Math.abs(parseFloat(await p.locator("#result").textContent()) - 80))
+    .toBeLessThanOrEqual(0.5);
+  await expect(p.locator("#result")).toContainText("%");
   await p.selectOption("#pattern", { label: "Digits" });
   await p.check("#autoCutoff");
   await p.fill("#light", "42");

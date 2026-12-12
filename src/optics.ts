@@ -134,6 +134,19 @@ export function classify(
   if (!useTiming && bestSpatial > 0.26) return unknown("Outside learned appearances", first?.[1]);
   if (!first || first[1] < threshold) return unknown("Below similarity threshold", first?.[1]);
   if (second && first[1] - second[1] < 0.04) return unknown("Ambiguous match", first[1]);
+  // A partially covered bright indicator can retain a very close mean color.
+  // Reject a new deep quadrant shadow only when the learned appearance is uniform.
+  if (!useTiming && current.mean > 20 && Math.min(...current.cells) < 0.66 * current.mean) {
+    const compatible = model.some(
+      (entry) =>
+        entry.label === first[0] &&
+        entry.vectors.some((v) => {
+          const cells = v.slice(3, 7);
+          return Math.min(...cells) < 0.2 * cells.reduce((a, b) => a + b, 0);
+        }),
+    );
+    if (!compatible) return unknown("Partial cover or new shadow", first[1]);
+  }
   const anomaly = unusual(model.find((entry) => entry.label === first[0])?.guard, current);
   if (anomaly) return { ...unknown("Unusual appearance · " + anomaly.feature, first[1]), anomaly };
   return {

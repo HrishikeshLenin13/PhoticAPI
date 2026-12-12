@@ -10,6 +10,8 @@ const files = [
   "public/index.html",
   "public/instrument.png",
   "public/style.css",
+  "public/judge.css",
+  "docs/STRESS.json",
   "public/logo.svg",
   "tools/mcp.mjs",
   "AI_USAGE.md",

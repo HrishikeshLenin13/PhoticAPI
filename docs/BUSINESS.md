@@ -36,3 +36,26 @@ Those prices are interview prompts. The paid features have not been built. At $4
 2. Validate on local, noncritical use cases. A second possible pilot is a visible IT status panel. Accessible spoken cues for appliances require co-design with users, a dependable way to aim the camera and a fall-back cue. Educational robotics or a read-only agent can consume observations with source and freshness checks. No autonomous response is provided.
 3. If pilots succeed, separate capture into an edge process with bounded spooling, health monitoring, replay-safe delivery and measured resource budgets. Keep video local. Add authenticated per-user ingestion, device identity, role-based access, deletion controls and explicit retention before considering shared deployment.
 4. Offer managed configuration and approved connectors only after addressing installation drift, support burden, network outages and security review. A curated profile library would need independent performance records. Industrial monitoring, maintenance decisions and regulated uses require substantially more validation. Avoid using this prototype to protect people or equipment.
+
+## The first purchase decision
+
+Focus the first conversations on **managers of shared university electronics teaching benches** with recurring, low-consequence lab exercises and older equipment beside an existing computer. Ask a technician who actually prepares the benches to demonstrate a recent check. Then ask the manager and campus IT who can approve a camera and software. The [MxD retrofit project](https://www.mxdusa.org/project/cameras-capture-digital-info-from-legacy-machines/) and [commercial inspection products](RELATED_WORK.md) establish the legitimacy of optical retrofits. They provide no evidence of purchasing intent at a university.
+
+A pilot would need an approved fixed mount, adequate light, a front-on view, a visible browser window, local storage, a named owner for recalibration and a manual fallback. The initial deliverable is a supervised log for review. A setup with a supported serial or network readout should evaluate that first. A workflow where a missed indication affects safety or grading is outside this pilot.
+
+### Interview guide
+
+Ask for observed behavior before showing the product. Obtain consent before retaining notes or images. Record negative answers and distinguish measured durations from recollections.
+
+1. Walk me through the last session when someone copied a reading or checked a status light. What happened immediately afterward?
+2. Which machines already export the information? What prevented you from using that interface?
+3. Can you show a redacted log or schedule that tells us how often this happens and who spends the time?
+4. What happened the last time someone missed a change or transcribed a value incorrectly? Who caught it?
+5. What can move between sessions? Who notices and rechecks an instrument after it moves?
+6. What would the operator need to see before accepting a reading? What should happen when the tool is uncertain?
+7. What camera locations, data retention rules or approval steps would rule this out?
+8. What have you tried already and what did it cost in staff time, equipment and support?
+9. Who could authorize a supervised pilot? What evidence would lead them to stop, extend or pay for it?
+10. After trying the workflow, which steps did you still have to do manually? What would you replace if you bought it?
+
+Build the economic case from the actual baseline, time spent verifying results, setup and rework. Subtract all equipment and support costs before discussing a subscription. If manual review consumes the same effort, retain the negative finding. Defer shared hosting until operators demonstrate repeat use, an approver confirms purchasing authority and support costs leave a viable margin.

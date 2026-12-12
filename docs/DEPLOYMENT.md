@@ -20,11 +20,11 @@ cd app
 node dist/server.js
 ```
 
-Open http://127.0.0.1:4317. Use Try demo to check setup, then Developer to enable event access. The bearer token printed at startup is a private random value for this server instance. Never paste it into a submission. See [API.md](API.md) for clients and secrets. Use a dedicated, trusted user account and one open studio per profile. Disable sharing, export profiles and event logs, then stop the server before moving machines. Reimport each profile and reconnect its source. The log export is an archive and cannot be restored as live history.
+Open http://127.0.0.1:4317. Choose Judge Mode for a temporary session. Choose Try demo for a saved profile with a Developer tab. The bearer token printed at startup is a private random value for this server instance. Never paste it into a submission. See [API.md](API.md) for clients and secrets. Use a dedicated, trusted user account and one open studio per profile. Disable sharing, export profiles and event logs, then stop the server before moving machines. Reimport each profile and reconnect its source. The log export is an archive and cannot be restored as live history.
 
-## Phase 2 source snapshot
+## Private source snapshots
 
-The local release directory also contains statelens-phase2-source.tgz and a separate SHA-256 file. This is a private snapshot of the AI-assisted source, documentation and generated fixtures before participant engineering. Its inactive participant hooks are intentional. To verify it in the release directory, run `shasum -a 256 -c statelens-phase2-source.tgz.sha256`. Extract into a fresh directory and follow the source checkout commands. It excludes Git internals and cannot establish version history. Keep working in the actual checkout.
+The local release directory also contains statelens-phase3-source.tgz and its SHA-256 file. The prior statelens-phase2-source.tgz is retained for the comparative harness. This is a private snapshot of the AI-assisted source, documentation and generated fixtures before participant engineering. Its inactive participant hooks are intentional. To verify it in the release directory, run `shasum -a 256 -c statelens-phase3-source.tgz.sha256`. Extract into a fresh directory and follow the source checkout commands. It excludes Git internals and cannot establish version history. Keep working in the actual checkout.
 
 ## Release boundary
 

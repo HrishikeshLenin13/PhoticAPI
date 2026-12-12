@@ -82,8 +82,39 @@ export function register(frame: Frame, a: Anchor): Alignment {
         brightness = sum / n;
       }
     }
-  if (score < 0.82 || Math.abs(dx) === 12 || Math.abs(dy) === 12) return lost;
-  const gain = a.mean / brightness;
+  if (score < 0.6 || Math.abs(dx) === 12 || Math.abs(dy) === 12) return lost;
+  // Small occluders outside a signal should not bias its gain. Retest the best
+  // offset on the visible reference pixels and require broad spatial support.
+  let referenceMean = a.mean;
+  if (score < 0.92) {
+    const offset = dy * a.width + dx;
+    let active = 0,
+      ref = 0,
+      sum = 0,
+      sum2 = 0,
+      cross = 0,
+      energy = 0;
+    for (let i = 0; i < n; i++) {
+      const b = g[a.indices[i] + offset],
+        v = a.mean + a.values[i];
+      if (b < 5 || b > 250) continue;
+      active++;
+      ref += v;
+      sum += b;
+      sum2 += b * b;
+      cross += b * v;
+      energy += v * v;
+    }
+    if (active < n * 0.83) return lost;
+    const corr =
+      (cross - (ref * sum) / active) /
+      Math.sqrt((energy - (ref * ref) / active) * (sum2 - (sum * sum) / active));
+    if (!Number.isFinite(corr) || corr < 0.82) return lost;
+    score = corr;
+    referenceMean = ref / active;
+    brightness = sum / active;
+  }
+  const gain = referenceMean / brightness;
   if (gain < 0.54 || gain > 2.4) return { ...lost, issue: "Exposure outside calibration" };
   return { dx: dx / a.width, dy: dy / a.height, gain, score: Math.min(1, score), issue: "" };
 }
@@ -178,9 +209,13 @@ export function gauge(frame: Frame, start: number, end: number, min: number, max
   }
   for (const x of scores) if (Math.abs(x.deg - angle) > 10) second = Math.max(second, x.score);
   if (best < 19 || second > best * 0.78) return null;
-  // Refine the coarse peak with a chroma-weighted centroid on the needle shaft.
+  // Fit the direction of the shaft, allowing the pivot to be slightly off-center.
   let sx = 0,
-    sy = 0;
+    sy = 0,
+    xx = 0,
+    yy = 0,
+    xy = 0,
+    mass = 0;
   const rad = (angle * Math.PI) / 180;
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -193,9 +228,19 @@ export function gauge(frame: Frame, start: number, end: number, min: number, max
         weight = Math.max(0, data[p] - Math.max(data[p + 1], data[p + 2]) - 30);
       sx += u * weight;
       sy += v * weight;
+      xx += u * u * weight;
+      yy += v * v * weight;
+      xy += u * v * weight;
+      mass += weight;
     }
-  if (!sx && !sy) return null;
-  const refined = (Math.atan2(sx, sy) * 180) / Math.PI;
-  angle = Math.min(end, Math.max(start, refined + 360 * Math.round((angle - refined) / 360)));
+  if (!mass) return null;
+  xx -= (sx * sx) / mass;
+  yy -= (sy * sy) / mass;
+  xy -= (sx * sy) / mass;
+  if (xx + yy < 1e-9 || Math.hypot(2 * xy, yy - xx) < 0.55 * (xx + yy)) return null;
+  const axis = (Math.atan2(2 * xy, yy - xx) * 90) / Math.PI;
+  const refined = axis + 180 * Math.round((angle - axis) / 180);
+  if (Math.abs(refined - angle) > 10 || refined < start - 2 || refined > end + 2) return null;
+  angle = Math.min(end, Math.max(start, refined));
   return Number((min + ((angle - start) / (end - start)) * (max - min)).toFixed(2));
 }

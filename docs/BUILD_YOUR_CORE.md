@@ -51,7 +51,35 @@ Reopening a video creates a new session ID. Group those IDs under one original r
 
 1. Start from your own notes and edit only the relevant participant source for each algorithm. `extractTemporal(window: readonly Sample[]): Temporal | null` is the timing hook. Set `temporalEnabled` in that same file only after you have written it. Leave the spatial baseline intact. Empty, repeated and irregular samples are good tests for your own choices.
 2. In the other file return a `Machine` from `createMachine()`. Its call signature is `(observation: Match, t: number) => Decision | null`. There is a capability check during startup. Keep the factory free of side effects. The runtime creates new instances per region for monitoring. Confirmations must use the supplied source clock. The host adds duration only after a decision. It does not infer state changes.
-3. Run `npm run check`, `npm run lint`, `npm test` and `npm run e2e`. The two skipped contract tests in [participant.test.mjs](../tests/participant.test.mjs) activate independently. Add your own tests to the suite. Neither a contract pass nor the browser test that injects fixed fixture outputs measures real algorithm quality.
+3. Run `npm run check`, `npm run lint`, `npm test` and `npm run e2e`. The four skipped contract tests in [participant.test.mjs](../tests/participant.test.mjs) activate independently. Add your own tests to the suite. Neither a contract pass nor the browser test that injects fixed fixture outputs measures real algorithm quality.
 4. Reload the app after building. Open **Monitor → Capture settings**. Enable **Use temporal signatures for this profile** and **Confirm state changes for this profile** when the implementations are installed. The switches appear only for available hooks or previously enabled profiles. Both start off on new profiles. Changing them stops monitoring. Recheck calibration and then explicitly restart. Store the spatial reference export before switching. Use fresh sequences for a timing profile and keep the one-frame demo for the spatial path.
 5. A reliable temporal signature is compared by the same distance and score-gap policy as other examples. Missing timing evidence abstains. The comparison chart always describes spatial separation. Inspect the waveform, optional evidence.hz and reason. Check that only your confirmations reach **Event log → State graph** with the synthetic preview off. Try state-entered, exited, changed and maintained rules and inspect raw event IDs.
 6. Complete your own design record in [the evidence ledger](BENCHMARKS.md) and follow [the collection guide](PHYSICAL_TESTING.md). Fill the manifest and trial list yourself. The scorer respects the exported profile's timing flag and rejects a timing profile if the module is unavailable. Review your errors before updating the [assistance record](../AI_USAGE.md) with personal contributions. Document any later AI review honestly.
+
+## Work one small revision at a time
+
+1. Open the project in your editor. Read [Sample, Temporal, Match and Decision](../src/types.ts) beside the two participant files. Trace one small hand-drawn signal through the boxes in the [architecture diagram](../README.md#system-boundary). A function receives data and returns one answer. A closure retains its own memory between calls. Write down which data you want to remember and why.
+2. Make an initial baseline record before editing. Save the output from the commands below with the date and your notes. Four conditional cases should skip while both hooks abstain. A skip is unfinished work.
+3. Work on the timing file first. Write your own function in stages and try it on paper before turning on the feature. Use the sample clock, report frequencies in cycles per second and duty as a fraction. Check the vector against itself and an unrelated example. A reliable signature with an empty or changing vector cannot support meaningful distance comparisons.
+4. Enable only your first hook. Run the focused test command. Two timing cases should now execute. Compare the first unexpected value with your hand calculation. If the shift test fails, check whether the absolute recording start leaked into a relative measurement. Explain your own choices about noise and insufficient evidence. Preserve failing examples.
+5. Implement the transition file separately. The factory returns a fresh function each time. Trace A, an isolated B, A again and sustained B in separate columns for each region. Only your algorithm decides when to confirm, abstain or return to unknown. The remaining two contract cases start running when the factory returns a function. Check that confirmation time belongs to the input clock and never comes from the wall clock.
+6. Run every suite, then make a new profile and activate the settings above. Record **your** physical observations and failure cases. Design the independent evaluation before final collection. Write down your choices and rationale in a versioned document of your own. Keep a dated revision for each human-authored change and disclose any review help.
+
+```sh
+npm run build
+node --test tests/participant.test.mjs
+npm run check
+npm run lint
+npm test
+npm run e2e
+```
+
+| What you see | Check first |
+|---|---|
+| A setting is missing | Rebuild and reload. Check the exported boolean or factory return value in the participant file |
+| No timing match after activation | A single stored frame cannot establish a period. Inspect your sample count, time span, reliability flag and training vector dimension |
+| A spike creates two events | Trace your candidate and confirmed values separately. Decide which observations may advance each one |
+| The graph is empty | Verify that confirmations are enabled, monitoring is active, the correct region is selected and real state.changed rows exist |
+| A test passes but a new recording fails | Keep the recording in its original split. Document the failure and decide how a future revision should be judged on fresh evidence |
+
+The four bundled checks are AI-authored **software interface examples**. Their fixture tolerances do not choose any physical trial, acceptance criterion, adjudication rule or experimental design for you.

@@ -1,0 +1,120 @@
+{
+  "source": "synthetic",
+  "chrome": "158.0.8127.108",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "workload": "Foreground, 800x480, 20 fps target, scene lock, one learned LED and seven overlapping untrained crops. Same-host browser UTC event creation to Node SSE receipt. Millisecond resolution. Excludes camera acquisition and physical detection.",
+  "elapsedMs": 330338,
+  "regions": 8,
+  "received": 2576,
+  "subscribers": 4,
+  "identicalStreamIds": true,
+  "rssAndHeapSamples": [
+    {
+      "second": 0,
+      "browserHeapMiB": 3.08,
+      "serverRssMiB": 50.89,
+      "nodes": 2928,
+      "jsEventListeners": 139
+    },
+    {
+      "second": 30,
+      "browserHeapMiB": 5.95,
+      "serverRssMiB": 49.8,
+      "nodes": 2055,
+      "jsEventListeners": 121
+    },
+    {
+      "second": 60,
+      "browserHeapMiB": 7.42,
+      "serverRssMiB": 50.17,
+      "nodes": 2055,
+      "jsEventListeners": 121
+    },
+    {
+      "second": 91,
+      "browserHeapMiB": 9,
+      "serverRssMiB": 50.31,
+      "nodes": 2075,
+      "jsEventListeners": 123
+    },
+    {
+      "second": 121,
+      "browserHeapMiB": 7.43,
+      "serverRssMiB": 48.06,
+      "nodes": 2055,
+      "jsEventListeners": 121
+    },
+    {
+      "second": 150,
+      "browserHeapMiB": 9.52,
+      "serverRssMiB": 50.06,
+      "nodes": 2075,
+      "jsEventListeners": 123
+    },
+    {
+      "second": 180,
+      "browserHeapMiB": 8.83,
+      "serverRssMiB": 52.11,
+      "nodes": 2075,
+      "jsEventListeners": 123
+    },
+    {
+      "second": 211,
+      "browserHeapMiB": 7.76,
+      "serverRssMiB": 51.16,
+      "nodes": 2075,
+      "jsEventListeners": 123
+    },
+    {
+      "second": 241,
+      "browserHeapMiB": 7.09,
+      "serverRssMiB": 51.23,
+      "nodes": 2055,
+      "jsEventListeners": 121
+    },
+    {
+      "second": 271,
+      "browserHeapMiB": 3.75,
+      "serverRssMiB": 50.97,
+      "nodes": 2035,
+      "jsEventListeners": 119
+    },
+    {
+      "second": 300,
+      "browserHeapMiB": 13.17,
+      "serverRssMiB": 50,
+      "nodes": 2095,
+      "jsEventListeners": 125
+    },
+    {
+      "second": 330,
+      "browserHeapMiB": 9.57,
+      "serverRssMiB": 49.92,
+      "nodes": 2075,
+      "jsEventListeners": 123
+    },
+    {
+      "second": 331,
+      "browserHeapMiB": 10.98,
+      "serverRssMiB": 53.95,
+      "nodes": 2079,
+      "jsEventListeners": 123
+    }
+  ],
+  "memoryScope": "Samples before explicit GC. Chrome page JS heap, DOM node and listener allocations, companion RSS. Excludes video/GPU memory. Not peak allocation or a leak test.",
+  "regionsPerSecond": 7.798073488366461,
+  "serverCount": 2000,
+  "storageCountVerified": true,
+  "ms": {
+    "p50": 8,
+    "p95": 14,
+    "max": 18
+  },
+  "displayedFps": {
+    "samples": 328,
+    "mean": 20.003048780487806,
+    "min": 20,
+    "max": 21
+  }
+}

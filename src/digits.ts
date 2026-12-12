@@ -31,7 +31,8 @@ export function readDigits(
   const { width, height, data } = frame;
   if (!Number.isInteger(count) || count < 1 || count > 8 || width < count * 16 || height < 24)
     return null;
-  if (data.length !== width * height * 4) return null;
+  if (!Number.isFinite(cutoff) || cutoff < 0 || cutoff > 255 || data.length !== width * height * 4)
+    return null;
   if (cutoff === 0) {
     const hist = new Uint32Array(256);
     for (let p = 0; p < data.length; p += 4)
@@ -49,16 +50,29 @@ export function readDigits(
   for (let i = 0; i < count; i++) {
     let bits = "";
     for (const [x, y] of segments) {
-      const patch: number[] = [];
-      for (let j = -1; j <= 1; j++)
-        for (let k = -1; k <= 1; k++) {
-          const p =
-            4 *
-            ((Math.floor(y * height) + j) * width +
-              Math.min(width - 1, Math.floor(((i + x) * width) / count) + k));
-          patch.push((data[p] + data[p + 1] + data[p + 2]) / 3);
+      // A decimal may be smaller than its segment gutter. Seek a coherent
+      // 3×3 dot within a one pixel radius. Stay inside the current cell.
+      const decimal = x === segments[7][0],
+        radius = decimal && width / count >= 30 && height >= 40 ? 1 : 0;
+      let sum = inverted ? Infinity : -Infinity;
+      for (let dy = -radius; dy <= radius; dy++)
+        for (let dx = -radius; dx <= radius; dx++) {
+          const patch: number[] = [];
+          for (let j = -1; j <= 1; j++)
+            for (let k = -1; k <= 1; k++) {
+              const p =
+                4 *
+                ((Math.floor(y * height) + dy + j) * width +
+                  Math.min(
+                    Math.floor(((i + 1) * width) / count) - 1,
+                    Math.floor(((i + x) * width) / count) + dx + k,
+                  ));
+              patch.push((data[p] + data[p + 1] + data[p + 2]) / 3);
+            }
+          patch.sort((a, b) => a - b);
+          const tone = decimal ? patch.slice(1, -1).reduce((a, b) => a + b, 0) / 7 : patch[4];
+          sum = inverted ? Math.min(sum, tone) : Math.max(sum, tone);
         }
-      const sum = patch.sort((a, b) => a - b)[4];
       if (!Number.isFinite(sum) || Math.abs(sum - cutoff) < 12) return null;
       bits += (inverted ? sum < cutoff : sum > cutoff) ? "1" : "0";
     }

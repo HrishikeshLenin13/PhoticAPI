@@ -1,3 +1,5 @@
+import { guide, indicators, present, proof, resetGuide } from "./judge.js";
+import { Publisher } from "./publisher.js";
 import { lab } from "./lab.js";
 import { twin, display, drawGraph, timeline, calculator } from "./views.js";
 import { importProfile, validEvent } from "./profiles.js";
@@ -22,7 +24,11 @@ let devices: Device[] = [],
   r: Region | undefined,
   source: Source | null = null,
   monitoring = false,
+  judging = false,
   sharing = false;
+let publisher: Publisher | undefined;
+const loadProfiles = () =>
+  all(() => toast("Skipped a damaged local profile. Your other devices remain available."));
 let run = "",
   session = "",
   record: { held: boolean; label: string; samples: Sample[]; region: Region } | null = null;
@@ -62,25 +68,39 @@ function fleet() {
 }
 if (channel)
   channel.onmessage = async ({ data }) => {
+    if (judging) return;
     if (data?.refresh) {
-      devices = (await all()).map((x) => (x.id === d?.id && !el("studio").hidden ? d : x));
-      if (!el("devices").hidden) cards();
-      if (!el("rules").hidden && d) rules();
+      try {
+        devices = (await loadProfiles()).map((x) => (x.id === d?.id && !el("studio").hidden ? d : x));
+        if (!el("devices").hidden) cards();
+        if (!el("rules").hidden && d) rules();
+      } catch {
+        toast("Could not refresh device list.");
+      }
       return;
     }
     if (data?.offline) {
       for (const [key, e] of peers) if (e.device_id === data.offline) peers.delete(key);
       return;
     }
-    if (data && validEvent(data, data.device_id) && data.event_type === "signal.observed")
+    if (
+      data &&
+      peers.size < 512 &&
+      validEvent(data, data.device_id) &&
+      data.event_type === "signal.observed"
+    )
       peers.set(data.device_id + "/" + data.region_id, data);
   };
 setInterval(() => {
+  for (const [key, event] of peers) {
+    const age = Date.now() - Date.parse(event.timestamp);
+    if (age > 3000 || age < 0) peers.delete(key);
+  }
   if (!el("devices").hidden) fleet();
 }, 1250);
 const preview = document.createElement("canvas");
 function smallFrame() {
-  const height = Math.round((400 * feed.height) / feed.width);
+  const height = Math.max(1, Math.min(1200, Math.round((400 * feed.height) / feed.width)));
   if (preview.width !== 400 || height !== preview.height) {
     preview.width = 400;
     preview.height = height;
@@ -230,11 +250,13 @@ function trace(target: Region) {
   return tr;
 }
 const persist = (refresh = false) =>
-  save(d)
-    .then(() => {
-      if (refresh) channel?.postMessage({ refresh: true });
-    })
-    .catch(() => toast("Could not save. Export your data and check browser storage."));
+  judging
+    ? Promise.resolve()
+    : save(d)
+        .then(() => {
+          if (refresh) channel?.postMessage({ refresh: true });
+        })
+        .catch(() => toast("Could not save. Export your data and check browser storage."));
 const pattern = () => select("pattern").selectedIndex;
 const fixtureMode = () => (pattern() === 4 ? "digits" : pattern() === 6 ? "gauge" : "color");
 const currentSource = () =>
@@ -246,6 +268,7 @@ const currentSource = () =>
         ? "Synthetic"
         : "Disconnected";
 function blank() {
+  el("result").classList.remove("uncertain");
   put("channels", "");
   put("result", "Waiting");
   put("reason", "Select a source and region");
@@ -275,10 +298,10 @@ function monitor(on: boolean) {
   monitoring = on;
   clock.reset();
   confirmed.clear();
-  if (!on && d) channel?.postMessage({ offline: d.id });
+  if (!on && d && !judging) channel?.postMessage({ offline: d.id });
   steps();
   if (d) twin(d, observations, source, monitoring);
-  if (sharing) void sync([]);
+  if (sharing) sync([]);
   put("monitor", on ? "Stop monitoring" : "Start monitoring");
   el("monitor").classList.toggle("primary", !on);
   put(
@@ -308,58 +331,42 @@ function disconnect() {
   show("transport", false);
   input("disconnect").disabled = true;
 }
-async function sync(events: Observation[], remove = false) {
-  const id = d.id;
-  try {
-    const resp = await fetch("/sync", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        remove
-          ? { id, remove: true }
-          : {
-              id,
-              name: d.name,
-              category: d.category,
-              source,
-              monitoring,
-              regions: d.regions.map(({ id, name, x, y, w, h, mode, unit, examples }) => ({
-                id,
-                name,
-                x,
-                y,
-                w,
-                h,
-                mode,
-                unit,
-                labels: [...new Set(examples.filter((e) => !e.held).map((e) => e.label))],
-              })),
-              events,
-              remove,
-              webhooks: events
-                .filter(
-                  (e) => e.rule_id && d.rules.some((q) => q.id === e.rule_id && q.action === "webhook"),
-                )
-                .map((e) => e.id),
-            },
-      ),
-      keepalive: remove,
-    });
-    if (!resp.ok) throw Error();
-    const receipt = await resp.json();
-    if (receipt?.failed) toast("Webhook delivery failed. Inspect the receiver before retrying.");
-  } catch {
-    if (d.id === id) {
-      sharing = false;
-      put("share", "Enable sharing");
-      toast("API unavailable. Check the local server and restart it to clear cached events.");
-    }
-  }
+function sync(events: Observation[]) {
+  publisher?.send(events, source, monitoring);
+}
+el("dispatchForm").onsubmit = (e) => e.preventDefault();
+const dispatchKey = () =>
+  /^[0-9a-f]{40}$/.test(input("dispatchKey").value) ? input("dispatchKey").value : "";
+function startSharing(events: Observation[] = []) {
+  if (sharing) return;
+  sharing = true;
+  put("share", "Disable sharing");
+  publisher = new Publisher(
+    d,
+    judging,
+    (message) => {
+      turnOff();
+      toast(message);
+      if (judging) put("jStatus", message);
+    },
+    (failed) => {
+      if (failed) toast("Webhook delivery failed. Inspect the receiver before retrying.");
+    },
+    dispatchKey,
+  );
+  sync(events);
 }
 function turnOff() {
-  if (sharing) void sync([], true);
+  input("dispatchKey").value = "";
+  publisher?.close();
+  publisher = undefined;
   sharing = false;
   put("share", "Enable sharing");
+  if (judging) {
+    input("jRead").disabled = false;
+    put("jRead", "Share & read local API");
+    show("jStop", false);
+  }
 }
 let release: (() => void) | null = null;
 let routing = 0;
@@ -479,7 +486,7 @@ async function route() {
   const generation = routing;
   const [page, id] = location.hash.slice(1).split("/");
   if (page === "device" && id) {
-    const finish = await exclusive(id);
+    const finish = await exclusive(id).catch(() => null);
     if (generation !== routing) {
       finish?.();
       return;
@@ -493,14 +500,23 @@ async function route() {
   }
   if (page === "device" || page === "devices") {
     try {
-      const saved = await all();
+      const saved = await loadProfiles();
       if (generation !== routing) return;
       devices = saved;
     } catch {
+      if (generation !== routing) return;
+      devices = [];
       toast("Could not reload profiles from this browser.");
     }
   }
-  const entry = page === "device" ? devices.find((x) => x.id === id) : undefined;
+  judging = page === "judge";
+  document.body.classList.toggle("judging", judging);
+  show("judging", judging);
+  const entry = judging
+    ? demoDevice()
+    : page === "device"
+      ? devices.find((x) => x.id === id)
+      : undefined;
   const home = !entry && page !== "devices" && page !== "device";
   show("home", home);
   show("devices", !home && !entry);
@@ -514,6 +530,8 @@ async function route() {
   }
   if (entry) {
     d = entry;
+    put("edges", "");
+    put("jEdges", "");
     input("graphDemo").checked = false;
     r = d.regions[0];
     put("name", d.name);
@@ -534,7 +552,11 @@ async function route() {
     editor();
     recent();
     put("scores", "");
-    if (run === d.id) {
+    if (judging) {
+      await connect("synthetic");
+      if (generation !== routing) return;
+      startJudge();
+    } else if (run === d.id) {
       run = "";
       select("pattern").selectedIndex = 0;
       void connect("synthetic");
@@ -544,11 +566,14 @@ async function route() {
   else window.scrollTo(0, 0);
 }
 async function create(entry: Device) {
+  const generation = routing;
   try {
     await save(entry);
+    if (generation !== routing) return false;
     devices.unshift(entry);
     channel?.postMessage({ refresh: true });
     location.hash = "device/" + entry.id;
+    return true;
   } catch {
     toast("Browser storage unavailable. Enable IndexedDB to create profiles.");
   }
@@ -560,8 +585,7 @@ input("profileFile").onchange = async () => {
   try {
     if (file.size > 24 * 1024 * 1024) throw Error();
     const restored = importProfile(await file.text());
-    await create(restored);
-    toast("Imported calibration. Review disabled rules before use.");
+    if (await create(restored)) toast("Imported calibration. Review disabled rules before use.");
   } catch {
     toast("Invalid calibration file. Choose a StateLens profile under 24 MB.");
   } finally {
@@ -590,7 +614,7 @@ function fixtureRegion() {
     ? Object.assign(region("Voltage", 0.2, 1 / 3, 0.6, 1 / 3), { mode: "digits" as const })
     : region("Status LED", 0.421, 0.68, 0.015, 0.024);
 }
-function demo() {
+function demoDevice() {
   select("pattern").selectedIndex = 0;
   const entry = device("Bench power supply", "Synthetic fixture"),
     roi = fixtureRegion();
@@ -611,9 +635,109 @@ function demo() {
     });
   }
   entry.regions.push(roi);
+  return entry;
+}
+function demo() {
+  const entry = demoDevice();
   run = entry.id;
   void create(entry);
 }
+let currentStep = 0;
+function fixtureAt(index: number) {
+  select("pattern").selectedIndex = index;
+  select("pattern").dispatchEvent(new Event("change"));
+  indicators(r);
+  lastLog = -Infinity;
+}
+function changeStep(step: number) {
+  if (!judging) return;
+  if (record) resetTrace();
+  if (currentStep === 2 && sharing) turnOff();
+  currentStep = step;
+  guide(step);
+  tab(step === 4 ? "lab" : "observe");
+  if (step === 4) {
+    monitor(false);
+    resetTrace();
+    void proof(d);
+  } else {
+    if (step === 2) {
+      resetGuide();
+      input("jAngle").value = String(scene.angle);
+      put("jValue", scene.angle + "°");
+    }
+    fixtureAt([0, 2, 1, 4][step]);
+    if (step === 1 && !input("label").value) input("label").value = "Standby";
+    if (!monitoring) monitor(true);
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function startJudge() {
+  d.rules.push({
+    id: crypto.randomUUID(),
+    enabled: true,
+    region: d.regions[0].id,
+    trigger: "observed",
+    target: "Warning",
+    hold: 0,
+    action: "log",
+    last: 0,
+    cooldown: 5,
+  });
+  resetGuide();
+  changeStep(0);
+  present(d);
+}
+el("tour").onclick = (e) => {
+  const next = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
+  if (next !== undefined && Number(next) !== currentStep) changeStep(Number(next));
+};
+click("jNext", () => changeStep((currentStep + 1) % 5));
+el("jPatterns").onclick = (e) => {
+  const selected = (e.target as HTMLElement).closest<HTMLElement>("[data-pattern]")?.dataset.pattern;
+  if (selected !== undefined) fixtureAt(Number(selected));
+};
+input("jAngle").oninput = () => {
+  scene.angle = input("jAngle").valueAsNumber;
+  put("jValue", scene.angle + "°");
+};
+click("jFit", () => el("align").click());
+click("jStop", () => {
+  turnOff();
+  show("jStop", false);
+  show("jResponse", false);
+  put("jRead", "Share & read local API");
+  input("jRead").disabled = false;
+  put("jStatus", "Local sharing stopped.");
+});
+click("jRead", async () => {
+  if (!judging || currentStep !== 2) return;
+  if (!sharing) startSharing(d.events.slice(0, 8).reverse());
+  const pub = publisher;
+  if (!pub) return;
+  show("jStop");
+  show("jResponse", false);
+  input("jRead").disabled = true;
+  put("jStatus", "Reading from the local companion…");
+  try {
+    await pub.ready();
+    if (pub !== publisher) return;
+    const { event, path, status } = await pub.readPreview();
+    if (pub !== publisher) return;
+    if (!event || !validEvent(event, d.id) || event.source !== "synthetic") throw Error();
+    put("jStatus", "GET " + path + " · HTTP " + status);
+    put("jResponse", JSON.stringify(event, null, 2));
+    show("jResponse");
+  } catch {
+    if (pub === publisher) put("jStatus", "No response yet. Check the companion and retry.");
+  } finally {
+    if (pub === publisher) {
+      input("jRead").disabled = false;
+      put("jRead", "Fetch latest event");
+    }
+  }
+});
+
 click("demo", demo);
 click("try", demo);
 el("tabs").onclick = (e) => {
@@ -623,6 +747,10 @@ el("tabs").onclick = (e) => {
 click("view", () => tab("events"));
 click("settings", () => show("options", el("options").hidden));
 click("monitor", () => {
+  if (monitoring) {
+    monitor(false);
+    return;
+  }
   if (!source || !ready || !d.regions.length || (source === "replay" && video.paused)) {
     tab("observe");
     toast("Start a source and add a region to monitor.");
@@ -655,9 +783,10 @@ async function connect(kind: Source, file?: File) {
         if (capture.generation === gen) lost();
       });
       if (gen !== capture.generation) return;
-      const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(
+      const cameras = (await navigator.mediaDevices.enumerateDevices().catch(() => [])).filter(
         (x) => x.kind === "videoinput",
       );
+      if (gen !== capture.generation) return;
       const list = select("cameras");
       list.replaceChildren(new Option("Default", ""));
       cameras.forEach((x, i) => {
@@ -743,6 +872,7 @@ input("seek").oninput = () => {
 };
 select("pattern").onchange = () => {
   const mode = fixtureMode();
+  if (judging) blank();
   // Keep the continuous observation clock and participant state across color changes.
   if (record || mode !== r?.mode) resetTrace();
   boxes();
@@ -777,6 +907,7 @@ function boxes() {
         "<div " +
         (source === "synthetic" && a.mode !== fixtureMode() ? "hidden " : "") +
         'class="box ' +
+        (a.w < 0.05 || a.h < 0.05 ? "compact " : "") +
         (a === r ? "active" : "") +
         '" data-id="' +
         a.id +
@@ -816,6 +947,7 @@ click("add", () => add(region("Signal " + (d.regions.length + 1))));
 click("remove", () => {
   if (!r || !confirm("Delete this region and its examples and rules?")) return;
   d.regions = d.regions.filter((a) => a !== r);
+  if (!d.regions.length) monitor(false);
   d.rules = d.rules.filter((a) => a.region !== r?.id);
   geometryChanged();
   choose(d.regions[0]);
@@ -844,7 +976,10 @@ layer.onpointerdown = (e) => {
     target = e.target as HTMLElement;
   const a = d.regions.find((a) => a.id === target.closest<HTMLElement>(".box")?.dataset.id);
   if (a) choose(a);
-  else {
+  else if (judging && r) {
+    Object.assign(r, { x, y, w: 0.012, h: 0.012 });
+    constrain(r);
+  } else {
     if (d.regions.length >= 8) {
       toast("Remove a region first.");
       return;
@@ -1090,6 +1225,10 @@ el("train").onsubmit = (e) => {
     return;
   }
   const label = input("label").value.trim();
+  if (judging && pattern() !== 2) {
+    toast("Select Blue to teach the new example.");
+    return;
+  }
   if (source === "synthetic" && fixtureMode() !== "color") {
     toast("Choose a colored fixture to record a visual example.");
     return;
@@ -1103,6 +1242,7 @@ el("train").onsubmit = (e) => {
 };
 let lastTwin = 0;
 function analyze(now: number) {
+  if (judging && currentStep === 4) return;
   if (!source || pending || drag || now - lastTick < 1000 / Number(select("fps").value) - 2) return;
   lastTick = now;
   if (source === "synthetic") {
@@ -1112,10 +1252,11 @@ function analyze(now: number) {
     show("aliasWarning", limited);
   } else {
     const media = capture.frameTime ?? video.currentTime;
-    if (media === lastMedia || !capture.draw(feed)) {
-      if (source === "camera" && ready && now - fpsStart > 3500) lost();
+    if (!Number.isFinite(media) || media < 0 || media === lastMedia || !capture.draw(feed)) {
+      if (source === "camera" && now - fpsStart > 3500) lost();
       return;
     }
+    if (lastMedia >= 0 && (media < lastMedia || media - lastMedia > 1.5)) resetTrace();
     lastMedia = media;
     if (source === "replay") {
       input("seek").disabled = !Number.isFinite(video.duration);
@@ -1173,6 +1314,7 @@ function analyze(now: number) {
   }
   const batch: Observation[] = [];
   for (const a of d.regions) {
+    if (judging && a !== r) continue;
     const tr = trace(a),
       numeric = a.mode !== "color";
     const { dx, dy, gain } = alignment;
@@ -1289,7 +1431,7 @@ function analyze(now: number) {
         });
     }
   }
-  if (ui && now - lastTwin > 360 && !el("signals").contains(document.activeElement)) {
+  if (!judging && ui && now - lastTwin > 360 && !el("signals").contains(document.activeElement)) {
     twin(d, observations, source, monitoring);
     lastTwin = now;
   }
@@ -1382,7 +1524,7 @@ function logBatch(events: Observation[]) {
   const out: Observation[] = [];
   for (const e of events) {
     out.push(e);
-    if (e.event_type === "signal.observed") channel?.postMessage(e);
+    if (!judging && e.event_type === "signal.observed") channel?.postMessage(e);
     for (const rule of d.rules) {
       const now = Date.now();
       if (
@@ -1395,8 +1537,8 @@ function logBatch(events: Observation[]) {
       ) {
         rule.last = now;
         const message = e.region + " · " + describe(e);
-        if (rule.action === "webhook" && !sharing) {
-          toast("Webhook paused. Enable API sharing to deliver alerts.");
+        if (rule.action === "webhook" && (!sharing || !dispatchKey())) {
+          toast("Webhook paused. Check sharing and the dispatch token in Developer.");
           continue;
         }
         notify(rule.action, message);
@@ -1409,6 +1551,7 @@ function logBatch(events: Observation[]) {
   });
   void persist();
   recent();
+  if (judging) present(d);
   if (!el("api").hidden) payload();
   if (!el("rules").hidden && out.some((e) => e.event_type === "rule.fired")) ruleHistory();
   if (!el("events").hidden) {
@@ -1416,7 +1559,7 @@ function logBatch(events: Observation[]) {
     if (!active) history();
     else put("total", filtered().length + " matching · refresh to update");
   }
-  if (sharing) void sync(out);
+  if (sharing) sync(out);
 }
 click("refresh", history);
 input("search").oninput = history;
@@ -1451,9 +1594,7 @@ click("share", () => {
     turnOff();
     return;
   }
-  sharing = true;
-  put("share", "Disable sharing");
-  void sync([]);
+  startSharing();
 });
 let audio: AudioContext | undefined;
 function notify(action: Rule["action"], message: string) {
@@ -1610,16 +1751,24 @@ function rules() {
 el("rule").onsubmit = async (e) => {
   e.preventDefault();
   if (!select("which").value || select("trigger").selectedOptions[0]?.disabled) return;
-  const deviceId = d.id;
+  const deviceId = d.id,
+    generation = routing;
   const action = select("action").value as Rule["action"];
   if (
     action === "browser" &&
-    (!("Notification" in window) || (await Notification.requestPermission()) !== "granted")
+    (!("Notification" in window) ||
+      (await Notification.requestPermission().catch(() => "denied")) !== "granted")
   ) {
     toast("Browser notifications need permission.");
     return;
   }
-  if (deviceId !== d.id) return;
+  if (
+    generation !== routing ||
+    deviceId !== d.id ||
+    judging ||
+    !d.regions.some((a) => a.id === select("which").value)
+  )
+    return;
   if (action === "sound") {
     audio ??= new AudioContext();
     void audio.resume();
@@ -1630,9 +1779,11 @@ el("rule").onsubmit = async (e) => {
   }
   if (
     action === "webhook" &&
-    (!sharing || !confirm("Send matching rule events to the configured external receiver?"))
+    (!sharing ||
+      !dispatchKey() ||
+      !confirm("Send matching rule events to the configured external receiver?"))
   ) {
-    toast("Webhook not enabled. Check sharing and receiver approval.");
+    toast("Webhook paused. Check sharing and the dispatch token in Developer.");
     return;
   }
   if (input("target").required && !input("target").value.trim()) {
@@ -1674,6 +1825,7 @@ el("ruleList").onclick = (e) => {
       !x.enabled &&
       x.action === "webhook" &&
       (!sharing ||
+        !dispatchKey() ||
         !select("action").querySelector('[value="webhook"]') ||
         !confirm("Send matching rule events to the configured external receiver?"))
     ) {
@@ -1683,17 +1835,21 @@ el("ruleList").onclick = (e) => {
     x.enabled = !x.enabled;
     clock.reset();
   }
-  if (remove) d.rules = d.rules.filter((a) => a !== x);
+  if (remove) {
+    d.rules = d.rules.filter((a) => a !== x);
+    clock.reset();
+  }
   rules();
   void persist();
 };
 void fetch("/capabilities")
   .then(async (resp) => {
     if (resp.ok && (await resp.json()).webhook) {
+      show("dispatch");
       select("action").add(new Option("Signed webhook", "webhook"));
       put(
         "webStatus",
-        "Server destination configured. Enable sharing, then add a signed webhook action to send matching events.",
+        "Use the per-launch webhook dispatch token from the local server terminal. Enable sharing and confirm the automation. Disabling sharing clears this token.",
       );
     } else
       put(
@@ -1703,7 +1859,7 @@ void fetch("/capabilities")
   })
   .catch(() => put("webStatus", "Local server unavailable."));
 try {
-  devices = await all();
+  devices = await loadProfiles();
 } catch {
   toast("Local storage unavailable. Enable IndexedDB.");
 }
@@ -1711,7 +1867,7 @@ window.addEventListener("hashchange", route);
 route();
 requestAnimationFrame(frame);
 setInterval(() => {
-  if (sharing) void sync([]);
+  if (sharing) sync([]);
 }, 8000);
 el("skip").onclick = (e) => {
   e.preventDefault();

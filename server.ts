@@ -10,6 +10,7 @@ const token = process.env.STATELENS_TOKEN || randomBytes(24).toString("hex");
 const endpoint = process.env.STATELENS_WEBHOOK_URL
   ? destination(process.env.STATELENS_WEBHOOK_URL)
   : null;
+const dispatchToken = endpoint ? randomBytes(20).toString("hex") : null;
 const signingKey = process.env.STATELENS_SIGNING_KEY ?? "";
 if (token.length < 32 || (endpoint && signingKey.length < 32))
   throw Error("Use at least 32 random characters per secret");
@@ -17,6 +18,9 @@ type Metadata = Pick<Region, "id" | "name" | "x" | "y" | "w" | "h" | "mode" | "u
   labels: string[];
 };
 type Feed = {
+  owner: string;
+  preview: boolean;
+  seen: Set<string>;
   id: string;
   name: string;
   category: string;
@@ -27,6 +31,12 @@ type Feed = {
   events: Observation[];
 };
 const feeds = new Map<string, Feed>();
+// Prevent a canceled in-flight request from resurrecting a revoked feed.
+const retired = new Map<string, number>();
+function retire(key: string) {
+  if (retired.size >= 1024) retired.delete(retired.keys().next().value!);
+  retired.set(key, Date.now() + 90000);
+}
 type Client = { res: ServerResponse; device: string | null; type: string | null; region: string | null };
 const clients = new Set<Client>();
 const identifier = (id: unknown) => typeof id === "string" && /^[-a-z0-9]{1,64}$/i.test(id);
@@ -35,7 +45,10 @@ function metadata(a: Metadata) {
     a &&
     identifier(a.id) &&
     typeof a.name === "string" &&
+    a.name.trim() &&
     a.name.length <= 36 &&
+    a.w >= 0.012 &&
+    a.h >= 0.012 &&
     typeof a.unit === "string" &&
     a.unit.length <= 8 &&
     ["color", "digits", "gauge"].includes(a.mode) &&
@@ -44,11 +57,12 @@ function metadata(a: Metadata) {
     a.y + a.h <= 1.00001 &&
     Array.isArray(a.labels) &&
     a.labels.length <= 50 &&
-    a.labels.every((x) => typeof x === "string" && x.length <= 40)
+    new Set(a.labels).size === a.labels.length &&
+    a.labels.every((x) => typeof x === "string" && x.trim() && x.length <= 40)
   );
 }
-function authorized(value: string | undefined) {
-  const expected = Buffer.from("Bearer " + token),
+function authorized(value: string | undefined, credential = "Bearer " + token) {
+  const expected = Buffer.from(credential),
     actual = Buffer.from(value ?? "");
   return actual.length === expected.length && timingSafeEqual(expected, actual);
 }
@@ -71,8 +85,13 @@ function summary(f: Feed) {
   };
 }
 setInterval(() => {
+  for (const [k, t] of retired) if (Date.now() > t) retired.delete(k);
   for (const [id, f] of feeds) if (Date.now() - f.updated > 90000) feeds.delete(id);
-  for (const c of clients) if (!c.res.write(": heartbeat\n\n")) c.res.end();
+  for (const c of clients)
+    if (!c.res.write(": heartbeat\n\n")) {
+      clients.delete(c);
+      c.res.end();
+    }
 }, 15000).unref();
 let deliveries = 0;
 const server = createServer(async (req, res) => {
@@ -96,6 +115,9 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://" + host),
       path = url.pathname,
       q = url.searchParams;
+    if (url.origin !== "http://" + host) return send(403, "Invalid host");
+    const owner = req.headers["x-statelens-feed"];
+    const validOwner = typeof owner === "string" && /^[0-9a-f-]{36}$/.test(owner) && !retired.has(owner);
     if (path === "/sync" && req.method === "POST") {
       if (req.headers.origin !== "http://" + host || req.headers["content-type"] !== "application/json")
         return send(403, "Same origin only");
@@ -116,9 +138,13 @@ const server = createServer(async (req, res) => {
         category,
         regions,
         webhooks = [],
+        preview = false,
       } = JSON.parse(Buffer.concat(bytes).toString());
       if (!identifier(id)) return send(400, "Invalid device");
+      const old = feeds.get(id);
       if (remove === true) {
+        if (!validOwner || (old && old.owner !== owner)) return send(403, "Feed key required");
+        retire(owner);
         feeds.delete(id);
         return send(200, true);
       }
@@ -133,14 +159,37 @@ const server = createServer(async (req, res) => {
         !Array.isArray(regions) ||
         regions.length > 8 ||
         !regions.every(metadata) ||
+        new Set(regions.map((x) => x.id)).size !== regions.length ||
+        typeof preview !== "boolean" ||
+        (remove !== undefined && remove !== false) ||
+        (monitoring && (!source || !regions.length)) ||
         !Array.isArray(webhooks) ||
         !Array.isArray(events) ||
         events.length > 120 ||
-        events.some((e) => !validEvent(e, id))
+        (preview && (source !== "synthetic" || webhooks.length)) ||
+        new Set(events.map((e) => e?.id)).size !== events.length ||
+        events.some(
+          (e) =>
+            !validEvent(e, id) ||
+            e.source !== source ||
+            !regions.some((r) => r.id === e.region_id && r.name === e.region),
+        ) ||
+        webhooks.length > events.length ||
+        webhooks.some((key) => !events.some((e) => e.event_type === "rule.fired" && e.id === key))
       )
         return send(400, "Invalid batch");
+      if (!validOwner || (old && (old.owner !== owner || old.preview !== preview)))
+        return send(403, "Feed key required");
+      if (webhooks.length) {
+        const supplied = req.headers["x-statelens-dispatch"];
+        if (!dispatchToken || typeof supplied !== "string" || !authorized(supplied, dispatchToken))
+          return send(403, "Webhook authorization required");
+      }
       if (!feeds.has(id) && feeds.size >= 32) return send(429, "Too many devices");
       const feed: Feed = {
+        owner,
+        preview,
+        seen: old?.seen ?? new Set(),
         id,
         name,
         source,
@@ -148,14 +197,15 @@ const server = createServer(async (req, res) => {
         monitoring,
         regions,
         updated: Date.now(),
-        events: feeds.get(id)?.events ?? [],
+        events: old?.events ?? [],
       };
       feeds.set(id, feed);
       const tasks: Promise<boolean>[] = [];
       for (const e of events as Observation[]) {
-        if (feed.events.some((old) => old.id === e.id)) continue;
+        if (feed.seen.has(e.id)) continue;
+        feed.seen.add(e.id);
         feed.events.unshift(e);
-        if (feed.events.length > 2000) feed.events.pop();
+        if (feed.events.length > 2000) feed.seen.delete(feed.events.pop()!.id);
         for (const c of clients) {
           if (
             (c.device && c.device !== id) ||
@@ -163,7 +213,10 @@ const server = createServer(async (req, res) => {
             (c.region && c.region !== e.region_id)
           )
             continue;
-          if (!c.res.write("data: " + JSON.stringify(e) + "\n\n")) c.res.end();
+          if (!c.res.write("data: " + JSON.stringify(e) + "\n\n")) {
+            clients.delete(c);
+            c.res.end();
+          }
         }
         if (e.event_type === "rule.fired" && webhooks.includes(e.id)) {
           if (!endpoint || deliveries >= 8) {
@@ -184,13 +237,34 @@ const server = createServer(async (req, res) => {
       return send(200, { failed: results.filter((ok) => !ok).length });
     }
     if (req.method !== "GET" && req.method !== "HEAD") return send(405, "GET only");
+    if (path === "/evidence") return send(200, JSON.parse(await readFile("docs/STRESS.json", "utf8")));
     if (path === "/capabilities") return send(200, { webhook: !!endpoint });
     if (path.startsWith("/devices") || path === "/stream") {
-      if (!authorized(req.headers.authorization)) return send(401, "Bearer token required");
+      const previewId = path.match(/^\/devices\/([-a-z0-9]+)\/events$/i)?.[1];
+      const preview = previewId ? feeds.get(previewId) : undefined;
+      if (
+        !(validOwner && preview?.preview && preview.owner === owner) &&
+        !authorized(req.headers.authorization)
+      )
+        return send(401, "Bearer token required");
       const region = q.get("region"),
         type = q.get("type"),
         device = q.get("device");
+      if (
+        (region !== null && !identifier(region)) ||
+        (device !== null && !identifier(device)) ||
+        (type !== null && !schema.properties.event_type.enum.some((t) => t === type)) ||
+        Array.from(q.keys()).some(
+          (k) =>
+            q.getAll(k).length !== 1 ||
+            !(
+              path === "/stream" ? ["type", "device", "region"] : ["region", "type", "limit", "since"]
+            ).includes(k),
+        )
+      )
+        return send(400, "Invalid filters");
       if (path === "/stream") {
+        if (req.method !== "GET") return send(405, "GET required");
         if (clients.size >= 32) return send(429, "Subscriber limit");
         res.writeHead(200, { "Content-Type": "text/event-stream", Connection: "keep-alive" });
         const client = { res, device, type, region };
@@ -211,7 +285,17 @@ const server = createServer(async (req, res) => {
         });
       const limit = Number(q.get("limit") ?? 2000),
         since = q.has("since") ? Date.parse(q.get("since")!) : 0;
-      if (!Number.isInteger(limit) || limit < 1 || limit > 2000 || !Number.isFinite(since))
+      if (
+        (q.has("since") &&
+          !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(
+            q.get("since")!,
+          )) ||
+        (q.has("limit") && !/^\d+$/.test(q.get("limit")!)) ||
+        !Number.isInteger(limit) ||
+        limit < 1 ||
+        limit > 2000 ||
+        !Number.isFinite(since)
+      )
         return send(400, "Invalid limit or since");
       const events = feed.events.filter(
         (e) => (!region || e.region_id === region) && Date.parse(e.timestamp) >= since,
@@ -261,7 +345,10 @@ const server = createServer(async (req, res) => {
     send(req.method === "POST" ? 400 : 404, "Request failed");
   }
 });
+server.requestTimeout = 15000;
+server.headersTimeout = 10000;
 server.listen(port, "127.0.0.1", () => {
   console.log("StateLens http://127.0.0.1:" + port);
+  if (dispatchToken) console.log("Private webhook dispatch token:", dispatchToken);
   if (!process.env.STATELENS_TOKEN) console.log("Private local API bearer token:", token);
 });

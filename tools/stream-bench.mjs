@@ -1,20 +1,20 @@
 // Exercise real browser storage, UI updates and a separate SSE consumer on an isolated port.
 
 import { chromium, expect } from "@playwright/test";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 
 import { setTimeout as delay } from "node:timers/promises";
 import assert from "node:assert/strict";
 const seconds = Number(process.env.BENCH_SECONDS ?? 120);
-if (!Number.isInteger(seconds) || seconds < 5 || seconds > 220)
-  throw Error("Choose 5–220 seconds within retention");
+if (!Number.isInteger(seconds) || seconds < 5 || seconds > 3600) throw Error("Choose 5–3600 seconds");
 const port = Number(process.env.REVIEW_PORT ?? 4396);
 const token = randomBytes(24).toString("hex");
 const base = "http://127.0.0.1:" + port;
 const headers = { Authorization: "Bearer " + token };
 const proc = spawn(process.execPath, ["dist/server.js"], {
+  cwd: process.env.BENCH_ROOT || process.cwd(),
   env: { PORT: String(port), STATELENS_TOKEN: token },
   stdio: ["ignore", "pipe", "inherit"],
 });
@@ -41,43 +41,70 @@ try {
   await page.click("[data-tab=api]");
   await page.click("#share");
   const id = page.url().split("/").at(-1);
-  const stream = await fetch(base + "/stream?device=" + id, { headers, signal: abort.signal });
-  assert.equal(stream.status, 200);
-  const lines = stream.body.pipeThrough(new TextDecoderStream()).getReader();
-  const readings = new Map();
-  const consume = (async () => {
-    let buf = "";
-    while (true) {
-      const { done, value } = await lines.read();
-      if (done) break;
-      const parts = (buf + value).split("\n");
-      buf = parts.pop();
-      for (const line of parts) {
-        if (!line.startsWith("data: ")) continue;
-        const now = Date.now(),
-          event = JSON.parse(line.slice(6));
-        assert.equal(event.source, "synthetic");
-        assert.equal(event.event_type, "signal.observed");
-        assert.ok(!readings.has(event.id));
-        readings.set(event.id, now - Date.parse(event.timestamp));
+  const subscribe = async () => {
+    const stream = await fetch(base + "/stream?device=" + id, { headers, signal: abort.signal });
+    assert.equal(stream.status, 200);
+    const lines = stream.body.pipeThrough(new TextDecoderStream()).getReader(),
+      readings = new Map();
+    const consume = (async () => {
+      let buf = "";
+      while (true) {
+        const { done, value } = await lines.read();
+        if (done) break;
+        const parts = (buf + value).split("\n");
+        buf = parts.pop();
+        for (const line of parts) {
+          if (!line.startsWith("data: ")) continue;
+          const now = Date.now(),
+            event = JSON.parse(line.slice(6));
+          assert.equal(event.source, "synthetic");
+          assert.equal(event.event_type, "signal.observed");
+          assert.ok(!readings.has(event.id));
+          readings.set(event.id, now - Date.parse(event.timestamp));
+        }
       }
-    }
-  })();
+    })();
+    return { lines, readings, consume };
+  };
+  const clients = await Promise.all(Array.from({ length: 4 }, subscribe));
+  const readings = clients[0].readings;
+  const cdp = await page.context().newCDPSession(page);
+  const memory = [];
+  const memorySample = async () => {
+    const { usedSize } = await cdp.send("Runtime.getHeapUsage");
+    const { nodes, jsEventListeners } = await cdp.send("Memory.getDOMCounters");
+    const rss = Number(execFileSync("ps", ["-o", "rss=", "-p", String(proc.pid)], { encoding: "utf8" }));
+    memory.push({
+      second: Math.round((Date.now() - start) / 1000),
+      browserHeapMiB: +(usedSize / 1048576).toFixed(2),
+      serverRssMiB: +(rss / 1024).toFixed(2),
+      nodes,
+      jsEventListeners,
+    });
+  };
   await page.click("[data-tab=observe]");
   const start = Date.now();
   await page.click("#monitor");
   const rates = [];
+  await memorySample();
   while (Date.now() - start < seconds * 1000) {
     await delay(1000);
     const sample = (await page.locator("#rate").textContent()).match(/([0-9.]+) fps/);
     if (sample) rates.push(Number(sample[1]));
+    if (Date.now() - start >= memory.length * 30000) await memorySample();
   }
   await page.click("#monitor");
   const elapsedMs = Date.now() - start;
   await delay(400);
   const events = await (await fetch(base + "/devices/" + id + "/events", { headers })).json();
-  await lines.cancel();
-  await consume;
+  await memorySample();
+  await Promise.all(
+    clients.map(async ({ lines, consume }) => {
+      await lines.cancel();
+      await consume;
+    }),
+  );
+  for (const client of clients) assert.deepEqual([...client.readings.keys()], [...readings.keys()]);
   abort.abort();
   await page.click("[data-tab=api]");
   await page.click("#share");
@@ -85,7 +112,11 @@ try {
   await page.click("[data-tab=events]");
   await expect(page.locator("#total")).toContainText(events.length + " events");
   assert.deepEqual(errors, []);
-  assert.equal(readings.size, events.length);
+  assert.equal(Math.min(2000, readings.size), events.length);
+  assert.deepEqual(
+    events.map((e) => e.id),
+    [...readings.keys()].reverse().slice(0, 2000),
+  );
   assert.ok(events.every((e) => readings.has(e.id)));
   assert.equal(new Set(events.map((e) => e.region_id)).size, 8);
   assert.ok(rates.length);
@@ -101,6 +132,12 @@ try {
     elapsedMs,
     regions: 8,
     received: readings.size,
+    subscribers: clients.length,
+    identicalStreamIds: true,
+    rssAndHeapSamples: memory,
+    memoryScope:
+      "Samples before explicit GC. Chrome page JS heap, DOM node and listener allocations, companion RSS. Excludes video/GPU memory. Not peak allocation or a leak test.",
+    regionsPerSecond: (readings.size * 1000) / elapsedMs,
     serverCount: events.length,
     storageCountVerified: true,
     ms: { p50: quantile(latencies, 0.5), p95: quantile(latencies, 0.95), max: latencies.at(-1) },

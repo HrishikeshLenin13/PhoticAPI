@@ -6,27 +6,38 @@ import math
 import os
 from pathlib import Path
 import sys
+import tempfile
 
 COLUMNS = {"prompt": "instruction", "completion": "response"}
 POLICY = ("Interpret structured optical measurements. Preserve verified device-specific "
           "labels and units. Return only a JSON object with key state. Use null when "
           "evidence is ambiguous. Do not invent measurements or change the signal.")
-ACTIONS = ["plan", "upload", "status", "quote", "adapt", "expand", "export", "models",
+ACTIONS = ["plan", "upload", "status", "evaluation", "quote", "adapt", "expand", "export", "models",
            "train", "run-status", "checkpoint"]
 
 
-def inspect_rows(path):
+def strict_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Repeated JSON column")
+    return result
+
+
+def inspect_rows(path, raw):
     """Reject profile dumps, accidental extra fields and unlabeled data before upload."""
-    raw = path.read_bytes()
     if path.suffix != ".jsonl" or not raw.strip():
         raise ValueError("Expected a nonempty training JSONL")
     rows = raw.decode().splitlines()
     for line in rows:
-        row = json.loads(line)
-        if set(row) != {"instruction", "response"} or not isinstance(row["instruction"], str):
+        row = json.loads(line, object_pairs_hook=strict_object)
+        if (not isinstance(row, dict) or set(row) != {"instruction", "response"}
+                or not isinstance(row["instruction"], str) or not row["instruction"].strip()
+                or not isinstance(row["response"], str)):
             raise ValueError("Only instruction and response columns accepted")
-        state = json.loads(row["response"])
-        if set(state) != {"state"} or (state["state"] is not None and not isinstance(state["state"], str)):
+        state = json.loads(row["response"], object_pairs_hook=strict_object)
+        if (not isinstance(state, dict) or set(state) != {"state"} or
+                (state["state"] is not None and (not isinstance(state["state"], str)
+                 or not state["state"].strip() or len(state["state"]) > 40))):
             raise ValueError("Check reviewed state labels")
     return {"rows": len(rows), "sha256": hashlib.sha256(raw).hexdigest()}
 
@@ -66,11 +77,14 @@ def parse(argv):
 def run(args, client_factory=None):
     action, uid = args.action, args.id
     if action in ("plan", "upload"):
-        stats = inspect_rows(args.file)
+        approved = args.file.read_bytes()
+        stats = inspect_rows(args.file, approved)
         if action == "plan":
             return dict(**stats, remote=False, config=config(args.rows))
         if args.approve_upload != stats["sha256"]:
             raise ValueError("Upload needs approval of this training file digest")
+    if action in ("checkpoint", "export") and args.file.exists():
+        raise ValueError("Choose a new output path")
     if not args.remote:
         raise ValueError("Offline by default. Obtain permission before --remote")
     if action == "train" and (args.approve_training != uid or not args.model):
@@ -88,8 +102,18 @@ def run(args, client_factory=None):
         client = client_factory()
     if action == "upload":
         opts = dict(processing_mode="raw", column_mapping=COLUMNS) if args.raw else {}
-        data = client.datasets.upload_file(str(args.file), **opts)
+        # Upload the exact approved bytes even if the original path is replaced.
+        with tempfile.TemporaryDirectory(prefix="statelens-review-") as folder:
+            snapshot = Path(folder) / "reviewed.jsonl"
+            snapshot.write_bytes(approved)
+            data = client.datasets.upload_file(str(snapshot), **opts)
         return dict(**stats, dataset_id=data.dataset_id)
+    if action == "evaluation":
+        report = client.datasets.get_evaluation(uid)
+        if report.status == "succeeded" and not report.quality:
+            raise ValueError("Evaluation completed without quality metrics")
+        return dict(status=report.status, quality=(
+            report.quality.model_dump(exclude_none=True) if report.quality else None))
     if action == "status":
         state = client.datasets.get_status(uid)
         return dict(status=state.status, rows=state.row_count)
@@ -98,7 +122,7 @@ def run(args, client_factory=None):
         fn = client.datasets.adapt if operation == "adapt" else client.datasets.augment
         opts = config(args.rows) if operation == "adapt" else {"similar_rows": args.rows}
         estimate = fn(uid, estimate=True, **opts).estimated_credits_consumed
-        if not math.isfinite(estimate) or estimate < 0:
+        if type(estimate) not in (int, float) or not math.isfinite(estimate) or estimate < 0:
             raise ValueError("No usable quote")
         if action == "quote":
             return dict(operation=operation, rows=args.rows, estimated_credits=estimate, dataset_id=uid)
@@ -133,11 +157,19 @@ def run(args, client_factory=None):
         if client.datasets.get_status(uid).status not in ("ready", "succeeded"):
             raise ValueError("Cannot export incomplete dataset")
         response = client.datasets.with_streaming_response.download(uid, file_format="jsonl")
-    with response as stream, args.file.open("xb") as output:
-        os.chmod(args.file, 0o600)
-        for chunk in stream.iter_bytes():
-            output.write(chunk)
-    return dict(bytes=args.file.stat().st_size)
+    digest = hashlib.sha256()
+    with tempfile.TemporaryDirectory(dir=args.file.parent) as folder:
+        path = Path(folder) / "download"
+        with response as stream, path.open("xb") as output:
+            os.chmod(path, 0o600)
+            for chunk in stream.iter_bytes():
+                digest.update(chunk)
+                output.write(chunk)
+        size = path.stat().st_size
+        if not size:
+            raise ValueError("Received an empty file")
+        os.link(path, args.file)
+    return dict(bytes=size, sha256=digest.hexdigest())
 
 
 if __name__ == "__main__":
@@ -146,4 +178,8 @@ if __name__ == "__main__":
     except ValueError as exc:
         sys.exit(str(exc))
     except Exception as exc:
-        sys.exit(type(exc).__name__ + " — check the SDK, permissions and job status before retrying")
+        hints = {401: "Check the local API key", 403: "Check account permissions",
+                 404: "Check the dataset or job ID", 422: "Check request fields and format",
+                 429: "Rate limited. Wait before checking status"}
+        code = getattr(exc, "status_code", None)
+        sys.exit(type(exc).__name__ + " — " + hints.get(code, "Check job status and balance before retrying"))

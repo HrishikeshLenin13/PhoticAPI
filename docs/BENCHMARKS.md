@@ -1,6 +1,10 @@
 # Evidence ledger
 
-## Measured software behavior
+## Phase 3 evidence
+
+See the [paired comparison, engineering audit and reproduction commands](PHASE3.md) for the December 12 seeded stress cases and four-client foreground sessions. [Judge Mode](JUDGES.md) shows the saved independent results and can run the in-browser controlled checks. The release [controlled bench](CONTROLLED.json) and [repeat monitoring run](SOAK_REPEAT.json) are also available. The earlier figures below belong to a different workload. Keep the two sets separate.
+
+## Phase 2 measured software behavior
 
 The saved observations below come from a local synthetic run on an Apple Silicon Mac using Node 26.8.1 and foreground Chrome 158.0.8127.108. Component and transport measurements were made on December 11, 2026 in Chicago. Both [optical results](SYNTHETIC.json) and [delivery results](STREAM.json) are available as JSON. These are development checks on generated inputs. No physical device, human experiment or sponsor model has been evaluated.
 
@@ -33,7 +37,7 @@ node tools/stream-bench.mjs datasets/stream-repeat.json
 
 Run `npm run check`, `npm run lint`, `npm test`, `npm run e2e` and `npm run test:package` from the checkout. The default suite uses isolated Playwright contexts and Chrome's fake camera. The generated VP8 replay in [tests/fixtures](../tests/fixtures/colors.webm) is six seconds at 320 × 180 and 15 fps, split between solid red and blue. Browser speech, audible output and operating-system notifications use intercepted interfaces. The [browser tests](../tests/studio.spec.mjs) launch a real Node MCP child against the live test API. One browser test intercepts the two participant imports and supplies fixed outputs. That test verifies transport and presentation only. Neither participant algorithm is part of the installed fixture.
 
-Install the matching Playwright Firefox and WebKit binaries for `npm run test:compat` or provide FIREFOX_PATH and WEBKIT_PATH pointing at existing Playwright executables. It opens a narrow 390 × 844 viewport on the default local server. Run `.venv/bin/python sponsor/test_adaptive.py` after [optional SDK setup](ADAPTION.md). No live sponsor call is needed. Recreate screenshots with `node tools/preview.mjs` and the captioned synthetic clip with `node tools/walkthrough.mjs`. The latter needs Playwright's video encoder and FFmpeg with libx264.
+Install the matching Playwright Firefox and WebKit binaries for `npm run test:compat` or provide FIREFOX_PATH and WEBKIT_PATH pointing at existing Playwright executables. It opens a narrow 390 × 844 viewport on the default local server. Run `.venv/bin/python sponsor/test_adaptive.py` after [optional SDK setup](ADAPTION.md). No live sponsor call is needed. Recreate screenshots with `node tools/preview.mjs` and the captioned Judge Mode clip with `node tools/judge.mjs`. The earlier studio recording uses `node tools/walkthrough.mjs`. The latter needs Playwright's video encoder and FFmpeg with libx264.
 
 ## Defects encountered
 
@@ -69,11 +73,11 @@ Choose the questions, definitions, recording groups, trial counts, reference clo
 | Suite | Actual outcome | Boundary |
 |---|---|---|
 | TypeScript checks, production compile and Biome lint | Passed | No type or lint diagnostics in the final run |
-| Node tests | 22 passed, 2 skipped, 0 failed | The two skipped contracts are the participant's irregular 2 Hz and transition-spike cases |
-| Playwright Chrome | 22 passed, 0 failed | Camera path uses fake media. Includes real loopback subscriptions, all seven stdio tools, held-out calibration, profile handoff, interrupted capture, spatial outlier alerts, held numerical rules and fixed participant interface fixtures |
-| WebKit 26.5 and Firefox 157 | Both smoke runs passed | Synthetic color, observation log, aligned digits and persistence in narrow desktop-browser viewports |
-| Optional Adaption SDK | 5 passed | Mocked requests, approvals, re-quoting, upload and download flow. No external execution |
-| Portable runtime | Passed | SHA-256 verified. Extracted to a new directory and exercised synthetic recognition, the local event log and dial |
+| Node tests | 28 passed, 4 skipped, 0 failed | Four participant cases await the temporal and transition hooks. They cover irregular sampling, clock offsets, a spike and independent regions |
+| Playwright Chrome | 29 passed, 0 failed | Camera path uses fake media. Includes Judge Mode, database migration, interrupted enumeration, delivery authorization, real loopback subscriptions, all seven stdio tools, held-out calibration, profile handoff, interrupted capture, spatial outlier alerts, held numerical rules and fixed participant interface fixtures |
+| WebKit 26.5 and Firefox 157 | Both smoke runs passed | Judge Mode, scoped API, evidence, synthetic color, observation log, aligned digits and persistence in narrow desktop-browser viewports |
+| Optional Adaption SDK | 9 passed | Mocked SDK requests, approvals, re-quoting, quality evaluation, rate limits, object-store transfer and staged downloads. No external execution |
+| Portable runtime | Passed | SHA-256 verified. Extracted to a new directory and exercised Judge Mode, the scoped API, evidence, synthetic recognition, the local event log and dial |
 | npm audit | Zero reported vulnerabilities with optional packages omitted | Dependency advisory check only. This does not certify the application |
 
-Screenshots and the captioned clip are representative local runs. The browser regression suite checks narrow and desktop layouts at 320, 360, 390, 768, 1024 and 1440 pixels. No real mobile device, physical camera, operating-system alert delivery, screen-reader user study, external webhook endpoint, third-party agent application or hosted model was tested.
+Screenshots and the captioned clip are representative local runs. The browser regression suite checks narrow and desktop layouts from 320 to 1440 pixels, including eight walkthrough widths. No real mobile device, physical camera, operating-system alert delivery, screen-reader user study, external webhook endpoint, third-party agent application or hosted model was tested.

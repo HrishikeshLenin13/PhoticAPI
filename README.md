@@ -4,11 +4,11 @@
 
 A program can miss the one detail that matters at a workbench. The light on the front panel has turned green. StateLens lets you draw a box around that light, teach it a name and receive a typed observation from another program. The camera stays outside the machine.
 
-[![StateLens monitoring the generated bench supply in a browser](docs/studio.png)](docs/twin.png)
+[![Judge Mode sampling a generated power supply](docs/judge.png)](docs/judge-demo.mp4)
 
-[Captioned synthetic walkthrough](docs/synthetic-demo.mp4) · [Try locally](http://127.0.0.1:4317/) · [API and MCP](docs/API.md) · [Measured results](docs/BENCHMARKS.md) · [AI disclosure](AI_USAGE.md)
+[Open Judge Mode locally](http://127.0.0.1:4317/#judge) · [Watch the synthetic walkthrough](docs/judge-demo.mp4) · [Engineering report](docs/PHASE3.md) · [API and MCP](docs/API.md) · [Measured results](docs/BENCHMARKS.md) · [AI disclosure](AI_USAGE.md)
 
-**Phase 2 status** — The local application recognizes steady visual appearances, aligned seven-segment readings and a constrained dial. It can publish observations and run alerts. The participant still owns blink recognition, confirmation of changes and the evaluation design. Physical accuracy, onboarding time and sponsor benefits are unmeasured. This is a development build for observation only. Keep it out of safety-critical workflows.
+**Phase 3 status** — The local application recognizes steady visual appearances, aligned seven-segment readings and a constrained dial. It can publish observations and run alerts. The participant still owns blink recognition, confirmation of changes and the evaluation design. Physical accuracy, onboarding time and sponsor benefits are unmeasured. This is a development build for observation only. Keep it out of safety-critical workflows.
 
 ## Start in a terminal
 
@@ -21,7 +21,21 @@ npm start
 
 Open [127.0.0.1:4317](http://127.0.0.1:4317/) and keep the terminal open. No camera or account is needed for the demo. Once installed, the core app runs without internet. Use the same browser, hostname and port to return to saved work. The optional local agent bridge and event stream need the private token in your server terminal. See [deployment and recovery](docs/DEPLOYMENT.md) for the portable runtime, optional environment settings and troubleshooting.
 
-## Take the shortest path through the product
+## Judge Mode in 30 seconds
+
+Select **Judge Mode** for an in-memory demonstration. Switch to Red to fire the Warning log rule. Cover the light to see an unknown. Choose Teach and record three seconds of Blue under your own label. Switch colors, draw a different crop, then use Fit region to restore it. The tilted supply display is artwork. Measure uses a separate live seven-segment input and a dial you can move.
+
+**Connect** sends only this synthetic feed to the companion after you opt in. Inspect the actual HTTP response and compare an event ID. **Evidence** presents the saved stress run, a separate browser check you can execute yourself and a graph fixture excluded from live events. The session leaves no saved profile. See [the walkthrough and Q&A](docs/JUDGES.md), [mobile view](docs/judge-mobile.png) and [desktop evidence](docs/evidence.png).
+
+| Synthetic evidence | Observed in the paired Phase 3 run |
+|---|---|
+| Independent color and rejection crops | 3,521 / 3,600 correct, macro F1 0.9789. All 79 misses were dim |
+| Noisy digit values and offset dials | 705 / 720 numerical values correct, 15 abstentions. 540 / 540 dials within one unit |
+| Four simultaneous readers over 330 seconds | 2,576 ordered events per client. On the first reader, 7 ms median and 13 ms p95 from local event creation to receipt |
+
+These figures measure generated inputs and local transport only. [Compare both builds, the failure cases and memory samples](docs/PHASE3.md). The participant’s physical experiment is outstanding.
+
+## Explore the full studio
 
 1. Choose **Try demo**. The generated supply has two labeled reference colors. Switch Green to Red and then Blue. The studio should show Ready, Warning and Unknown in order.
 2. Keep Blue selected. Enter **Standby** and select **Record 3s**. Switch away and back. Open **Compare learned states** to see how far apart the spatial signatures are.
@@ -75,9 +89,11 @@ npm run e2e
 npm run test:package
 ```
 
-Install Chrome for the browser checks. Playwright uses a fake media device and a generated video. The tests create isolated servers on ports 4398 and 4397. Two contract tests are intentionally skipped until the participant supplies their algorithms. With the default app running, use `npm run bench` and `node tools/preview.mjs`. Run `npm run bench:stream` for the independent two-minute transport check on 4396. See [verification instructions](docs/BENCHMARKS.md) for cross-browser smoke tests, the captioned recording, exact measurements and limitations.
+Install Chrome for the browser checks. Playwright uses a fake media device and a generated video. The tests create isolated servers on ports 4398 and 4397. Four contract tests are intentionally skipped until the participant supplies their algorithms. With the default app running, use `npm run bench` and `node tools/preview.mjs`. Run `BENCH_SECONDS=330 npm run bench:stream` for the four-subscriber transport check on 4396 and `npm run stress -- 916247` for one generated seed. See [verification instructions](docs/BENCHMARKS.md) for cross-browser smoke tests, the captioned recording, exact measurements and limitations.
 
 ## Project guide
+
+- [Judge questions](docs/JUDGES.md) · [Paired synthetic measurements](docs/PHASE3.md) · [Local API proof](docs/judge-api.png) · [Full studio](docs/studio.png) · [Earlier studio walkthrough](docs/synthetic-demo.mp4)
 
 - [Participant engineering handoff](docs/BUILD_YOUR_CORE.md) · [Physical verification](docs/PHYSICAL_TESTING.md) · [Adaption and scoring](docs/ADAPTION.md)
 - [Prior work](docs/RELATED_WORK.md) · [Commercial hypotheses](docs/BUSINESS.md) · [Judging evidence](docs/RUBRIC.md) · [Submission draft and checklist](docs/SUBMISSION.md)

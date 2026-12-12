@@ -4,7 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from types import SimpleNamespace
 import httpx
 from adaption import Adaption
@@ -17,12 +17,18 @@ class Sponsor(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name) / "safe.jsonl"
         self.path.write_text(json.dumps({"instruction":"Synthetic unit input","response":'{"state":"Test"}'}))
-        self.sdk = Adaption(api_key="mock", http_client=httpx.Client(transport=httpx.MockTransport(self.reply)))
+        self.sdk = Adaption(api_key="mock", max_retries=0, http_client=httpx.Client(transport=httpx.MockTransport(self.reply)))
         self.addCleanup(self.sdk.close)
 
     def reply(self, request):
         body = json.loads(request.content) if request.content and request.headers.get("Content-Type","").startswith("application/json") else {}
         self.requests.append((request.url.path, body))
+        if request.url.path.endswith("/evaluation"):
+            return httpx.Response(200,json={"dataset_id":"fixture","status":"succeeded",
+                                             "quality":{"grade_after":"B","score_after":73}})
+        if request.url.path.endswith("/datasets") and request.method == "POST":
+            return httpx.Response(200,json={"dataset_id":"fixture","upload_instructions":{
+                "url":"https://mock.invalid/example","method":"PUT","s3_key":"test"}})
         if request.url.path.endswith("/download"):
             return httpx.Response(200, content=b"fixture only")
         if request.url.path.endswith('/models'):
@@ -76,6 +82,64 @@ class Sponsor(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(args,lambda:client)
         self.assertEqual(client.datasets.upload_file.call_count,1)
+
+    def test_quality_status_is_distinct_from_ingestion(self):
+        self.assertEqual(self.invoke("evaluation","--id","fixture","--remote")["quality"]["score_after"],73)
+        self.assertEqual(self.invoke("status","--id","fixture","--remote")["status"],"ready")
+        mocked=Mock()
+        mocked.datasets.get_evaluation.return_value=SimpleNamespace(status="skipped",quality=None)
+        self.assertIsNone(run(parse(["evaluation","--id","fixture","--remote"]),lambda:mocked)["quality"])
+        mocked.datasets.get_evaluation.return_value.status="succeeded"
+        with self.assertRaises(ValueError):
+            run(parse(["evaluation","--id","fixture","--remote"]),lambda:mocked)
+
+    @patch("adaption.lib.upload.put_to_s3")
+    def test_real_sdk_upload_flow_on_synthetic_transport(self, put):
+        approved=self.path.read_bytes()
+        digest=hashlib.sha256(approved).hexdigest()
+        args=parse(["upload","--remote","--raw","--file",str(self.path),"--approve-upload",digest])
+        def change_file():
+            self.path.write_text("changed after approval")
+            return self.sdk
+        self.assertEqual(run(args,change_file)["dataset_id"],"fixture")
+        put.assert_called_once_with("https://mock.invalid/example",approved)
+        self.assertIn("raw",str(self.requests[0]))
+        self.assertIn(digest,str(self.requests[-1]))
+
+    def test_malformed_data_and_empty_download(self):
+        for invalid in ['{"instruction":"A","instruction":"B","response":"x"}',
+                        '{"instruction":"x","response":null}', '[]', 'null', '{}']:
+            self.path.write_text(invalid)
+            with self.assertRaises(ValueError):
+                self.invoke("plan","--file",str(self.path))
+        self.assertEqual(self.requests,[])
+        client=Mock()
+        client.datasets.get_status.return_value.status="ready"
+        from contextlib import nullcontext
+        stream=Mock()
+        stream.iter_bytes.return_value=[]
+        client.datasets.with_streaming_response.download.return_value=nullcontext(stream)
+        target=Path(self.tmp.name)/"empty.jsonl"
+        with self.assertRaises(ValueError):
+            run(parse(["export","--remote","--id","fixture","--file",str(target)]),lambda:client)
+        self.assertFalse(target.exists())
+
+    def test_no_mutation_on_rate_limit_or_unreviewed_rows(self):
+        import adaption
+        requests=[]
+        def rate(request):
+            requests.append(request)
+            return httpx.Response(429,json={"error":"fixture"})
+        with Adaption(api_key="mock",max_retries=0,http_client=httpx.Client(transport=httpx.MockTransport(rate))) as client:
+            with self.assertRaises(adaption.RateLimitError):
+                run(parse(["adapt","--remote","--id","x","--approve-estimate","7"]),lambda:client)
+        self.assertEqual(len(requests),1)
+        self.assertTrue(json.loads(requests[0].content)["estimate"])
+        client=Mock()
+        client.datasets.get_status.return_value=SimpleNamespace(status="ready",row_count=999)
+        with self.assertRaises(ValueError):
+            run(parse(["train","--id","x","--remote","--model","mock","--approve-training","x"]),lambda:client)
+        client.autoscientist.create.assert_not_called()
 
     def test_checkpoint_and_model_catalog(self):
         self.assertIn("test-model",self.invoke("models","--remote"))

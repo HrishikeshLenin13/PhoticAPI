@@ -1,0 +1,450 @@
+.judgeOnly,
+.judging #studio > .title,
+.judging #tabs,
+.judging #setup,
+.judging .left .tools,
+.judging .twin,
+.judging #disconnect,
+.judging .right > section:last-child,
+.judging .right > section:first-child > :not(.jKicker, #editor, #regions),
+.judging #editor > :not(.reading, #teach),
+.judging #teach > :not(#train, #examples),
+.judging #lab > :last-child,
+.judging:not([data-step="2"]) #jLocal,
+.judging:not([data-step="1"]) #teach,
+.judging[data-step="2"] #jList,
+.judging:not([data-step="3"]) #jPatterns button:nth-child(n + 5),
+.judging[data-step="3"] #jPatterns button:nth-child(-n + 4) {
+  display: none;
+}
+.judging .judgeOnly {
+  display: block;
+}
+.judging .judgeOnly.between,
+.judging button.judgeOnly {
+  display: flex;
+}
+body.judging:has(#studio:not([hidden])) header .bar:after {
+  content: "Local demo  /  No camera";
+}
+.judgeTitle {
+  padding: 20px 0 10px;
+  gap: 12px;
+}
+.judgeTitle strong {
+  font-size: 19px;
+}
+.judgeTitle span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 15px;
+}
+.judgeTitle .btn {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+#tour {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+#tour button {
+  padding: 13px 4px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  gap: 10px;
+}
+#tour button:hover,
+#tour button[aria-current] {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #102322;
+}
+#tour button span,
+.jKicker code,
+#jEvent code,
+#jList time {
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.brief {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0;
+}
+.brief h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.brief p {
+  margin: 7px 0 0;
+  color: #b3c5ce;
+  max-width: 80ch;
+  font-size: 15px;
+}
+#jConsole {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+#jPatterns {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+#jPatterns button {
+  flex: 1;
+  font-size: 14px;
+  padding: 10px 5px;
+  background: #121d25;
+}
+#jPatterns button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: #55bca8;
+  background: #112b29;
+}
+#jPatterns button:hover {
+  border-color: #9fc5c8;
+}
+#jPatterns button:nth-child(-n + 4):before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lamp);
+}
+[data-pattern="0"] {
+  --lamp: #42ffac;
+}
+[data-pattern="1"] {
+  --lamp: #ff6f53;
+}
+[data-pattern="2"] {
+  --lamp: #48a8ff;
+}
+[data-pattern="3"] {
+  --lamp: #728392;
+}
+#jDial {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 0;
+}
+#jAngle {
+  flex: 1;
+}
+#jValue {
+  width: 44px;
+  text-align: end;
+}
+.judging #observe {
+  grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr);
+}
+.judging #regions {
+  margin: 0;
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+.judging #regions:focus-within {
+  height: auto;
+}
+.judging #regions button:not(.active) {
+  display: none;
+}
+.judging #editor {
+  margin: 0;
+}
+.jKicker {
+  margin-bottom: 14px;
+}
+.judging #result {
+  font-size: clamp(24px, 2.4vw, 36px);
+  color: var(--mint);
+  letter-spacing: -0.03em;
+}
+.judging #result.uncertain {
+  color: var(--warn);
+}
+.judging #crop {
+  height: 56px;
+  width: 56px;
+}
+.judging #train {
+  margin: 18px 0 0;
+}
+.judging #record {
+  background: var(--mint);
+  color: #061517;
+}
+.judging .box span {
+  font-size: 12px;
+  line-height: 1.3;
+}
+.judging .box b {
+  width: 14px;
+  height: 14px;
+  bottom: -11px;
+  right: -11px;
+}
+#jEvent #jAlert {
+  border-left: 2px solid #57717f;
+  padding: 9px 12px;
+  background: #17232c;
+  color: #cedae0;
+  margin: 14px 0;
+}
+#jEvent .triggered#jAlert {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: #2d231a;
+}
+#jEvent summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--mint);
+}
+#jEvent pre {
+  max-height: 230px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#jEvent time {
+  color: var(--muted);
+}
+#jList .item {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#jStatus {
+  overflow-wrap: anywhere;
+}
+#jLocal button {
+  margin: 0 4px 8px 0;
+}
+#jList strong {
+  overflow-wrap: anywhere;
+}
+#jMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+#jMetrics strong,
+#jMetrics span {
+  display: block;
+}
+#jMetrics strong {
+  font-size: 24px;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+#jMetrics span {
+  font-size: 13px;
+  color: var(--muted);
+}
+#jGraph {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+#jEdges {
+  overflow: auto;
+}
+#jEdges svg {
+  display: block;
+  width: 100%;
+  min-width: 420px;
+  max-width: 760px;
+  margin: auto;
+}
+#jEdges details {
+  margin: 12px 0;
+}
+.judging .chart {
+  order: 2;
+}
+@media (max-width: 920px) {
+  .judging #observe {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+  }
+  #jPatterns button {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 820px) {
+  .judging #observe {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .judging .left,
+  .judging .right {
+    display: contents;
+  }
+  .judgeTitle {
+    padding: 10px 0 6px;
+  }
+  .judgeTitle span {
+    display: block;
+    margin: 1px 0 0;
+    font-size: 12px;
+  }
+  .brief {
+    margin: 16px 0;
+    gap: 12px;
+  }
+  #tour button {
+    padding: 12px 0;
+    gap: 4px;
+  }
+  .judging #editor .reading {
+    padding: 10px;
+  }
+  .judging .pad {
+    padding: 16px;
+  }
+}
+@media (max-width: 610px) {
+  #tour button {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  #tour button span {
+    display: none;
+  }
+  .brief {
+    display: block;
+    position: relative;
+    margin: 14px 0;
+  }
+  .brief p {
+    font-size: 13px;
+  }
+  .brief h2 {
+    font-size: 21px;
+  }
+  #jNext {
+    padding: 8px 12px;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  #jConsole {
+    padding: 10px 12px;
+  }
+  #jPatterns {
+    gap: 5px;
+    margin-top: 8px;
+  }
+  #jPatterns button {
+    min-height: 38px;
+  }
+  .judging .strip {
+    padding: 8px 12px;
+  }
+  .judging #rate {
+    font-size: 10px;
+  }
+  #jList time {
+    display: none;
+  }
+  .judging #jFit {
+    font-size: 12px;
+  }
+  .judging .box span {
+    font-size: 11px;
+  }
+  #jReport .between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (max-width: 385px) {
+  #tour button {
+    font-size: 11px;
+  }
+  #jPatterns button {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
+  #jPatterns button:nth-child(-n + 4):before {
+    width: 7px;
+    height: 7px;
+  }
+  .judgeTitle .btn {
+    padding: 7px;
+  }
+  .judgeTitle span {
+    font-size: 10px;
+  }
+  .judging #rate {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Keep the sampled pixels unobscured even when the indicator is tiny. */
+.box.compact {
+  background: transparent;
+  border: 0;
+  outline: 1px solid var(--mint);
+  outline-offset: 3px;
+}
+.box.compact b,
+.judging .box.compact b {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  bottom: -13px;
+  right: -13px;
+  background: var(--mint);
+}
+.box.compact span {
+  bottom: calc(100% + 6px);
+  left: -4px;
+}
+.box.compact b:before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.judging #editor .reading {
+  margin-top: 0;
+}
+.judging #regions:focus-within {
+  margin-bottom: 6px;
+}
+.judging .right > .card:first-child {
+  padding-block: 18px;
+}
+@media (max-width: 610px) {
+  .judging .right > .card:first-child {
+    padding-block: 12px;
+  }
+  .judging .jKicker {
+    margin-bottom: 8px;
+  }
+  .judging .reading #crop {
+    width: 40px;
+    height: 40px;
+  }
+}

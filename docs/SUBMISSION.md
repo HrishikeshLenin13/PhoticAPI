@@ -4,6 +4,10 @@
 
 ## Give the physical world an API
 
+**One-line pitch.** Teach a camera what a front-panel signal means, then let another program subscribe to observations with a timestamp, a crop identity and a reason to trust or question each reading.
+
+[Rehearse the first 30 seconds and questions](JUDGES.md) · [See the synthetic proof](judge-demo.mp4) · [Review the official criteria](RUBRIC.md)
+
 ### Inspiration
 
 The light on a bench instrument can tell the person standing beside it that a job is done. The software recording that job may have no way to know. I wanted the person who understands the machine to be able to teach that meaning directly.
@@ -22,7 +26,9 @@ The studio uses TypeScript, browser video capture, Canvas, IndexedDB, SVG and We
 
 A plausible wrong reading can be harder to catch than a missing one. The studio exposes the signal crop, similarity, uncertainty reason and source. It rejects weak or ambiguous matches and keeps observations separate from confirmed transitions. The graph preview is explicitly synthetic.
 
-In one two-minute synthetic run, a separate client received 944 unique events matching every event cached by the companion. Browser event creation to local receipt took 5 ms at the median and 9 ms at the 95th percentile. This measured transport on one computer. It says nothing about the time needed to recognize a real change. The [evidence ledger](BENCHMARKS.md) contains the workload and limitations.
+Across three fresh synthetic seeds, the spatial classifier got 3,521 of 3,600 crops right. All 79 misses were dim signals. The revised gauge reader brought 540 of 540 generated dial readings within one unit, up from 475 on the same inputs. The decimal reader returned 705 correct numbers and declined 15. The previous reader got one more right but also made two incorrect readings.
+
+In a 330-second software run, four separate subscribers each received the same 2,576 events in order. For the first subscriber, the time from event creation to receipt was 7 ms at the median and 13 ms at the 95th percentile. This excludes capture and recognition. The [paired report](PHASE3.md) records both builds and the [evidence ledger](BENCHMARKS.md) separates physical work still needed.
 
 ### What the engineering showed
 
@@ -59,6 +65,15 @@ Shoot only verified actions. Use a continuous take for the critical physical seq
 
 The [short synthetic walkthrough](synthetic-demo.mp4) is a software preview. A competition recording still needs the participant's own explanation and original physical evidence.
 
+## Evidence to fill after human work
+
+| Required before making this claim | Missing evidence |
+|---|---|
+| Participant engineering | Exact source revisions, design decisions in the participant’s words, self-written tests and a genuine debugging trace |
+| Physical validation | Device and camera, conditions, independent truth, split provenance, denominators, misses, wrong readings, abstentions, confirmed-event latency and missed or extra events |
+| Sponsor contribution, conditional | Eligibility, approved data digest, actual cost, redacted job ID, accepted and rejected derived rows, checkpoint and matched results. Omit sponsor performance claims if this stays empty |
+| Customer or economic impact | Consented evidence of workflow, actual setup and verification effort and relevant alternatives. Keep all unmeasured estimates labeled hypothetical |
+
 ## Final gate
 
 The [LaunchHacks V rules](https://launchhacks-v.devpost.com/rules) require original project work within the competition window, participant-written code, source, a video and project-description attribution for code-generation tools. The [event page](https://launchhacks-v.devpost.com/) lists **December 15, 2026 at 6 p.m. Pacific, 8 p.m. Chicago time**. Recheck the listing and submit with time to verify receipt.
@@ -67,8 +82,8 @@ The [LaunchHacks V rules](https://launchhacks-v.devpost.com/rules) require origi
 - [x] Synthetic walkthrough and screenshots labeled. Sponsor paths separated from live monitoring.
 - [ ] Participant writes and explains the temporal extractor and state machine, adds original tests and personally designs the experiment. Keep real revision history.
 - [ ] Confirm eligibility, team size and organizer interpretation of the outside-code restrictions for npm development tools, the optional Adaption SDK and other tooling. The rule text does not expressly exempt standard libraries.
-- [ ] Complete [physical checks](PHYSICAL_TESTING.md), verify indicator meanings and independent truth, record errors and amendment history, then rerun all tests including both participant contracts.
-- [ ] If pursuing the sponsor prize, confirm credit redemption and approve the exact data release and costs separately. Preserve genuine platform evidence. Otherwise remove sponsor-performance language.
+- [ ] Complete [physical checks](PHYSICAL_TESTING.md), verify indicator meanings and independent truth, record errors and amendment history, then rerun all tests including the four participant contracts.
+- [ ] If pursuing the sponsor prize, verify the [age and account restrictions](ADAPTION.md), confirm credit redemption and approve the exact data release and costs separately. Preserve genuine platform evidence. Otherwise remove sponsor-performance language.
 - [ ] Update the write-up and [AI disclosure](../AI_USAGE.md) with actual human work, tools, resources and limitations. Check that every screenshot and number comes from the described build.
 - [ ] With approval, publish the reviewed source and genuine version history. Exclude keys, datasets, recordings without consent and local credentials. Verify access and a clean install as a judge. The local API must stay on loopback.
 - [ ] Record and caption the final video. Verify audio, permissions and the share link from a signed-out browser. Confirm any size or duration limits in the submission form.

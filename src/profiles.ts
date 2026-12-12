@@ -1,5 +1,5 @@
 import { device, region, schema } from "./model.js";
-import type { Example, Observation, Region, Rule, Sample, Source } from "./types.js";
+import type { Device, Example, Observation, Region, Rule, Sample, Source } from "./types.js";
 function requireValue(valid: unknown): asserts valid {
   if (!valid) throw Error("Invalid or unsupported profile");
 }
@@ -10,6 +10,20 @@ function text(v: unknown, max = 80) {
 function number(v: unknown, lo = 0, hi = Number.MAX_SAFE_INTEGER) {
   requireValue(typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi);
   return v;
+}
+function optionalBool(v: unknown) {
+  requireValue(v === undefined || typeof v === "boolean");
+  return v === true;
+}
+function identifier(value: unknown) {
+  const id = text(value, 64);
+  requireValue(/^[-a-z0-9]+$/i.test(id));
+  return id;
+}
+function timestamp(v: unknown) {
+  const t = text(v);
+  requireValue(new Date(t).toISOString() === t);
+  return t;
 }
 function vector(value: number[], size: number, max: number) {
   requireValue(Array.isArray(value) && value.length === size);
@@ -35,17 +49,17 @@ function source(v: Source) {
   requireValue(schema.properties.source.enum.includes(v));
   return v;
 }
-function example(x: Example) {
+function example(x: Example, local: boolean) {
   requireValue(Array.isArray(x.samples) && x.samples.length > 0 && x.samples.length <= 160);
   const samples = x.samples.map(unpack);
   requireValue(samples.every((s, i) => !i || s.t >= samples[i - 1].t));
   return {
-    id: crypto.randomUUID(),
-    held: x.held === true,
+    id: local ? identifier(x.id) : crypto.randomUUID(),
+    held: optionalBool(x.held),
     label: text(x.label, 40),
     source: source(x.source),
     recording: text(x.recording, 100),
-    created: text(x.created),
+    created: timestamp(x.created),
     conditions: x.conditions ? text(x.conditions, 100) : "",
     samples,
   };
@@ -53,10 +67,16 @@ function example(x: Example) {
 // Rebuild known fields. Never merge arbitrary JSON, restore events as evidence or enable imported actions.
 export function importProfile(data: string) {
   requireValue(data.length <= 24 * 1024 * 1024);
-  const raw = JSON.parse(data);
+  return reconstruct(JSON.parse(data), false);
+}
+// Local snapshots retain identity and valid history. Files never have this authority.
+export function restoreStored(raw: Device) {
+  return reconstruct(raw, true);
+}
+function reconstruct(raw: Device & { format?: string }, local: boolean) {
   requireValue(
     raw &&
-      (!raw.format || raw.format === "statelens/1") &&
+      (raw.format === undefined || raw.format === "statelens/1") &&
       Array.isArray(raw.regions) &&
       raw.regions.length <= 8 &&
       Array.isArray(raw.rules) &&
@@ -64,8 +84,18 @@ export function importProfile(data: string) {
   );
   const d = device(text(raw.name, 50), raw.category ? text(raw.category, 40) : "Instrument");
   d.threshold = number(raw.threshold, 0.5, 1);
-  d.timing = raw.timing === true;
-  d.confirmations = raw.confirmations === true;
+  if (local) {
+    d.id = identifier(raw.id);
+    d.created = timestamp(raw.created);
+    requireValue(
+      Array.isArray(raw.events) &&
+        raw.events.length <= 2000 &&
+        raw.events.every((e) => validEvent(e, d.id)),
+    );
+    d.events = raw.events;
+  }
+  d.timing = optionalBool(raw.timing);
+  d.confirmations = optionalBool(raw.confirmations);
   const ids = new Map<string, string>();
   for (const item of raw.regions as Region[]) {
     const id = text(item.id);
@@ -83,17 +113,19 @@ export function importProfile(data: string) {
         Array.isArray(item.examples) &&
         item.examples.length <= 50,
     );
+    if (local) a.id = identifier(id);
     ids.set(id, a.id);
-    a.examples = item.examples.map(example);
+    a.examples = item.examples.map((e) => example(e, local));
     a.unit = item.unit ? text(item.unit, 8) : "";
     a.mode = item.mode;
-    a.checkAppearance = item.checkAppearance === true;
+    a.checkAppearance = optionalBool(item.checkAppearance);
     a.digits = number(item.digits, 1, 8);
     requireValue(Number.isInteger(a.digits));
-    a.inverted = item.inverted === true;
+    a.inverted = optionalBool(item.inverted);
     a.cutoff = number(item.cutoff, 15, 240);
-    a.autoCutoff = item.autoCutoff === true;
-    if (item.scale) {
+    a.autoCutoff = optionalBool(item.autoCutoff);
+    if (item.scale !== undefined) {
+      requireValue(Array.isArray(item.scale) && item.scale.length === 4);
       const [start, end, min, max] = item.scale.map((v) => number(v, -1e9, 1e9));
       requireValue(start >= -360 && end <= 360 && end > start && end - start < 360 && max > min);
       a.scale = [start, end, min, max];
@@ -101,7 +133,14 @@ export function importProfile(data: string) {
     d.regions.push(a);
   }
   for (const rule of raw.rules as Rule[]) {
-    if (rule.peer) continue;
+    if (rule.peer && !local) continue;
+    optionalBool(rule.enabled);
+    if (["above", "below", "low"].includes(rule.trigger)) {
+      const target = Number(text(rule.target, 40));
+      number(target, rule.trigger === "low" ? 0 : -1e12, rule.trigger === "low" ? 100 : 1e12);
+    }
+    if (["observed", "entered", "exited", "maintained"].includes(rule.trigger)) text(rule.target, 40);
+    if (rule.hold) requireValue(!["lost", "entered", "exited", "changed"].includes(rule.trigger));
     const regionId = ids.get(rule.region);
     requireValue(
       regionId &&
@@ -121,16 +160,27 @@ export function importProfile(data: string) {
         ["sound", "speak", "banner", "log", "browser", "webhook"].includes(rule.action),
     );
     d.rules.push({
-      id: crypto.randomUUID(),
+      id: local ? identifier(rule.id) : crypto.randomUUID(),
       region: regionId,
-      enabled: false,
-      last: 0,
+      peer: rule.peer
+        ? {
+            device: identifier(rule.peer.device),
+            region: identifier(rule.peer.region),
+            label: text(rule.peer.label, 40),
+          }
+        : undefined,
+      enabled: local && rule.enabled === true,
+      last: local ? number(rule.last) : 0,
       hold: number(rule.hold ?? 0, 0, 3600),
       cooldown: number(rule.cooldown, 1, 3600),
       target: rule.target ? text(rule.target, 40) : "",
       action: rule.action,
       trigger: rule.trigger,
     });
+  }
+  if (local) {
+    for (const list of [d.rules, ...d.regions.map((r) => r.examples)])
+      requireValue(new Set(list.map((x) => x.id)).size === list.length);
   }
   return d;
 }
@@ -141,11 +191,23 @@ export function validEvent(value: Observation, id: string) {
       e?.schema_version !== "1.0" ||
       e.device_id !== id ||
       !schema.properties.event_type.enum.includes(e.event_type) ||
-      !Number.isFinite(Date.parse(text(e.timestamp)))
+      !timestamp(e.timestamp)
     )
       return false;
-    text(e.id);
-    text(e.region_id);
+    identifier(e.device_id);
+    identifier(e.id);
+    identifier(e.region_id);
+    if (e.event_type === "rule.fired") {
+      identifier(e.rule_id);
+      text(e.message, 240);
+    }
+    if (e.event_type === "source.lost" && e.match.reliable) return false;
+    if (
+      e.match.reliable
+        ? (e.match.label === null) === (e.reading === null)
+        : e.match.label !== null || e.reading !== null
+    )
+      return false;
     text(e.region, 36);
     source(e.source);
     number(e.sample_ms);

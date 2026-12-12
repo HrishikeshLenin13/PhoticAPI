@@ -1,0 +1,101 @@
+// Capture the active software pipeline. The overlay contains narration only.
+import { chromium, expect } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const dir = await mkdtemp(join(tmpdir(), "statelens-tour-"));
+const browser = await chromium.launch({ channel: "chrome" });
+const size = { width: 1440, height: 1040 };
+const page = await browser.newPage({
+  viewport: size,
+  recordVideo: { dir, size },
+  reducedMotion: "reduce",
+});
+const caption = async (text, ms = 2500) => {
+  await page.locator("#narration").evaluate((node, copy) => {
+    node.textContent = copy;
+  }, text);
+  await page.waitForTimeout(ms);
+};
+const pattern = async (n, expected) => {
+  await page.click('[data-pattern="' + n + '"]');
+  await expect(page.locator("#result")).toHaveText(expected);
+};
+try {
+  await page.goto("http://127.0.0.1:4317/#judge");
+  await expect(page.locator("#result")).toHaveText("Ready");
+  await page.evaluate(() => {
+    const bar = document.createElement("aside");
+    bar.style.cssText =
+      "position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px;background:#07131a;border-bottom:1px solid #35504f;color:white;font:21px/1.4 -apple-system,sans-serif;height:62px;z-index:100;pointer-events:none";
+    bar.innerHTML =
+      '<strong style="color:#58e5ce">StateLens · Synthetic demo</strong><span id="narration"></span>';
+    document.body.append(bar);
+  });
+  await caption("A bench supply has no data port. Its front panel already shows what matters.", 3900);
+  await caption("Two reference crops teach the camera what green and red mean.", 3000);
+  await pattern(1, "Warning");
+  await expect(page.locator("#jAlert")).toHaveClass(/triggered/);
+  await caption("The sampled light matches Warning. A log rule records the alert.", 3100);
+  await pattern(3, "Unknown");
+  await caption("Without a close match the reader abstains.");
+  await page.click("#jNext");
+  await expect(page.locator("#result")).toHaveText("Unknown");
+  await caption("Blue has no label yet. Teach it with a three-second example.");
+  await page.fill("#label", "");
+  await page.locator("#label").pressSequentially("Standby", { delay: 120 });
+  await page.click("#record");
+  await expect(page.locator("#result")).toHaveText("Standby", { timeout: 6500 });
+  await caption("The stored samples are now available for comparison.");
+  await pattern(0, "Ready");
+  await page.waitForTimeout(1450);
+  await pattern(2, "Standby");
+  await caption("Switch back to blue. The new label comes from the measured crop.");
+  await page.click("#jNext");
+  await expect(page.locator("#result")).toHaveText("Warning");
+  await caption("Share this synthetic feed with the optional local companion.");
+  await page.click("#jRead");
+  await expect(page.locator("#jStatus")).toContainText("HTTP 200");
+  await page.locator("#jResponse").scrollIntoViewIfNeeded();
+  await caption("This JSON came back from the local events endpoint.", 3450);
+  await page.click("#jNext");
+  await expect(page.locator("#result")).toHaveText(/^12\.4\d V$/);
+  await caption("A separate seven-segment fixture tests the changing last digit.", 4400);
+  await pattern(6, "50 %");
+  await caption("A calibrated dial uses a red needle and a known angular span.", 2050);
+  for (let i = 0; i < 6; i++) await page.locator("#jAngle").press("PageUp", { delay: 170 });
+  await caption("Adjust the synthetic angle and compare the measured value.", 2200);
+  await page.click("#jNext");
+  await page.click("#runChecks");
+  await page.waitForSelector("#checkResults .item");
+  await caption("The saved stress results and this browser check are both synthetic.", 4200);
+  await page.locator("#jGraph").scrollIntoViewIfNeeded();
+  await caption(
+    "A separate graph fixture illustrates transitions. The participant logic is pending.",
+    4600,
+  );
+  await page.click("#jNext");
+  await caption("Physical validation and a live sponsor experiment remain open.", 3400);
+} finally {
+  await page.close();
+  await browser.close();
+}
+execFileSync("ffmpeg", [
+  "-loglevel",
+  "error",
+  "-i",
+  await page.video().path(),
+  "-vf",
+  "crop=1440:948:0:0",
+  "-pix_fmt",
+  "yuv420p",
+  "-vcodec",
+  "libx264",
+  "-crf",
+  "19",
+  "-movflags",
+  "+faststart",
+  "-y",
+  "docs/judge-demo.mp4",
+]);

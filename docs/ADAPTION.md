@@ -2,6 +2,8 @@
 
 **Status** — No sponsor credentials, uploaded records, paid operations, live datasets, real checkpoints or sponsor improvements. The optional Python SDK integration has been tested with intercepted HTTP and a mocked file-upload method. The scorer used a local stand-in for model responses. Neither test establishes that a particular remote job will be accepted.
 
+**Eligibility first.** Read the [age, privacy and budget checks](#eligibility-and-privacy) before proceeding. Keep all remote steps disabled without eligibility and approval.
+
 ## Why this experiment
 
 A camera user can provide examples of a machine's visible behavior. The proposed secondary task is to translate short, structured measurements into one reviewed label or JSON null. It lets an interpreter handle conditions and sequences that the spatial baseline cannot distinguish. The local algorithm remains usable if the larger model is slow, costly or worse. There is no evidence that the sponsor platform can improve a raw numerical sensor directly.
@@ -20,7 +22,7 @@ python3.13 -m venv .venv
 .venv/bin/python sponsor/test_adaptive.py
 ```
 
-The SDK is pinned to adaption 0.21.0. Keep all input, output and credentials private. The scripts refuse to overwrite existing outputs. Use a new file for each revision.
+The prepared development environment was created with uv. Its dependency check is `uv pip check --python .venv/bin/python`. The fresh standard-library virtual environment above includes pip. Both passed the nine mock tests. The SDK is pinned to adaption 0.21.0. Keep all input, output and credentials private. The scripts refuse to overwrite existing outputs. Use a new file for each revision.
 
 ## Inventory and recording groups
 
@@ -100,16 +102,25 @@ read -r CEILING
 .venv/bin/python sponsor/adaptive.py adapt --id "$DATASET" --rows "$ROWS" --approve-estimate "$CEILING" --remote
 ```
 
-Use the resulting dataset ID for status and export once ready. If expansion is justified, quote with `--operation expand` and run `expand` in place of `adapt` only after separate approval. For expansion ROWS is the similar-row request. Keep generated rows training-only. Reject impossible timings, inconsistent labels, leaked answers and changed measurements. Never claim generated rows as physical measurements.
+Use the resulting dataset ID for status, quality evaluation and export once ready. If expansion is justified, quote with `--operation expand` and run `expand` in place of `adapt` only after separate approval. For expansion ROWS is the similar-row request. Keep generated rows training-only. Reject impossible timings, inconsistent labels, leaked answers and changed measurements. Never claim generated rows as physical measurements.
 
 ```sh
 read -r DERIVED
 .venv/bin/python sponsor/adaptive.py status --id "$DERIVED" --remote
+.venv/bin/python sponsor/adaptive.py evaluation --id "$DERIVED" --remote
 .venv/bin/python sponsor/adaptive.py export --id "$DERIVED" --file datasets/derived.jsonl --remote
 .venv/bin/python sponsor/adaptive.py models --remote
 ```
 
-For a corrected training set, review a new two-column JSONL, plan again and get fresh upload approval. Use `upload --raw` with the file, reviewed digest and remote flag for a ready instruction dataset. Keep the reviewed ID separate from unreviewed output. Check [training requirements and options](https://docs.adaptionlabs.ai/api/python/resources/autoscientist/methods/create/) manually. The CLI enforces at least 1,000 ready rows. Some models require more. A single region holds only 50 examples. Do not generate filler to meet a minimum. If eligible data or a defensible budget is unavailable, stop at the documented data review.
+For a corrected training set, review a new two-column JSONL, plan again and get fresh upload approval. Use `upload --raw` with the file, reviewed digest and remote flag for a ready instruction dataset. Keep the reviewed ID separate from unreviewed output. Check [training requirements and options](https://docs.adaptionlabs.ai/api/python/resources/autoscientist/methods/create/) manually. The CLI enforces at least 1,000 ready rows. A single region holds only 50 examples. Do not generate filler to meet a minimum. If eligible data or a defensible budget is unavailable, stop at the documented data review.
+
+For the optional raw upload, first put the independently reviewed training JSONL in datasets/reviewed.jsonl. Review the plan and obtain approval for that digest. Run the last line only after approval.
+
+```sh
+.venv/bin/python sponsor/adaptive.py plan --file datasets/reviewed.jsonl
+read -r REVIEWED_DIGEST
+.venv/bin/python sponsor/adaptive.py upload --raw --file datasets/reviewed.jsonl --approve-upload "$REVIEWED_DIGEST" --remote
+```
 
 Training needs a separate pricing check and explicit approval. There is no automatic training price ceiling here. The runner requests instruction training for one iteration. Enter the approved dataset and model IDs, then use the returned experiment ID for status and [checkpoint download](https://docs.adaptionlabs.ai/autoscientist/download-the-model/).
 
@@ -134,3 +145,27 @@ node tools/score.mjs datasets/profile.json datasets/plan.json datasets/compariso
 ```
 
 Load the comparison into **Lab**. Match the input digest with the earlier baseline. Report candidate timing as local request and generation time, baseline timing as in-process classification. These exclude physical capture. A single paired comparison cannot isolate the effect of adaptation from the choice of model. Preserve a source revision, approved input hashes, model identifier, actual costs, run IDs, reviewed and rejected row counts, physical evidence, errors and limitations privately. Publish only approved, redacted evidence. No live monitoring depends on these steps.
+
+## Eligibility and privacy
+
+Documentation checked on December 12, 2026.
+
+**Check eligibility before any live step.** Adaption’s [terms of service](https://adaptionlabs.ai/terms-of-service), dated February 24, 2026, restrict use and registration to people 18 and older. An event credit offer alone does not establish an exception. If this applies to you, keep the workflow offline pending an applicable written exception from Adaption. Use only an account you are authorized to use.
+
+| What was checked | Consequence for this project |
+|---|---|
+| [Python SDK authentication and errors](https://docs.adaptionlabs.ai/api/python/) | The Python process uses ADAPTION_API_KEY, a fixed API host and zero SDK retries. A missing key fails locally. Check authentication for 401, permissions for 403, IDs for 404 and schema for 422. After 429, timeouts or server errors, check status and credit history before any retry. Never send an API key through the browser |
+| [File ingestion](https://docs.adaptionlabs.ai/api/python/resources/datasets/methods/create/) and [ready training data](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data) | StateLens accepts a reviewed two-column JSONL with a string instruction and a JSON-encoded string response. Standard upload prepares material for adaptation. The raw branch explicitly maps prompt to instruction and completion to response for a training-ready table. The SDK also uses a presigned storage URL during upload. Remote transfers require prior approval |
+| [Adapt estimates](https://docs.adaptionlabs.ai/api/python/resources/datasets/methods/adapt/) and [similar-row expansion](https://docs.adaptionlabs.ai/adaptive-data/expand-data/) | Quotes contact the service. An adaptation estimate can save configuration without launching the job. The runner requests a fresh quote and rejects missing, non-finite or excessive amounts. Expansion requests new rows. Neither quote covers a separate training job. Reconcile actual costs in the account |
+| [Dataset evaluation](https://docs.adaptionlabs.ai/adaptive-data/evaluate-dataset-quality/) | Run the separate evaluation command below using the resulting dataset ID. Wait for a terminal status. A skipped, failed or incomplete evaluation supplies no improvement claim. Sponsor grades describe dataset quality. Device classification still requires identical independent trials on the local baseline and candidate |
+| [Instruction training limits](https://docs.adaptionlabs.ai/autoscientist/supported-models/) and [run creation](https://docs.adaptionlabs.ai/api/python/resources/autoscientist/methods/create/) | SFT needs 1,000 effective rows. The runner conservatively checks 1,000 already reviewed ready rows, uses one training iteration and leaves batch size at the model default. Review the model’s context length to avoid truncation. The runner has no training cost estimator. Obtain a separate verified budget and explicit approval |
+| [Model download](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) | Check success and download availability. Keep the digest and file private. Confirm license, base model, format, runtime support and resources before serving locally. This repository does not supply an inference server |
+| [Privacy policy](https://adaptionlabs.ai/privacy-policy), sections 6, 8, 9 and 11 | Inputs and outputs may be processed by third-party AI providers and information may cross borders. Personal information is generally retained for the stated purposes with a three-month post-account limit subject to legal exceptions and backup handling. This is no guarantee of an individual dataset’s deletion schedule or exclusion from model training. Verify permitted use, deletion and storage terms before uploading. Use only non-sensitive authorized training data and keep validation and test material local |
+
+After the approved adaptation and its ingestion checks, query dataset quality separately. Capture both status and any quality object. If pending, check again manually. Skip this command if no remote work has been authorized.
+
+```sh
+.venv/bin/python sponsor/adaptive.py evaluation --id "$DERIVED" --remote
+```
+
+**Offline verification.** Nine tests use a synthetic row, intercepted SDK calls, an intercepted object-store PUT and local temporary files. They exercise the exact-byte approval boundary, stricter JSON parsing, SDK request construction, quote rejection, training guards, model listing, checkpoint retrieval, rate limiting, download staging and separate quality status. No account, acceptance response, credit balance, dataset, deployment, checkpoint or measured sponsor improvement exists from these tests. Keep the [receipt checklist](SUBMISSION.md) empty for live work until it happens.

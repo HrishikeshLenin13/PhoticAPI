@@ -1,0 +1,1217 @@
+{
+  "source": "synthetic",
+  "node": "v26.8.1",
+  "seeds": [
+    916247,
+    20261215,
+    78243
+  ],
+  "developmentSeed": 3107,
+  "scope": "Pooled confusion matrices include null. Timing percentiles per seed only. Identical generated inputs. Two independent identical log rules. No physical or transition results.",
+  "phase2": {
+    "classification": {
+      "count": 3600,
+      "accuracy": 0.975,
+      "classes": [
+        null,
+        "blue",
+        "red",
+        "green",
+        "amber"
+      ],
+      "matrix": [
+        [
+          1460,
+          2,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          539,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          540,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          512,
+          0
+        ],
+        [
+          75,
+          0,
+          0,
+          0,
+          459
+        ]
+      ],
+      "perClass": [
+        {
+          "label": null,
+          "total": 1471,
+          "precision": 0.9486679662118258,
+          "recall": 0.9925220938137321,
+          "f1": 0.9700996677740864
+        },
+        {
+          "label": "blue",
+          "total": 539,
+          "precision": 0.9963031423290203,
+          "recall": 1,
+          "f1": 0.9981481481481481
+        },
+        {
+          "label": "red",
+          "total": 540,
+          "precision": 0.9836065573770492,
+          "recall": 1,
+          "f1": 0.9917355371900827
+        },
+        {
+          "label": "green",
+          "total": 516,
+          "precision": 1,
+          "recall": 0.9922480620155039,
+          "f1": 0.9961089494163424
+        },
+        {
+          "label": "amber",
+          "total": 534,
+          "precision": 1,
+          "recall": 0.8595505617977528,
+          "f1": 0.9244712990936556
+        }
+      ],
+      "macroF1": 0.9761127203244631,
+      "unknownRejection": 0.9925220938137321,
+      "p50Ms": null,
+      "p95Ms": null,
+      "macroPrecision": 0.9857155331835792,
+      "macroRecall": 0.9688641435253977
+    },
+    "groups": {
+      "covered": {
+        "count": 338,
+        "correct": 338
+      },
+      "lit": {
+        "count": 1436,
+        "correct": 1436
+      },
+      "untrained": {
+        "count": 778,
+        "correct": 778
+      },
+      "dim": {
+        "count": 693,
+        "correct": 614
+      },
+      "partial": {
+        "count": 355,
+        "correct": 344
+      }
+    },
+    "simultaneous": {
+      "groups": 900,
+      "allFour": 832
+    },
+    "similar": {
+      "count": 900,
+      "ambiguousRejected": 900
+    },
+    "digits": {
+      "total": 720,
+      "correct": 706,
+      "wrong": 2,
+      "abstained": 12
+    },
+    "dials": {
+      "total": 540,
+      "withinOneUnit": 475,
+      "abstained": 0,
+      "maeReadable": 0.5491849716013225
+    },
+    "shifts": {
+      "total": 360,
+      "withinOnePixel": 280,
+      "abstained": 80
+    },
+    "automation": {
+      "eligibleRed": 134,
+      "firedPerRule": 135,
+      "falsePerRule": 1,
+      "simulatedMs": 1317937,
+      "skippedIntervals": 304,
+      "falsePerSimulatedMinute": 0.045525696600065106
+    },
+    "runs": [
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 916247,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.9758333333333333,
+          "classes": [
+            null,
+            "blue",
+            "green",
+            "amber",
+            "red"
+          ],
+          "matrix": [
+            [
+              492,
+              2,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              193,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              164,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              140,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              182
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 497,
+              "precision": 0.9534883720930233,
+              "recall": 0.9899396378269618,
+              "f1": 0.9713721618953604
+            },
+            {
+              "label": "blue",
+              "total": 193,
+              "precision": 0.9897435897435898,
+              "recall": 1,
+              "f1": 0.9948453608247423
+            },
+            {
+              "label": "green",
+              "total": 168,
+              "precision": 1,
+              "recall": 0.9761904761904762,
+              "f1": 0.9879518072289156
+            },
+            {
+              "label": "amber",
+              "total": 160,
+              "precision": 1,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "red",
+              "total": 182,
+              "precision": 0.9837837837837838,
+              "recall": 1,
+              "f1": 0.9918256130790191
+            }
+          ],
+          "macroF1": 0.9758656552722741,
+          "unknownRejection": 0.9899396378269618,
+          "p50Ms": 0.021208000000001448,
+          "p95Ms": 0.02975000000000705
+        },
+        "groups": {
+          "covered": {
+            "correct": 111,
+            "count": 111
+          },
+          "lit": {
+            "correct": 477,
+            "count": 477
+          },
+          "untrained": {
+            "correct": 277,
+            "count": 277
+          },
+          "dim": {
+            "correct": 202,
+            "count": 226
+          },
+          "partial": {
+            "correct": 104,
+            "count": 109
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 280
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 235,
+          "abstained": 4,
+          "wrong": 1
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 159,
+          "abstained": 0,
+          "maeReadable": 0.5299563542035993
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 100,
+          "abstained": 20
+        },
+        "automation": {
+          "simulatedMs": 443655,
+          "skippedIntervals": 106,
+          "eligibleRed": 42,
+          "firedPerRule": 43,
+          "falsePerRule": 1,
+          "falsePerSimulatedMinute": 0.1352402204415593,
+          "independentRules": 2
+        }
+      },
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 20261215,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.9683333333333334,
+          "classes": [
+            null,
+            "blue",
+            "red",
+            "amber",
+            "green"
+          ],
+          "matrix": [
+            [
+              462,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              189,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0
+            ],
+            [
+              35,
+              0,
+              0,
+              151,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              160
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 465,
+              "precision": 0.9295774647887324,
+              "recall": 0.9935483870967742,
+              "f1": 0.9604989604989606
+            },
+            {
+              "label": "blue",
+              "total": 189,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "red",
+              "total": 200,
+              "precision": 0.9852216748768473,
+              "recall": 1,
+              "f1": 0.9925558312655087
+            },
+            {
+              "label": "amber",
+              "total": 186,
+              "precision": 1,
+              "recall": 0.8118279569892473,
+              "f1": 0.8961424332344213
+            },
+            {
+              "label": "green",
+              "total": 160,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ],
+          "macroF1": 0.9698394449997781,
+          "unknownRejection": 0.9935483870967742,
+          "p50Ms": 0.02137500000000614,
+          "p95Ms": 0.03558400000000006
+        },
+        "groups": {
+          "untrained": {
+            "correct": 233,
+            "count": 233
+          },
+          "dim": {
+            "correct": 219,
+            "count": 254
+          },
+          "partial": {
+            "correct": 118,
+            "count": 121
+          },
+          "lit": {
+            "correct": 481,
+            "count": 481
+          },
+          "covered": {
+            "correct": 111,
+            "count": 111
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 270
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 236,
+          "abstained": 3,
+          "wrong": 1
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 161,
+          "abstained": 0,
+          "maeReadable": 0.535727783475669
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 83,
+          "abstained": 37
+        },
+        "automation": {
+          "simulatedMs": 465444,
+          "skippedIntervals": 128,
+          "eligibleRed": 55,
+          "firedPerRule": 55,
+          "falsePerRule": 0,
+          "falsePerSimulatedMinute": 0,
+          "independentRules": 2
+        }
+      },
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 78243,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.9808333333333333,
+          "classes": [
+            null,
+            "blue",
+            "amber",
+            "red",
+            "green"
+          ],
+          "matrix": [
+            [
+              506,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              157,
+              0,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              168,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              158,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              188
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 509,
+              "precision": 0.9619771863117871,
+              "recall": 0.9941060903732809,
+              "f1": 0.9777777777777777
+            },
+            {
+              "label": "blue",
+              "total": 157,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "amber",
+              "total": 188,
+              "precision": 1,
+              "recall": 0.8936170212765957,
+              "f1": 0.9438202247191011
+            },
+            {
+              "label": "red",
+              "total": 158,
+              "precision": 0.9813664596273292,
+              "recall": 1,
+              "f1": 0.9905956112852664
+            },
+            {
+              "label": "green",
+              "total": 188,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ],
+          "macroF1": 0.9824387227564291,
+          "unknownRejection": 0.9941060903732809,
+          "p50Ms": 0.021625000000000227,
+          "p95Ms": 0.03249999999999886
+        },
+        "groups": {
+          "untrained": {
+            "correct": 268,
+            "count": 268
+          },
+          "dim": {
+            "correct": 193,
+            "count": 213
+          },
+          "partial": {
+            "correct": 122,
+            "count": 125
+          },
+          "lit": {
+            "correct": 478,
+            "count": 478
+          },
+          "covered": {
+            "correct": 116,
+            "count": 116
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 282
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 235,
+          "abstained": 5,
+          "wrong": 0
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 155,
+          "abstained": 0,
+          "maeReadable": 0.5818707771246993
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 97,
+          "abstained": 23
+        },
+        "automation": {
+          "simulatedMs": 408838,
+          "skippedIntervals": 70,
+          "eligibleRed": 37,
+          "firedPerRule": 37,
+          "falsePerRule": 0,
+          "falsePerSimulatedMinute": 0,
+          "independentRules": 2
+        }
+      }
+    ]
+  },
+  "phase3": {
+    "classification": {
+      "count": 3600,
+      "accuracy": 0.9780555555555556,
+      "classes": [
+        null,
+        "blue",
+        "green",
+        "amber",
+        "red"
+      ],
+      "matrix": [
+        [
+          1471,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          539,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        [
+          75,
+          0,
+          0,
+          459,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          540
+        ]
+      ],
+      "perClass": [
+        {
+          "label": null,
+          "total": 1471,
+          "precision": 0.9490322580645161,
+          "recall": 1,
+          "f1": 0.9738497186362132
+        },
+        {
+          "label": "blue",
+          "total": 539,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "green",
+          "total": 516,
+          "precision": 1,
+          "recall": 0.9922480620155039,
+          "f1": 0.9961089494163424
+        },
+        {
+          "label": "amber",
+          "total": 534,
+          "precision": 1,
+          "recall": 0.8595505617977528,
+          "f1": 0.9244712990936556
+        },
+        {
+          "label": "red",
+          "total": 540,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      ],
+      "macroF1": 0.9788859934292422,
+      "unknownRejection": 1,
+      "p50Ms": null,
+      "p95Ms": null,
+      "macroPrecision": 0.9898064516129033,
+      "macroRecall": 0.9703597247626513
+    },
+    "groups": {
+      "covered": {
+        "count": 338,
+        "correct": 338
+      },
+      "lit": {
+        "count": 1436,
+        "correct": 1436
+      },
+      "untrained": {
+        "count": 778,
+        "correct": 778
+      },
+      "dim": {
+        "count": 693,
+        "correct": 614
+      },
+      "partial": {
+        "count": 355,
+        "correct": 355
+      }
+    },
+    "simultaneous": {
+      "groups": 900,
+      "allFour": 843
+    },
+    "similar": {
+      "count": 900,
+      "ambiguousRejected": 900
+    },
+    "digits": {
+      "total": 720,
+      "correct": 705,
+      "wrong": 0,
+      "abstained": 15
+    },
+    "dials": {
+      "total": 540,
+      "withinOneUnit": 540,
+      "abstained": 0,
+      "maeReadable": 0.06649137414593237
+    },
+    "shifts": {
+      "total": 360,
+      "withinOnePixel": 360,
+      "abstained": 0
+    },
+    "automation": {
+      "eligibleRed": 134,
+      "firedPerRule": 134,
+      "falsePerRule": 0,
+      "simulatedMs": 1317937,
+      "skippedIntervals": 304,
+      "falsePerSimulatedMinute": 0
+    },
+    "runs": [
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 916247,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.98,
+          "classes": [
+            null,
+            "blue",
+            "green",
+            "amber",
+            "red"
+          ],
+          "matrix": [
+            [
+              497,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              193,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              164,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              140,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              182
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 497,
+              "precision": 0.9539347408829175,
+              "recall": 1,
+              "f1": 0.9764243614931237
+            },
+            {
+              "label": "blue",
+              "total": 193,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "green",
+              "total": 168,
+              "precision": 1,
+              "recall": 0.9761904761904762,
+              "f1": 0.9879518072289156
+            },
+            {
+              "label": "amber",
+              "total": 160,
+              "precision": 1,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "red",
+              "total": 182,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ],
+          "macroF1": 0.9795419004110745,
+          "unknownRejection": 1,
+          "p50Ms": 0.02241700000000435,
+          "p95Ms": 0.050667000000004236
+        },
+        "groups": {
+          "covered": {
+            "correct": 111,
+            "count": 111
+          },
+          "lit": {
+            "correct": 477,
+            "count": 477
+          },
+          "untrained": {
+            "correct": 277,
+            "count": 277
+          },
+          "dim": {
+            "correct": 202,
+            "count": 226
+          },
+          "partial": {
+            "correct": 109,
+            "count": 109
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 285
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 234,
+          "abstained": 6,
+          "wrong": 0
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 180,
+          "abstained": 0,
+          "maeReadable": 0.061010814280053866
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 120,
+          "abstained": 0
+        },
+        "automation": {
+          "simulatedMs": 443655,
+          "skippedIntervals": 106,
+          "eligibleRed": 42,
+          "firedPerRule": 42,
+          "falsePerRule": 0,
+          "falsePerSimulatedMinute": 0,
+          "independentRules": 2
+        }
+      },
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 20261215,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.9708333333333333,
+          "classes": [
+            null,
+            "blue",
+            "red",
+            "amber",
+            "green"
+          ],
+          "matrix": [
+            [
+              465,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              189,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              200,
+              0,
+              0
+            ],
+            [
+              35,
+              0,
+              0,
+              151,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              160
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 465,
+              "precision": 0.93,
+              "recall": 1,
+              "f1": 0.9637305699481865
+            },
+            {
+              "label": "blue",
+              "total": 189,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "red",
+              "total": 200,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "amber",
+              "total": 186,
+              "precision": 1,
+              "recall": 0.8118279569892473,
+              "f1": 0.8961424332344213
+            },
+            {
+              "label": "green",
+              "total": 160,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ],
+          "macroF1": 0.9719746006365216,
+          "unknownRejection": 1,
+          "p50Ms": 0.021500000000003183,
+          "p95Ms": 0.030332999999998833
+        },
+        "groups": {
+          "untrained": {
+            "correct": 233,
+            "count": 233
+          },
+          "dim": {
+            "correct": 219,
+            "count": 254
+          },
+          "partial": {
+            "correct": 121,
+            "count": 121
+          },
+          "lit": {
+            "correct": 481,
+            "count": 481
+          },
+          "covered": {
+            "correct": 111,
+            "count": 111
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 273
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 235,
+          "abstained": 5,
+          "wrong": 0
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 180,
+          "abstained": 0,
+          "maeReadable": 0.06409138606902597
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 120,
+          "abstained": 0
+        },
+        "automation": {
+          "simulatedMs": 465444,
+          "skippedIntervals": 128,
+          "eligibleRed": 55,
+          "firedPerRule": 55,
+          "falsePerRule": 0,
+          "falsePerSimulatedMinute": 0,
+          "independentRules": 2
+        }
+      },
+      {
+        "source": "synthetic",
+        "scope": "Independent, generated software fixtures. No physical accuracy or confirmed transitions. CPU latency in ms for per-crop sample + spatial classification.",
+        "node": "v26.8.1",
+        "seed": 78243,
+        "classification": {
+          "count": 1200,
+          "accuracy": 0.9833333333333333,
+          "classes": [
+            null,
+            "blue",
+            "amber",
+            "red",
+            "green"
+          ],
+          "matrix": [
+            [
+              509,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              157,
+              0,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              168,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              158,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              188
+            ]
+          ],
+          "perClass": [
+            {
+              "label": null,
+              "total": 509,
+              "precision": 0.9621928166351607,
+              "recall": 1,
+              "f1": 0.9807321772639692
+            },
+            {
+              "label": "blue",
+              "total": 157,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "amber",
+              "total": 188,
+              "precision": 1,
+              "recall": 0.8936170212765957,
+              "f1": 0.9438202247191011
+            },
+            {
+              "label": "red",
+              "total": 158,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "green",
+              "total": 188,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ],
+          "macroF1": 0.984910480396614,
+          "unknownRejection": 1,
+          "p50Ms": 0.021457999999995536,
+          "p95Ms": 0.031666000000001304
+        },
+        "groups": {
+          "untrained": {
+            "correct": 268,
+            "count": 268
+          },
+          "dim": {
+            "correct": 193,
+            "count": 213
+          },
+          "partial": {
+            "correct": 125,
+            "count": 125
+          },
+          "lit": {
+            "correct": 478,
+            "count": 478
+          },
+          "covered": {
+            "correct": 116,
+            "count": 116
+          }
+        },
+        "simultaneous": {
+          "groups": 300,
+          "allFour": 285
+        },
+        "similar": {
+          "ambiguousRejected": 300,
+          "count": 300
+        },
+        "digits": {
+          "total": 240,
+          "correct": 236,
+          "abstained": 4,
+          "wrong": 0
+        },
+        "dials": {
+          "total": 180,
+          "withinOneUnit": 180,
+          "abstained": 0,
+          "maeReadable": 0.07437192208871729
+        },
+        "shifts": {
+          "total": 120,
+          "withinOnePixel": 120,
+          "abstained": 0
+        },
+        "automation": {
+          "simulatedMs": 408838,
+          "skippedIntervals": 70,
+          "eligibleRed": 37,
+          "firedPerRule": 37,
+          "falsePerRule": 0,
+          "falsePerSimulatedMinute": 0,
+          "independentRules": 2
+        }
+      }
+    ]
+  }
+}

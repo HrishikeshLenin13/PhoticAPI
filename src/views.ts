@@ -5,6 +5,7 @@ import { eventFor } from "./model.js";
 import { unknown } from "./optics.js";
 export const display = (e: Observation) =>
   e.reading !== null ? e.reading + " " + e.unit : (e.match.label ?? "Unknown");
+let lastMarkup = "";
 export function twin(
   d: Device,
   observations: Map<string, Observation>,
@@ -12,7 +13,7 @@ export function twin(
   monitoring: boolean,
 ) {
   put("twinStatus", source ? source + " · " + (monitoring ? "monitoring" : "preview") : "Disconnected");
-  el("signals").innerHTML =
+  const markup =
     d.regions
       .map((a) => {
         const o = observations.get(a.id);
@@ -53,6 +54,10 @@ export function twin(
         );
       })
       .join("") || "<p>Define a region to see its readings here.</p>";
+  if (lastMarkup !== markup) {
+    el("signals").innerHTML = markup;
+    lastMarkup = markup;
+  }
 }
 export function fixtureEvents(d: Device, a: Region) {
   const transitions = [
@@ -73,10 +78,16 @@ export function fixtureEvents(d: Device, a: Region) {
     }))
     .reverse();
 }
-export function drawGraph(d: Device, regionId: string, example: boolean, enabled: boolean) {
+export function drawGraph(
+  d: Device,
+  regionId: string,
+  example: boolean,
+  enabled: boolean,
+  target = "edges",
+) {
   const a = d.regions.find((x) => x.id === regionId);
   if (!a) {
-    put("edges", "Add a region first.");
+    put(target, "Add a region first.");
     return;
   }
   const data = example ? fixtureEvents(d, a) : d.events;
@@ -175,7 +186,7 @@ export function drawGraph(d: Device, regionId: string, example: boolean, enabled
   const description = example
     ? '<b class="amber">Synthetic graph fixture · excluded from events and exports</b>'
     : "";
-  el("edges").innerHTML =
+  el(target).innerHTML =
     description +
     "<p>" +
     note +

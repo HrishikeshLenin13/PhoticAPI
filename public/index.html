@@ -6,6 +6,7 @@
     <title>StateLens · Optical monitoring studio</title>
     <link rel="icon" href="/logo.svg">
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/judge.css">
     <script type="module" src="/src/app.js"></script>
   </head>
   <body>
@@ -33,7 +34,7 @@
             events, without wiring or firmware changes.
           </p>
           <div class="actions">
-            <a class="btn primary big" href="#devices">Launch app <i data-icon="arrow"></i></a
+            <a class="btn primary big" id="judge" href="#judge">Judge Mode <i data-icon="arrow"></i></a
             ><button class="big" id="demo"><i data-icon="play"></i>Try demo</button>
           </div>
           <div class="note">
@@ -226,6 +227,28 @@
       </div>
     </main>
     <main id="studio" class="wrap" hidden>
+      <div id="judging" hidden>
+        <div class="between judgeTitle">
+          <div><strong>Judge Mode</strong><span>Synthetic · temporary session</span></div>
+          <a href="#devices" class="btn">Exit to studio <i data-icon="diagonal"></i></a>
+        </div>
+        <nav id="tour" aria-label="Judge walkthrough">
+          <button data-step="0"><span>01</span>Observe</button>
+          <button data-step="1"><span>02</span>Teach</button>
+          <button data-step="2"><span>03</span>Connect</button>
+          <button data-step="3"><span>04</span>Measure</button>
+          <button data-step="4"><span>05</span>Evidence</button>
+        </nav>
+        <div class="brief">
+          <div aria-live="polite">
+            <h2 id="jTitle"></h2>
+            <p id="jHint"></p>
+          </div>
+          <button id="jNext" class="primary">
+            <span id="jNextName"></span> <i data-icon="arrow"></i>
+          </button>
+        </div>
+      </div>
       <div class="between title">
         <div><a href="#devices" class="muted">Devices /</a> <strong id="name"></strong></div>
         <div class="actions">
@@ -287,6 +310,22 @@
                 ><input id="confirmations" type="checkbox"> Confirm state changes for this profile</label
               >
             </div>
+            <div class="judgeOnly" id="jConsole">
+              <div class="between">
+                <strong id="jInstrument">Bench power supply</strong
+                ><span class="tiny">Synthetic input</span>
+              </div>
+              <div id="jPatterns" aria-label="Control the synthetic input" role="group">
+                <button data-pattern="0">Green</button><button data-pattern="1">Red</button>
+                <button data-pattern="2">Blue</button><button data-pattern="3">Covered</button>
+                <button data-pattern="4">Digits</button><button data-pattern="6">Dial</button>
+              </div>
+              <label id="jDial" hidden
+                >Angle <input type="range" id="jAngle" min="-135" max="135" value="0"><output id="jValue"
+                  >0°</output
+                ></label
+              >
+            </div>
             <div id="stage">
               <canvas id="feed" width="800" height="480" aria-label="Source preview"></canvas>
               <div id="boxes"></div>
@@ -298,7 +337,8 @@
             </div>
             <div class="between strip">
               <span id="source" role="status">Disconnected</span><code id="rate"></code
-              ><button id="disconnect">Disconnect</button>
+              ><button id="disconnect">Disconnect</button
+              ><button class="judgeOnly" id="jFit">Fit region</button>
             </div>
             <div id="sim" hidden class="tools">
               <span>Fixture</span
@@ -382,6 +422,10 @@
               <button id="add"><i data-icon="plus"></i>Region</button>
             </div>
             <p id="guide">Draw on the preview or add a centered region.</p>
+            <div class="judgeOnly between jKicker">
+              <h3>Recognition</h3>
+              <code id="jGroup"></code>
+            </div>
             <div id="regions"></div>
             <div id="editor" hidden>
               <div class="row">
@@ -475,6 +519,24 @@
                 </details>
               </div>
             </div>
+          </section>
+          <section class="card pad judgeOnly" id="jEvent">
+            <div class="between">
+              <h3>Event stream</h3>
+              <code id="jCount"></code>
+            </div>
+            <p id="jAlert" role="status"></p>
+            <div id="jLocal">
+              <button id="jRead" class="primary">Share &amp; read local API</button>
+              <button id="jStop" hidden>Stop sharing</button>
+              <p id="jStatus" role="status"></p>
+              <pre id="jResponse" hidden tabindex="0" aria-label="Local API response"></pre>
+            </div>
+            <details id="jJson">
+              <summary>Latest event JSON</summary>
+              <pre id="jPayload" tabindex="0"></pre>
+            </details>
+            <div id="jList"></div>
           </section>
           <section class="card pad">
             <div class="between">
@@ -581,6 +643,24 @@
         <div id="alerts"></div>
       </section>
       <section hidden id="lab" class="panel">
+        <div class="card pad judgeOnly" id="jReport">
+          <div class="between">
+            <h3>Independent stress fixtures</h3>
+            <a class="btn" href="/evidence" download="STRESS.json">Download JSON</a>
+          </div>
+          <div id="jMetrics" role="status"></div>
+          <p>
+            Saved synthetic runs on three seeds. Each crop has one of four learned colors or an unknown
+            target. Every classification miss was a dim signal. Similarity is a distance score, never a
+            probability.
+          </p>
+          <h3>Limits of this build</h3>
+          <p>
+            No physical measurements or sponsor results yet. The temporal extractor and transition engine
+            await the participant. Numeric readers require alignment and calibration. Use a visible tab
+            and verify readings manually.
+          </p>
+        </div>
         <div class="card pad">
           <div class="between">
             <h3>Optical test bench</h3>
@@ -595,6 +675,13 @@
             ><button id="saveChecks" hidden>Export results</button>
           </div>
           <div id="checkResults" role="status"></div>
+        </div>
+        <div class="card pad judgeOnly" id="jGraph">
+          <h3>State graph preview</h3>
+          <p>
+            These five supplied transitions illustrate the graph renderer. They never enter the live log.
+          </p>
+          <div id="jEdges"></div>
         </div>
         <div class="card pad">
           <h3>Model comparison</h3>
@@ -650,6 +737,17 @@
         <details>
           <summary>Webhook delivery</summary>
           <p id="webStatus">Checking local configuration…</p>
+          <form id="dispatchForm" autocomplete="off">
+            <label id="dispatch" hidden
+              >Webhook dispatch token<input
+                id="dispatchKey"
+                type="password"
+                autocomplete="one-time-code"
+                maxlength="40"
+                spellcheck="false"
+              ></label
+            >
+          </form>
         </details>
         <h3>Latest payload</h3>
         <pre id="payload"></pre>

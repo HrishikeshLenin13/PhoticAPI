@@ -58,15 +58,16 @@ export class Capture {
   url = "";
   generation = 0;
   frameTime: number | null = null;
+  private callback?: number;
   watch() {
     const generation = this.generation;
     if (!this.video.requestVideoFrameCallback) return;
     const update: VideoFrameRequestCallback = (_, meta) => {
       if (generation !== this.generation) return;
       this.frameTime = meta.mediaTime;
-      this.video.requestVideoFrameCallback(update);
+      this.callback = this.video.requestVideoFrameCallback(update);
     };
-    this.video.requestVideoFrameCallback(update);
+    this.callback = this.video.requestVideoFrameCallback(update);
   }
   constructor() {
     this.video.muted = true;
@@ -75,7 +76,10 @@ export class Capture {
   close() {
     this.generation++;
     this.frameTime = null;
+    if (this.callback !== undefined) this.video.cancelVideoFrameCallback?.(this.callback);
+    this.callback = undefined;
     this.stream?.getTracks().forEach((t) => {
+      t.onmute = t.onended = null;
       t.stop();
     });
     this.stream = undefined;
@@ -117,8 +121,10 @@ export class Capture {
   draw(c: HTMLCanvasElement) {
     const v = this.video;
     if (v.readyState < 2 || v.seeking || !v.videoWidth) return false;
-    const width = Math.min(1280, v.videoWidth),
-      height = Math.round((width * v.videoHeight) / v.videoWidth);
+    if (!v.videoHeight) return false;
+    const scale = Math.min(1, 1280 / v.videoWidth, 1920 / v.videoHeight),
+      width = Math.max(1, Math.round(v.videoWidth * scale)),
+      height = Math.max(1, Math.round(v.videoHeight * scale));
     if (c.width !== width || c.height !== height) {
       c.width = width;
       c.height = height;

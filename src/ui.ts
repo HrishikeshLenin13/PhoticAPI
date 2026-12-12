@@ -27,7 +27,8 @@ export const show = (id: string, visible = true) => {
   el(id).hidden = !visible;
 };
 export const put = (id: string, value: string) => {
-  el(id).textContent = value;
+  const node = el(id);
+  if (node.textContent !== value) node.textContent = value;
 };
 export const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
