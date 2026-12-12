@@ -184,12 +184,23 @@ function reconstruct(raw: Device & { format?: string }, local: boolean) {
   }
   return d;
 }
+// Only documented measurement fields may leave this process through events.
+// Reject additional keys at every object boundary, including nested payloads.
+function documented(value: object, properties: object) {
+  return !Array.isArray(value) && Object.keys(value).every((key) => Object.hasOwn(properties, key));
+}
 export function validEvent(value: Observation, id: string) {
   try {
     const e = value;
     if (
       e?.schema_version !== "1.0" ||
       e.device_id !== id ||
+      !documented(e, schema.properties) ||
+      !documented(e.match, schema.properties.match.properties) ||
+      (e.match.anomaly !== undefined &&
+        !documented(e.match.anomaly, schema.properties.match.properties.anomaly.properties)) ||
+      (e.evidence !== null && !documented(e.evidence, schema.properties.evidence.properties)) ||
+      (e.quality !== undefined && !documented(e.quality, schema.properties.quality.properties)) ||
       !schema.properties.event_type.enum.includes(e.event_type) ||
       !timestamp(e.timestamp)
     )

@@ -100,6 +100,10 @@ test("malformed booleans, clock, calibration, rule targets and evidence fail clo
   for (const override of [
     { timestamp: "2020-02-31T00:00:00.000Z" },
     { id: " " },
+    { frame: "unapproved fixture field" },
+    { match: { ...event.match, extra: true } },
+    { evidence: { ...event.evidence, notes: "fixture" } },
+    { quality: { scene: null, gain: 1, dx: 0, dy: 0, issue: "", location: "fixture" } },
     { event_type: "rule.fired" },
     { match: { ...event.match, reliable: false } },
     { reading: 1 },

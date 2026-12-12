@@ -29,7 +29,8 @@
     "bench:light": "npm run build && node tools/light.mjs",
     "verify:personal": "npm run build && node --test tests/participant.test.mjs && playwright test tutorial.spec.mjs",
     "build:public": "npm run build && node tools/public.mjs",
-    "test:public": "npm run build:public && node tools/public-test.mjs"
+    "test:public": "npm run build:public && node tools/public-test.mjs",
+    "audit:release": "node tools/release-check.mjs --history"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

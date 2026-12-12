@@ -172,6 +172,7 @@ export const schema = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   title: "StateLens event",
   type: "object",
+  additionalProperties: false,
   required: [
     "schema_version",
     "id",
@@ -199,6 +200,7 @@ export const schema = {
     sample_ms: { type: "number" },
     match: {
       type: "object",
+      additionalProperties: false,
       required: ["label", "similarity", "reliable", "reason"],
       properties: {
         label: { type: ["string", "null"] },
@@ -207,6 +209,7 @@ export const schema = {
         reason: { type: "string" },
         anomaly: {
           type: "object",
+          additionalProperties: false,
           required: ["feature", "score", "examples"],
           properties: {
             feature: { type: "string" },
@@ -218,9 +221,16 @@ export const schema = {
     },
     evidence: {
       type: ["object", "null"],
+      additionalProperties: false,
+      required: ["mean", "rgb"],
       properties: {
         mean: { type: "number" },
-        rgb: { type: "array", items: { type: "number" } },
+        rgb: {
+          type: "array",
+          minItems: 3,
+          maxItems: 3,
+          items: { type: "number", minimum: 0, maximum: 255 },
+        },
         hz: { type: "number" },
       },
     },
@@ -231,7 +241,9 @@ export const schema = {
     current_state: { type: ["string", "null"] },
     message: { type: "string" },
     quality: {
+      required: ["scene", "gain", "dx", "dy", "issue"],
       type: "object",
+      additionalProperties: false,
       properties: {
         scene: { type: ["number", "null"] },
         gain: { type: "number" },

@@ -196,7 +196,18 @@ const server = createServer(async (req, res) => {
         source,
         category,
         monitoring,
-        regions,
+        // Never retain an accidentally submitted profile, example or private note.
+        regions: regions.map(({ id, name, x, y, w, h, mode, unit, labels }: Metadata) => ({
+          id,
+          name,
+          x,
+          y,
+          w,
+          h,
+          mode,
+          unit,
+          labels,
+        })),
         updated: Date.now(),
         events: old?.events ?? [],
       };

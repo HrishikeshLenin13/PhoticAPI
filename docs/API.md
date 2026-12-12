@@ -83,7 +83,7 @@ The server validates IPv4 answers, rejects nonpublic destinations, connects to a
 
 ## Trust model
 
-The private browser-only POST /sync path checks host, origin, content type, size, IDs and event structure. The first valid publisher claims its feed ID with a random session key. A different key cannot update or remove that feed. This is a per-feed ownership check. There is no native user authentication for new writers. A local program can forge an Origin header. Use this only on a trusted machine. Do not forward the port, add a tunnel or serve unrelated pages on the same origin. Disable sharing before leaving, restart the process to flush the server copy and remove any saved exports separately. The environment template is documentation. It is never loaded automatically.
+The private browser-only POST /sync path checks host, origin, content type, size, IDs and event structure. The companion keeps only declared region metadata. Unexpected keys on an event, match, anomaly, evidence or quality object reject the entire batch. Keep device and region names, labels and messages free of private details. The first valid publisher claims its feed ID with a random session key. A different key cannot update or remove that feed. This is a per-feed ownership check. There is no native user authentication for new writers. A local program can forge an Origin header. Use this only on a trusted machine. Do not forward the port, add a tunnel or serve unrelated pages on the same origin. Disable sharing before leaving, restart the process to flush the server copy and remove any saved exports separately. The environment template is documentation. It is never loaded automatically.
 
 ## Judge session and publication details
 

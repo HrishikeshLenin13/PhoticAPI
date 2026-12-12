@@ -120,6 +120,7 @@ test("malformed feeds, ownership, duplicate IDs, revocation and filters", async 
     (await request.post("/sync", { headers: { Origin: origin, "X-StateLens-Feed": k }, data })).status();
   for (const changed of [
     { events: [e, e] },
+    { events: [{ ...e, evidence: { ...e.evidence, frame: "fixture" } }] },
     { regions: [{ ...r, labels: [], h: 0 }] },
     { regions: [...body.regions, ...body.regions] },
     { events: [{ ...e, source: "camera" }] },
@@ -134,6 +135,9 @@ test("malformed feeds, ownership, duplicate IDs, revocation and filters", async 
   }
   expect(await post(body, "invalid")).toBe(403);
   expect(await post(body)).toBe(200);
+  const twin = await (await request.get("/devices/" + d.id + "/twin", { headers })).json();
+  expect(twin.regions[0]).not.toHaveProperty("examples");
+  expect(twin.regions[0]).not.toHaveProperty("inverted");
   expect(await post(body)).toBe(200);
   expect(await post(body, randomUUID())).toBe(403);
   expect(await post({ id: d.id, remove: true }, randomUUID())).toBe(403);
