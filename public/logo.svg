@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PhoticAPI" width="64" height="64" viewBox="0 0 64 64">
-<path fill="#7684ff" d="M9 56 29 6h9l9 22H36l-3-8-14 36Z"/>
-<path fill="#5ce7ff" d="M0 31h15l-3 8H0zm25 8 3-8h18v8z"/>
-<path fill="#7684ff" d="M26 43h20l-5 9H23z"/>
-<path fill="#5ce7ff" d="M51 19h8v8h-8zm4 12h8v8h-8zm-4 12h8v8h-8z"/>
+<path fill="#1d1d1f" d="M9 56 29 6h9l9 22H36l-3-8-14 36Z"/>
+<path fill="#0071e3" d="M0 31h15l-3 8H0zm25 8 3-8h18v8z"/>
+<path fill="#1d1d1f" d="M26 43h20l-5 9H23z"/>
+<path fill="#0071e3" d="M51 19h8v8h-8zm4 12h8v8h-8zm-4 12h8v8h-8z"/>
 
 </svg>

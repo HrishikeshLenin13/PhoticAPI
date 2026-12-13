@@ -77,3 +77,7 @@ OpenAI Codex assisted with the baseline audit, repository rename, implementation
 ### December 13 release review
 
 Codex reviewed the synthetic screenshots and captioned recordings, checked the public tour and prepared the release gallery. It repeated the four-subscriber synthetic test under lower host load, preserving the earlier delays in the [evidence ledger](docs/BENCHMARKS.md). These checks exercise the software. Participant code, physical evaluation and manual filing remain outstanding.
+
+### Interface redesign · December 13
+
+At the participant’s request, OpenAI Codex redesigned the website, Judge Mode and local workspace using the project’s own optical mark, instrument fixture and actual recognition outputs. Codex authored the presentation code, navigation, shortcuts, layout tests and documentation. The design references were [Apple](https://www.apple.com/), Apple’s [sidebar](https://developer.apple.com/design/human-interface-guidelines/sidebars) and [toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars) guidance and [Linear](https://linear.app/). The product screenshots use synthetic inputs. The participant retains the two personal algorithms and the physical evaluation design.

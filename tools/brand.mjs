@@ -5,9 +5,9 @@ await mkdir("docs/brand", { recursive: true });
 function draw(variant, word) {
   const light = variant === "light",
     mono = variant === "mono",
-    ink = light ? "#0c1532" : mono ? "#101322" : "#f6f9ff";
-  const beam = mono ? ink : light ? "#007694" : "#5ce7ff";
-  const glass = mono ? ink : light ? "#394ce4" : "#7684ff";
+    ink = light ? "#1d1d1f" : mono ? "#1d1d1f" : "#ffffff";
+  const beam = mono ? ink : light ? "#0071e3" : "#64b2ff";
+  const glass = mono ? ink : light ? "#1d1d1f" : "#ffffff";
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PhoticAPI" width="${word ? 298 : 64}" height="64" viewBox="0 0 ${word ? 298 : 64} 64">
 <path fill="${glass}" d="M9 56 29 6h9l9 22H36l-3-8-14 36Z"/>
 <path fill="${beam}" d="M0 31h15l-3 8H0zm25 8 3-8h18v8z"/>
@@ -24,14 +24,14 @@ try {
       const svg = draw(variant, word);
       const base = "docs/brand/" + (word ? "wordmark" : "icon") + "-" + variant;
       await writeFile(base + ".svg", svg);
-      if (!word && variant === "dark") {
+      if (!word && variant === "light") {
         await writeFile("public/logo.svg", svg);
         await writeFile(
           "public/favicon.svg",
           svg
             .replace(
               ">\n",
-              '>\n<rect width="64" height="64" rx="12" fill="#090e1b"/><g transform="translate(4 4) scale(.875)">',
+              '>\n<rect width="64" height="64" rx="12" fill="#f5f5f7"/><g transform="translate(4 4) scale(.875)">',
             )
             .replace("</svg>", "</g></svg>"),
         );
