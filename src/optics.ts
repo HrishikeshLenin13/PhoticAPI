@@ -105,8 +105,8 @@ export function train(examples: Example[], useTiming = false, checkAppearance = 
       };
     });
 }
-// One-frame fallback for a uniformly dimmed, saturated lamp. Preserve all
-// accepted raw decisions and the raw distance ceiling. A second taught hue
+// One-frame fallback for a uniformly dimmed, saturated lamp. Preserve
+// the raw distance ceiling and avoid changing raw scores. A second taught hue
 // compatible with scalar dimming vetoes the correction, even at another level.
 function dimMatch(
   model: ReturnType<typeof train>,
@@ -135,12 +135,13 @@ function dimMatch(
       possible = label;
       const gain = dot / norm,
         raw = distance(v, ref);
-      if (gain < 1.1 || gain > 1.6 || raw > 0.26 || dot * dot < 0.985 * norm * refNorm) continue;
+      if (gain < 1.1 || gain > 1.85 || raw > 0.26 || dot * dot < 0.985 * norm * refNorm) continue;
       const residual = distance(
         v.map((c) => c * gain),
         ref,
       );
-      if (residual > 0.075) continue;
+      // Stronger correction needs tighter agreement across all eight features.
+      if (residual > (gain > 1.6 ? 0.05 : 0.075)) continue;
       // Retain a brightness penalty. Correction alone cannot yield a perfect match.
       best = Math.max(best, 1 - (0.4 * raw + 0.6 * residual));
     }
@@ -149,6 +150,22 @@ function dimMatch(
   return [possible, best] as const;
 }
 
+// Project RGB onto the plane perpendicular to the gray axis. A neutral
+// ambient offset or a scalar exposure change leaves this direction intact.
+// Require evidence from both colors before vetoing a close Euclidean match.
+function plausibleColor(v: number[], ref: number[]) {
+  const [r, g, b] = ref;
+  if (Math.max(r, g, b) - Math.min(r, g, b) < 0.22) return true;
+  const x = v[0] - v[1],
+    y = v[1] - v[2],
+    z = v[2] - v[0];
+  const a = r - g,
+    c = g - b,
+    d = b - r;
+  const dot = x * a + y * c + z * d;
+  // cos²(30°) = 3/4. Check the sign before squaring.
+  return dot > 0 && dot * dot >= 0.75 * (x * x + y * y + z * z) * (a * a + c * c + d * d);
+}
 export function classify(
   model: ReturnType<typeof train>,
   current: Sample,
@@ -184,9 +201,18 @@ export function classify(
     if (ambiguous) return unknown("Ambiguous match", raw[1]);
   }
   const first = adjusted ?? raw;
+  if (
+    !useTiming &&
+    Math.max(...current.rgb) - Math.min(...current.rgb) >= 42 &&
+    !model.some(
+      (entry) => entry.label === first[0] && entry.vectors.some((ref) => plausibleColor(v, ref)),
+    )
+  ) {
+    return unknown("Unfamiliar color direction", first[1]);
+  }
   // A partially covered bright indicator can retain a very close mean color.
   // Reject a new deep quadrant shadow only when the learned appearance is uniform.
-  if (!useTiming && current.mean > 20 && Math.min(...current.cells) < 0.66 * current.mean) {
+  if (!useTiming && current.mean > 10 && Math.min(...current.cells) < 0.66 * current.mean) {
     const compatible = model.some(
       (entry) =>
         entry.label === first[0] &&
