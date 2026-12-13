@@ -1,3 +1,4 @@
+import { clientExample } from "./clients.js";
 import { landing } from "./landing.js";
 import { standalone, savedEvidence } from "./environment.js";
 import { tutorial } from "./tutorial.js";
@@ -288,7 +289,7 @@ const bench = field(
 function blank() {
   el("result").classList.remove("uncertain");
   put("channels", "");
-  put("result", "Waiting");
+  put("result", "Sampling…");
   put("reason", "Select a source and region");
   canvas("crop").getContext("2d")!.clearRect(0, 0, 32, 32);
   plot([], false);
@@ -363,6 +364,7 @@ function startSharing(events: Observation[] = []) {
   if (sharing || standalone) return;
   sharing = true;
   put("share", "Disable sharing");
+  put("shareStatus", "Sharing on loopback");
   publisher = new Publisher(
     d,
     judging,
@@ -384,6 +386,7 @@ function turnOff() {
   publisher = undefined;
   sharing = false;
   put("share", "Enable sharing");
+  put("shareStatus", "Private");
   if (judging) {
     input("jRead").disabled = false;
     put("jRead", "Share & read local API");
@@ -443,7 +446,9 @@ function cards() {
           x.regions.length +
           " regions · " +
           x.events.length +
-          " events</p>" +
+          " events · " +
+          x.rules.filter((rule) => rule.enabled).length +
+          " rules enabled</p>" +
           lastSeen(x) +
           '</div><div class="actions"><button data-del="' +
           x.id +
@@ -453,7 +458,8 @@ function cards() {
           x.id +
           '">New window</a></div></div>',
       )
-      .join("") || "<p>No profiles yet. Create a device or open the synthetic demo.</p>";
+      .join("") ||
+    "<p>No profiles yet. Choose New device for a camera or video. Pick Try demo below to work with synthetic pixels.</p>";
 }
 el("cards").onclick = async (e) => {
   const id = (e.target as HTMLElement).dataset.del,
@@ -494,17 +500,24 @@ function tab(id: string) {
   }
   if (id === "rules") rules();
   if (id === "api") {
-    put(
-      "commands",
-      "BASE=" +
-        location.origin +
-        '\ncurl -H "Authorization: Bearer $TOKEN" $BASE/devices\ncurl -H "Authorization: Bearer $TOKEN" $BASE/devices/' +
-        d.id +
-        '/events\ncurl -N -H "Authorization: Bearer $TOKEN" $BASE/stream',
-    );
+    renderExample();
     payload();
   }
 }
+function renderExample() {
+  put("commands", clientExample(select("client").value, location.origin, d.id));
+  put("copyStatus", "");
+}
+select("client").onchange = renderExample;
+click("copyExample", async () => {
+  try {
+    await navigator.clipboard.writeText(el("commands").textContent ?? "");
+    put("copyStatus", "Copied · no token included.");
+  } catch {
+    el("commands").focus();
+    put("copyStatus", "Select and copy the example manually.");
+  }
+});
 async function route() {
   exit();
   const generation = routing;
@@ -845,6 +858,18 @@ click("monitor", () => {
     toast("Start a source and add a region to monitor.");
     return;
   }
+  if (record) {
+    toast("Finish or cancel the example before logging.");
+    return;
+  }
+  if ((d.timing && !temporalEnabled) || (d.confirmations && !transitionReady)) {
+    show("options");
+    tab("observe");
+    toast("This profile requires an unavailable module. Disable it in Capture settings.");
+    return;
+  }
+  const empty = d.regions.filter((a) => a.mode === "color" && !a.examples.some((e) => !e.held));
+  if (empty.length) toast(empty.length + " untrained · logging Unknown until you teach an example.");
   monitor(!monitoring);
 });
 click("disconnect", disconnect);
@@ -911,7 +936,7 @@ async function connect(kind: Source, file?: File) {
     toast(
       kind === "camera"
         ? err instanceof DOMException && err.name === "NotAllowedError"
-          ? "Camera permission denied. Allow access or open a video."
+          ? "Camera permission denied. Allow camera access for this site in browser settings or open a video."
           : "Camera unavailable. Check the device and permissions."
         : "Cannot play this recording. Try another video format.",
     );
@@ -1218,6 +1243,16 @@ function editor() {
           "</code></div>",
       )
       .join("") || "<p>Teach two different labels to compare them.</p>";
+  const training = r.examples.filter((e) => !e.held);
+  put(
+    "exampleSummary",
+    training.length +
+      " training · " +
+      (r.examples.length - training.length) +
+      " held out · " +
+      new Set(training.map((e) => e.label)).size +
+      " learned labels",
+  );
   el("examples").innerHTML = r.examples
     .map(
       (e) =>
@@ -1231,6 +1266,7 @@ function editor() {
         " · " +
         e.samples.length +
         (e.samples.length === 1 ? " frame" : " frames") +
+        (!judging && e.conditions ? " · " + esc(e.conditions) : "") +
         "</div></div>" +
         (judging && e.recording.startsWith("fixture-")
           ? '<span class="tiny">Reference</span>'
@@ -1837,6 +1873,7 @@ function rules() {
       .map(
         (x) =>
           '<div class="between item"><strong>' +
+          (x.enabled ? "Enabled · " : "Paused · ") +
           esc(
             [
               d.regions.find((a) => a.id === x.region)?.name,
@@ -1851,7 +1888,7 @@ function rules() {
                 : "",
               "→",
               x.action,
-              x.cooldown + " s",
+              "· " + x.cooldown + " s cooldown",
             ].join(" "),
           ) +
           '</strong><div class="actions"><button data-test="' +

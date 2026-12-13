@@ -87,7 +87,7 @@ The private browser-only POST /sync path checks host, origin, content type, size
 
 ## Judge session and publication details
 
-- The [single-file demo](DEPLOYMENT.md) only provides a read-only browser API for the current synthetic session. In the browser console, `window.stateLens.events(5)` returns copies of up to five events. It does not connect to the local service. The following HTTP instructions apply to the studio build.
+- The [single-file demo](DEPLOYMENT.md) only provides a read-only browser API for the current synthetic session. In the browser console, `window.photicAPI.events(5)` returns copies of up to five events. It does not connect to the local service. The following HTTP instructions apply to the studio build.
 
 - **Judge Mode → Connect → Share & read local API** creates a temporary synthetic-only feed. It sends up to eight recent events followed by new synthetic events and the generated region metadata. The button issues an actual GET for that feed’s events with limit 1. Subsequent clicks fetch new snapshots. Leaving Connect revokes the feed. A crash can leave a copy until expiry. A bearer client can read synthetic data during that interval.
 - A judge feed key permits only its own events read. It grants no access to other profiles, discovery, streams, or webhook dispatch. Ordinary API clients use the bearer token as before. The public loopback GET /evidence contains saved synthetic Phase 2–4 reports including the separate light test. No personal results are served there.
@@ -106,3 +106,9 @@ const stop = window.photicAPI.subscribe(event => {
 ```
 
 The public site has no outbound fetch, local database, camera, server, webhook dispatch or MCP bridge. The local companion instead requires explicit sharing. Existing X-StateLens headers, STATELENS environment variables and on-disk identifiers are stable protocol names.
+
+### Use the client selector in Studio
+
+After enabling sharing, create a token environment variable only in the separate client terminal. On macOS zsh, run `read -rs STATELENS_TOKEN`, paste the private startup bearer at the silent prompt, then run `export STATELENS_TOKEN`. Choose **Developer → Client**, then **Copy example**. Run curl directly or save the JavaScript example as `read.mjs` and run `node read.mjs`. For Python save as `read.py` and run `python3 read.py`. These examples fetch the five latest events from the selected profile. The SSE example streams future events across shared profiles. Clear the client variable with `unset STATELENS_TOKEN` after use. Keep clients on the same trusted machine.
+
+When a profile requests a missing recognition module, disable that setting in Monitor before starting. A region without any training data can still publish Unknown observations for alignment and rejection diagnostics. The studio warns before logging such regions. The Device test panel requires training for label evaluation.

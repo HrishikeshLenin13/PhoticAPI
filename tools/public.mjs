@@ -58,6 +58,7 @@ ${entries.join(",\n")},
 "./field.js":e=>{e.field=()=>({active:false,stop(){},refresh(){}})},
 "./tutorial.js":e=>{e.tutorial=()=>{}},
 "./storage.js":()=>{},
+"./clients.js":()=>{},
 "./publisher.js":()=>{}
 };
 const cache=Object.create(null);

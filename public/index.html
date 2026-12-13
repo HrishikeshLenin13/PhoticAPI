@@ -284,14 +284,14 @@ npm start</pre>
     </main>
     <main id="devices" class="wrap block" hidden>
       <div class="between">
-        <h2>Devices</h2>
+        <h2>Photic Studio</h2>
         <div class="actions">
           <input type="file" accept=".json" hidden id="profileFile"><button id="import">
             <i data-icon="upload"></i>Import profile
           </button><button class="primary" id="create"><i data-icon="plus"></i>New device</button>
         </div>
       </div>
-      <p>Profiles and observations are stored in this browser.</p>
+      <p>Devices, examples and observations stay in this browser unless you export or share them.</p>
       <p class="tiny">
         Import a calibration as a new device. History and cross-device conditions stay behind. Review and
         enable imported rules individually.
@@ -488,6 +488,14 @@ npm start</pre>
               <code id="twinStatus"></code>
             </div>
             <div id="signals"></div>
+            <details>
+              <summary>Identity and event types</summary>
+              <p id="twinDetails"></p>
+              <p>
+                Inspect observations in Event log. Developer controls local access. This view reflects
+                visible signals only.
+              </p>
+            </details>
           </section>
           <section class="card pad chart">
             <div class="between">
@@ -559,7 +567,8 @@ npm start</pre>
               <div id="teach">
                 <h3>Teach a state</h3>
                 <p>
-                  Keep the appearance steady during each 3-second example. Add a second label to compare.
+                  Keep the appearance steady during each 3-second example. Record a second label for
+                  comparison. Hold out separate examples to check recognition.
                 </p>
                 <form id="train" class="row">
                   <input
@@ -578,12 +587,14 @@ npm start</pre>
                   ></label
                 >
                 <label><input id="held" type="checkbox"> Hold out next example from training</label>
+                <p id="exampleSummary" class="tiny"></p>
                 <div id="examples"></div>
                 <details>
                   <summary>Compare learned states</summary>
                   <p>
                     Distance between average spatial signatures. Larger values indicate greater visual
-                    separation.
+                    separation. If two labels overlap, crop the distinguishing feature more tightly and
+                    collect separate examples.
                   </p>
                   <div id="comparison"></div>
                 </details>
@@ -719,8 +730,10 @@ npm start</pre>
           <button id="addRule" class="primary">Add rule</button>
         </form>
         <p id="ruleHelp">
-          Hold applies to consecutive logged observations. For a second device, open both studios in
-          visible windows and monitor both. The other label expires after three seconds.
+          Example · When the status light matches Warning, log an alert. A match describes one
+          observation. State triggers need the participant confirmation module. Hold applies to
+          consecutive logged observations. For a second device, open both studios in visible windows and
+          monitor both. The other label expires after three seconds.
         </p>
         <div id="ruleList"></div>
         <h3>Recent alerts</h3>
@@ -1043,14 +1056,45 @@ npm start</pre>
         </div>
       </section>
       <section id="api" class="panel card pad" hidden>
-        <h3>Local API</h3>
+        <div class="between">
+          <h3>PhoticAPI · Local access</h3>
+          <span id="shareStatus" class="badge" role="status">Private</span>
+        </div>
         <p>
           Share new events, region metadata, labels and your device name with the loopback server in
           memory. Clients need the bearer token from the server terminal. Turning this off clears the
           server copy.
         </p>
         <button id="share">Enable sharing</button>
+        <h3>Read this device</h3>
+        <p>
+          In a second terminal, set STATELENS_TOKEN to the private bearer from this server. Keep it out
+          of command history. Start monitoring for fresh events. Run JavaScript as a .mjs file and Python
+          with Python 3.
+        </p>
+        <div class="actions">
+          <label
+            >Client<select id="client">
+              <option value="curl">curl</option>
+              <option value="stream">curl · SSE stream</option>
+              <option value="node">JavaScript · Node.js</option>
+              <option value="python">Python 3</option>
+            </select></label
+          ><button id="copyExample">Copy example</button><span id="copyStatus" role="status"></span>
+        </div>
         <pre id="commands" tabindex="0" aria-label="Local API commands"></pre>
+        <details>
+          <summary>Routes and troubleshooting</summary>
+          <p>
+            GET /devices lists shared profiles. Append /state, /twin, /events, /signals, /readings or
+            /schema to /devices/{id}. GET /stream delivers future events across shared devices. Stop with
+            Ctrl-C. Reconcile gaps against retained history using the event ID.
+          </p>
+          <p>
+            400 · Check filters. 401 · Check the bearer from the current server. 403 · Use the correct
+            loopback origin. 404 · Enable sharing again and check the ID.
+          </p>
+        </details>
         <div class="actions">
           <button id="schema">Event schema</button><button id="profile">Export profile</button>
         </div>
@@ -1059,12 +1103,16 @@ npm start</pre>
           They contain no source video.
         </p>
         <details>
-          <summary>Read-only agent connection</summary>
+          <summary>Photic MCP · Read-only tools</summary>
           <p>
             Set STATELENS_TOKEN in your local MCP client's environment to match the server. Point its
             stdio command at this checkout.
           </p>
-          <pre tabindex="0">node /absolute/path/to/StateLens/tools/mcp.mjs</pre>
+          <pre tabindex="0">node tools/mcp.mjs</pre>
+          <p>
+            list_devices · get_device_state · get_device_twin · get_recent_events · get_signal_history ·
+            get_device_schema · query_device_readings
+          </p>
           <p>
             List devices, inspect their twins and schemas, or retrieve observations, readings and recent
             events. Only shared devices are available.

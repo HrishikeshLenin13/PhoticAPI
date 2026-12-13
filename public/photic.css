@@ -524,3 +524,44 @@ button#advanced[aria-current] {
     min-height: 44px;
   }
 }
+#api h3:not(:first-child) {
+  margin-block: 24px 8px;
+}
+#api .actions {
+  flex-wrap: wrap;
+}
+#api pre,
+#twinDetails,
+.signal small,
+#examples .tiny {
+  overflow-wrap: anywhere;
+}
+#api .badge,
+#shareStatus {
+  font-size: 12px;
+}
+#commands {
+  border-left: 3px solid var(--action);
+}
+#trialGuide {
+  border-left: 2px solid var(--mint);
+  padding-left: 14px;
+  color: var(--text);
+}
+#field details,
+#tutorial details {
+  margin: 16px 0;
+}
+#api .between {
+  flex-wrap: wrap;
+}
+#copyStatus {
+  font-size: 13px;
+  color: var(--muted);
+}
+#devices #cards:has(> p) {
+  padding: 24px;
+  border: 1px dashed #405272;
+  border-radius: 12px;
+  margin-block: 22px;
+}

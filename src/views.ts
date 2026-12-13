@@ -13,6 +13,15 @@ export function twin(
   monitoring: boolean,
 ) {
   put("twinStatus", source ? source + " · " + (monitoring ? "monitoring" : "preview") : "Disconnected");
+  const types = [...new Set(d.events.map((e) => e.event_type))];
+  put(
+    "twinDetails",
+    d.name +
+      " · " +
+      d.id +
+      " · " +
+      (types.length ? "Logged types · " + types.join(", ") : "No logged events"),
+  );
   const markup =
     d.regions
       .map((a) => {
@@ -36,6 +45,13 @@ export function twin(
           esc(a.name) +
           "</strong><small>" +
           esc(info) +
+          "</small><small>" +
+          esc(
+            a.mode === "color"
+              ? [...new Set(a.examples.filter((e) => !e.held).map((e) => e.label))].join(" / ") ||
+                  "No learned labels"
+              : a.mode + " · " + a.unit,
+          ) +
           "</small>" +
           (monitoring && o?.state_duration_ms !== undefined
             ? "<small>Confirmed · " +
