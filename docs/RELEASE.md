@@ -4,21 +4,23 @@
 
 The synthetic release is distinct from a completed competition entry. This project started as StateLens. The [baseline](PHOTIC-BASELINE.md) and [history](HISTORY.md) preserve that provenance.
 
-## Release checks · December 12–13, 2026
+## Interface release · December 13, 2026
 
 The [website](https://photicapi.vercel.app/) runs the synthetic reader in the browser. The [Judge Mode recording](judge-demo.mp4) uses the standalone HTML. The [Studio recording](synthetic-demo.mp4) uses the local companion. Both are scripted screen captures with captions and generated inputs. The [gallery](MEDIA.md) includes 20 product screenshots. The participant still needs to film equipment and verify the result.
 
 | Check | Observed result |
 |---|---|
 | Build and unit tests | TypeScript check and compile, Biome and npm audit passed. 34 Node tests passed, zero failed. Six tests skipped because their participant hooks are inactive |
-| Studio in Chrome 158 | All 38 Playwright scenarios passed, including the two workshop scenarios. Camera acceptance, loss and denial use test inputs. Profiles, replay, export, field reports, rule actions, API boundaries, SSE and MCP are covered |
-| Accessibility and layout | The local axe checks covered 17 screen states. Overflow checks ran at 320, 390, 768, 1024 and 1440 px. No violations reported for the selected tags. Manual assistive technology testing remains open |
+| Studio in Chrome 158 | All 43 Playwright scenarios passed, including the two workshop scenarios. Camera acceptance, loss and denial use test inputs. Profiles, replay, export, field reports, rule actions, API boundaries, SSE and MCP are covered |
+| Accessibility and layout | The local axe checks covered 19 screen states, including command search and the action menu. Overflow checks ran at 320, 390, 768, 1024 and 1440 px. No violations reported for the selected tags. Manual assistive technology testing remains open |
 | Standalone builds | File and HTTP passed in Chrome 158, WebKit 26.5 and Firefox 157, six runs. No secondary requests, camera access, database opens or policy violations were observed. WebKit and Firefox also passed the narrow Studio checks |
-| Published site | Fresh signed-out Chrome sessions passed at 1440 and 390 px. Checked teaching and recall, event ID in a second listener, numeric readers, evidence, reset, 404 recovery, headers and content. Six surfaces per width passed axe and overflow checks |
+| Published site | Fresh signed-out Chrome sessions passed at 390, 768, 1024 and 1440 px. Checked teaching and recall, event ID in a second listener, numeric readers, evidence, reset, 404 recovery, headers and content. Six surfaces per width passed axe and overflow checks |
 | Portable Studio | The extracted package served the tour, scoped API, saved evidence, local logging and dial in Chrome |
 | Optional integration | Ten Python mock tests and the environment dependency check passed. Live Adaption use remains disabled and untested |
 
-The reviewed production HTML contains 402,513 bytes. Its SHA-256 is `6e53d4cd9ee4635b0c2e160f4e297c4a0e3239654a6990cd39002ff9b0387d53`. Run `npm run build:public && npm run verify:site` to compare the published document and social image to a local build. The mobile checks use desktop engines at narrow widths.
+The reviewed production HTML contains 542,191 bytes. Its SHA-256 is `962a910da8650b49d09511234a9370dd9df18d1695715b794b47314825583c7c`. Run `npm run build:public && npm run verify:site` to compare the published document and social image to a local build. The mobile checks use desktop engines at narrow widths.
+
+The [layout review](../tools/layout.mjs) produced 27 screenshots at each of the four production test widths, covering the website, synthetic tour and local Studio. No page errors or horizontal document overflow appeared. Run `npm run review:layouts` with the site built and the local server on port 4317. Inspect the files under `release/layout/`. The [interaction tests](../tests/workspace.spec.mjs) also check keyboard and pointer resizing, aligned crops, menu bounds and reduced motion.
 
 During earlier runs on a heavily loaded host, browser navigation exceeded test time limits. The browser checks allow longer for startup and the final runs passed. A status label during teaching could also be mistaken for a result. The tour now displays sampling progress and the production check requires a distinct custom label, switches away and confirms recall. See [the measurement record](BENCHMARKS.md) for remaining mistakes and scheduling delays.
 

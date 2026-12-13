@@ -1,6 +1,6 @@
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 const b = await chromium.launch({ channel: "chrome" });
-const p = await b.newPage({ viewport: { width: 1440, height: 960 } });
+const p = await b.newPage({ reducedMotion: "reduce", viewport: { width: 1440, height: 960 } });
 p.on("pageerror", (e) => console.error(e));
 p.on("console", (m) => console.log(m.text()));
 await p.goto("http://127.0.0.1:4317/");
@@ -11,6 +11,7 @@ const shot = async (name) => {
     animations: "disabled",
   });
 };
+await expect(p.locator("#heroState")).toHaveText("Ready");
 await shot("home");
 await p.click("#judge");
 await p.waitForSelector("#jList .item");
@@ -36,11 +37,11 @@ await p.waitForSelector("#home:not([hidden])");
 await p.setViewportSize({ width: 390, height: 844 });
 await shot("phone");
 await p.click("#demo");
-await p.waitForTimeout(900);
+await expect(p.locator("#result")).toHaveText("Ready");
 await shot("mobile");
 await p.setViewportSize({ width: 1440, height: 960 });
 await p.click("#monitor");
-await p.waitForTimeout(1300);
+await expect(p.locator("#recent")).toContainText("Ready");
 await shot("studio");
 await p
   .locator(".chart")
@@ -61,15 +62,19 @@ await p.click("#testHooks");
 await p.screenshot({ path: (process.env.PREVIEW_PATH ?? "docs") + "/tutorial.png", fullPage: true });
 await p.click("[data-tab=observe]");
 await p.selectOption("#pattern", { label: "Digits" });
-await p.waitForTimeout(700);
-console.log(await p.locator("#result").textContent());
+await expect(p.locator("#result")).toHaveText(/^12\.4\d V$/);
+await expect(p.locator("#recent")).toContainText(" V");
 await p.click("[data-tab=events]");
 await p.locator("#history summary").first().click();
+await p
+  .locator("#history summary")
+  .first()
+  .evaluate((row) => row.scrollIntoView({ block: "center" }));
 await shot("inspector");
 await p.click("#graph>summary");
 await p.selectOption("#graphRegion", { label: "Status LED" });
 await p.check("#graphDemo");
-await p.locator("#graph").scrollIntoViewIfNeeded();
+await p.locator("#edges svg").evaluate((svg) => svg.scrollIntoView({ block: "center" }));
 await shot("graph");
 await p.click("[data-tab=rules]");
 await p.selectOption("#trigger", "above");

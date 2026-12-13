@@ -73,6 +73,19 @@ Open [Photic Studio](http://127.0.0.1:4317/#devices). Choose **Try demo** for a 
 
 [Teaching](docs/teaching.png) · [Signal history](docs/signal.png) · [Twin](docs/twin.png) · [Event inspector](docs/inspector.png) · [Developer](docs/api.png) · [Device test](docs/field.png) · [Tutorial](docs/tutorial.png)
 
+### Studio shortcuts
+
+| Task | Controls |
+|---|---|
+| Find a command or saved device | ⌘ K or Ctrl K, then ↑ ↓ and Return. Escape closes the sheet |
+| Toggle the sidebar | ⌘ `\` or Ctrl `\` |
+| Switch workspaces | Option or Alt and 1–7 outside text fields |
+| Resize an open pane | Drag a divider or focus it and use ← →. Enter or a double-click restores its width |
+| Inspect a reading | Open Event log and expand a row for its JSON |
+| Open camera and region actions | Right-click the viewport or use the toolbar’s ••• button |
+
+On smaller screens, open the sidebar to search saved devices. On phones the signal inspector follows the camera.
+
 ### Read an event
 
 In the public tour console run `window.photicAPI.events(1)`. In **local Studio**, choose **Developer → Enable sharing**. In a second macOS zsh terminal, run the first line, paste the private server token at the silent prompt, then run the other lines. Start monitoring to receive new events.
@@ -110,6 +123,7 @@ npm run e2e
 npm run test:compat
 npm run test:package
 npm run test:public
+npm run review:layouts
 npm run verify:site
 npm run audit:release
 npm run bench -- "$baseline/controlled.json"

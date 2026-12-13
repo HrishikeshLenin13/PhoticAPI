@@ -54,3 +54,7 @@ GitHub repository 1493505240 changed its name from StateLens to [PhoticAPI](http
 | 0b0305f | Map the demonstration and known limits to the judging criteria |
 
 On December 13, `a79c792` added the release README, Devpost draft and 20 screenshots from synthetic sessions. Revision `f30a343` added captioned recordings of the offline judge and local Studio. The [latest release history](https://github.com/HrishikeshLenin13/PhoticAPI/commits/main/) includes a [lower-load comparison](PHOTIC-LOWLOAD.json) using the same instrumented application. Use `git log --reverse --format="%h %aI %cI %s"` to see the original author and committer times. All release commits up to this point record AI-assisted work.
+
+### December 13 interface release
+
+The redesign follows `6796c8e` and retains its recognition code, benchmark reports and personal modules. `cf40164` adapted the brand for light surfaces. `f69a9a7` added the interactive product tour and resizable Studio. `55b26f1` refreshed the social preview. `633847b` scoped tour navigation and added the browser and layout checks. The [release record](RELEASE.md) identifies the published document by hash.
