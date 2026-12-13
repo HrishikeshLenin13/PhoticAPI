@@ -31,7 +31,7 @@ test("automated WCAG A and AA audit across primary workspaces, dialogs and walkt
   await p.click("#judge");
   await expect(p.locator("#result")).toHaveText("Ready");
   for (let i = 0; i < 5; i++) {
-    await p.click('[data-step="' + i + '"]');
+    await p.click('button[data-step="' + i + '"]');
     if (i === 2) {
       await p.click("#jRead");
       await expect(p.locator("#jStatus")).toContainText("HTTP 200");
@@ -50,6 +50,14 @@ test("automated WCAG A and AA audit across primary workspaces, dialogs and walkt
   await p.click(".brand");
   await p.click("#demo");
   await expect(p.locator("#result")).toHaveText("Ready");
+  await p.click("#quickSearch");
+  await expect(p.locator("#commandSearch")).toBeFocused();
+  await check("commands");
+  await p.keyboard.press("Escape");
+  await p.click("#moreActions");
+  await expect(p.locator("#contextMenu")).toBeInViewport({ ratio: 1 });
+  await check("actions");
+  await p.keyboard.press("Escape");
   await p.click("#settings");
   await p.click("#stress");
   await p.click("#monitor");

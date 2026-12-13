@@ -93,6 +93,16 @@ try {
         assert.equal(page.url(), address);
         if (address === url) {
           await expect(page.locator("#heroState")).toHaveText("Ready");
+          await page.locator(".showcase img").evaluate((img) => img.decode());
+          await expect(page.locator(".showcase img")).toHaveJSProperty("naturalWidth", 1440);
+          await page.click('[data-reader="1"]');
+          await expect(page.locator("#exampleValue")).toHaveText("12.45 V");
+          await page.click('[data-reader="2"]');
+          await expect(page.locator("#exampleValue")).toHaveText("50.0 %");
+          await page.click("#changeExample");
+          await expect(page.locator("#exampleValue")).toHaveText(/^75\.\d %$/);
+          await page.click('[data-reader="0"]');
+          await expect(page.locator("#exampleValue")).toHaveText("Ready");
           await page.click('[data-lamp="2"]');
           await expect(page.locator("#heroState")).toHaveText("Unknown");
           await page.click("#inspect");

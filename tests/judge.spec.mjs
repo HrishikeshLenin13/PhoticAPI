@@ -81,7 +81,7 @@ test("walkthrough fits desktop, tablet and phone widths including responses and 
   for (const width of [320, 375, 520, 768, 820, 912, 1024, 1440]) {
     await p.setViewportSize({ width, height: 860 });
     for (let step = 0; step < 5; step++) {
-      await p.click('[data-step="' + step + '"]');
+      await p.click('button[data-step="' + step + '"]');
       if (step === 2) {
         await p.click("#jRead");
         await expect(p.locator("#jStatus")).toContainText("HTTP 200");
@@ -164,7 +164,7 @@ test("local sharing recovers from server failure without losing the monitoring s
   page: p,
 }) => {
   await p.goto("/#judge");
-  await p.click('[data-step="2"]');
+  await p.click('button[data-step="2"]');
   await expect(p.locator("#jList")).toContainText("Warning");
   await p.route("**/sync", (route) => route.fulfill({ status: 503, body: "offline" }));
   await p.click("#jRead");
@@ -356,6 +356,6 @@ test("short tour recovers from a misplaced crop, protects references and teaches
   await p.click("#jRead");
   await expect(p.locator("#jStatus")).toContainText("HTTP 200");
   expect(JSON.parse(await p.locator("#jResponse").textContent()).match.label).toBe("Warning");
-  await p.click('[data-step="4"]');
+  await p.click('button[data-step="4"]');
   await expect(p.locator("#jMetrics")).toContainText("94.68%");
 });

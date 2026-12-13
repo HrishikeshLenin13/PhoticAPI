@@ -34,7 +34,7 @@ const tour = [
 export function guide(step: number) {
   const [title, hint, next] = tour[step];
   document.body.dataset.step = String(step);
-  for (const node of document.querySelectorAll<HTMLElement>("[data-step]")) {
+  for (const node of document.querySelectorAll<HTMLElement>("button[data-step]")) {
     if (node.dataset.step === String(step)) node.setAttribute("aria-current", "step");
     else node.removeAttribute("aria-current");
   }

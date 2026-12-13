@@ -8,7 +8,7 @@ const config = JSON.parse(await readFile("site/vercel.json", "utf8"));
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 390, 768, 1024]) {
     const p = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const issues = [];
     p.setDefaultTimeout(9000);
@@ -43,6 +43,16 @@ try {
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), surface);
     }
     await expect(p.locator("#heroState")).toHaveText("Ready");
+    await p.locator(".showcase img").evaluate((img) => img.decode());
+    await expect(p.locator(".showcase img")).toHaveJSProperty("naturalWidth", 1440);
+    await p.click('[data-reader="1"]');
+    await expect(p.locator("#exampleValue")).toHaveText("12.45 V");
+    await p.click('[data-reader="2"]');
+    await expect(p.locator("#exampleValue")).toHaveText("50.0 %");
+    await p.click("#changeExample");
+    await expect(p.locator("#exampleValue")).toHaveText(/^75\.\d %$/);
+    await p.click('[data-reader="0"]');
+    await expect(p.locator("#exampleValue")).toHaveText("Ready");
     await audit("Home");
     await p.locator('[data-lamp="1"]').press("Enter");
     await expect(p.locator("#heroState")).toHaveText("Warning");

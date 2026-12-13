@@ -31,6 +31,7 @@
     "build:public": "npm run build && node tools/public.mjs",
     "test:public": "npm run build:public && node tools/public-test.mjs",
     "audit:release": "node tools/release-check.mjs --history",
+    "review:layouts": "node tools/layout.mjs",
     "verify:site": "node tools/verify-site.mjs"
   },
   "devDependencies": {
