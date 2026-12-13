@@ -107,3 +107,14 @@ Screenshots and the captioned clip are representative local runs. The browser re
 The extended generator in `tools/light.mjs` fixes disjoint development and holdout seeds before recognition changes. Run `node tools/light.mjs /path/to/built-phase4 /tmp/report.json develop` for exploration. Reserve `holdout` for the frozen candidate. Use `replay` for the former 7,200 crops. Both readers receive identical pixels at threshold 0.85. Each new device has four colors and two training exposures per label. The extended sets vary crop geometry, lower dim exposures, change the hue offsets and add a lateral obstruction and ambient color wash. Development has 4,800 trials and the holdout has 9,600. The latter includes 3,600 known and 6,000 negative examples. Null is a class in macro F1. These correlated procedural trials measure this generator only. There is no temporal, human or physical evaluation in these scores.
 
 The development run with the candidate below reduced wrong accepts from 118 to 31 and increased dim recovery from 400 to 516 of 600. Neutral offsets and brightness changes can preserve hue while shrinking raw RGB differences. For sufficiently colorful patches the candidate compares channel differences with the taught hue direction and rejects conflicts over 30 degrees. A uniform lamp can use a gain up to 1.85 only with residual at most 0.05 above the former 1.6 limit. The raw 0.26 ceiling, runner-up veto and user threshold still apply. Check quadrant shadows down to mean luminance 10. Low chroma, similar new colors and obstruction that leaves the patch looking like another label remain risks.
+
+### Frozen candidate 3f2b003 vs d7d2c10
+
+|Synthetic split|Reader|Correct|Macro F1|Dim correct / 1,200|False accepts / unknowns|
+|---|---|---:|---:|---:|---:|
+|[Holdout](PHOTIC-LIGHT.json)|Phase 4|8,973 / 9,600 (93.47%)|0.9178|772|199 / 6,000|
+|Holdout|Photic Engine|9,370 / 9,600 (97.60%)|0.9702|1,012|42 / 6,000|
+|[Replay](PHOTIC-REPLAY.json)|Phase 4|6,817 / 7,200 (94.68%)|0.9251|896|79 / 4,800|
+|Replay|Photic Engine|7,107 / 7,200 (98.71%)|0.9824|1,113|6 / 4,800|
+
+The holdout still has 188 dim misses, 41 accepted unseen colors and one accepted shadow. The replay retains 87 dim misses, three unseen colors and all three shadow errors. No wrong known label occurred on either set. There is no claim that all uncertainty can be detected. Four fresh seeds and new perturbations test generalization within the same simulator, not transfer to household or lab equipment.

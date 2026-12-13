@@ -1,0 +1,380 @@
+{
+  "source": "synthetic",
+  "seeds": [
+    7031547,
+    2710493,
+    6317309,
+    5512039
+  ],
+  "threshold": 0.85,
+  "scope": "Randomized four-color palettes, two references per label. Independent spatial crops, no physical camera or timing claims.",
+  "split": "holdout",
+  "phase4": {
+    "classification": {
+      "count": 9600,
+      "accuracy": 0.9346875,
+      "classes": [
+        "A",
+        null,
+        "B",
+        "C",
+        "D"
+      ],
+      "matrix": [
+        [
+          880,
+          128,
+          0,
+          0,
+          0
+        ],
+        [
+          49,
+          5801,
+          57,
+          48,
+          45
+        ],
+        [
+          0,
+          93,
+          771,
+          0,
+          0
+        ],
+        [
+          0,
+          104,
+          0,
+          760,
+          0
+        ],
+        [
+          0,
+          103,
+          0,
+          0,
+          761
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "A",
+          "total": 1008,
+          "precision": 0.9472551130247578,
+          "recall": 0.873015873015873,
+          "f1": 0.9086215797625193
+        },
+        {
+          "label": null,
+          "total": 6000,
+          "precision": 0.9312891314817788,
+          "recall": 0.9668333333333333,
+          "f1": 0.9487284324147518
+        },
+        {
+          "label": "B",
+          "total": 864,
+          "precision": 0.9311594202898551,
+          "recall": 0.8923611111111112,
+          "f1": 0.9113475177304965
+        },
+        {
+          "label": "C",
+          "total": 864,
+          "precision": 0.9405940594059405,
+          "recall": 0.8796296296296297,
+          "f1": 0.9090909090909091
+        },
+        {
+          "label": "D",
+          "total": 864,
+          "precision": 0.9441687344913151,
+          "recall": 0.8807870370370371,
+          "f1": 0.911377245508982
+        }
+      ],
+      "macroF1": 0.9178331369015318,
+      "unknownRejection": 0.9668333333333333
+    },
+    "counts": {
+      "n": 9600,
+      "correct": 8973,
+      "wrongLabel": 0,
+      "missed": 428,
+      "falseAccept": 199
+    },
+    "groups": {
+      "dim": {
+        "n": 1200,
+        "correct": 772,
+        "wrongLabel": 0,
+        "missed": 428,
+        "falseAccept": 0
+      },
+      "ordinary": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "unseen hue": {
+        "n": 1200,
+        "correct": 1002,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 198
+      },
+      "partial shadow": {
+        "n": 1200,
+        "correct": 1199,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 1
+      },
+      "unlit": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "near neutral": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "lateral cover": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "ambient wash": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      }
+    },
+    "perSeed": {
+      "2710493": {
+        "n": 2400,
+        "correct": 2233,
+        "wrongLabel": 0,
+        "missed": 115,
+        "falseAccept": 52
+      },
+      "5512039": {
+        "n": 2400,
+        "correct": 2265,
+        "wrongLabel": 0,
+        "missed": 97,
+        "falseAccept": 38
+      },
+      "6317309": {
+        "n": 2400,
+        "correct": 2244,
+        "wrongLabel": 0,
+        "missed": 102,
+        "falseAccept": 54
+      },
+      "7031547": {
+        "n": 2400,
+        "correct": 2231,
+        "wrongLabel": 0,
+        "missed": 114,
+        "falseAccept": 55
+      }
+    }
+  },
+  "photic": {
+    "classification": {
+      "count": 9600,
+      "accuracy": 0.9760416666666667,
+      "classes": [
+        "A",
+        null,
+        "B",
+        "C",
+        "D"
+      ],
+      "matrix": [
+        [
+          947,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          5958,
+          16,
+          7,
+          9
+        ],
+        [
+          0,
+          32,
+          832,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          818,
+          0
+        ],
+        [
+          0,
+          49,
+          0,
+          0,
+          815
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "A",
+          "total": 1008,
+          "precision": 0.9895506792058516,
+          "recall": 0.939484126984127,
+          "f1": 0.9638676844783715
+        },
+        {
+          "label": null,
+          "total": 6000,
+          "precision": 0.9694109990237553,
+          "recall": 0.993,
+          "f1": 0.9810637246830232
+        },
+        {
+          "label": "B",
+          "total": 864,
+          "precision": 0.9811320754716981,
+          "recall": 0.9629629629629629,
+          "f1": 0.9719626168224299
+        },
+        {
+          "label": "C",
+          "total": 864,
+          "precision": 0.9915151515151515,
+          "recall": 0.9467592592592593,
+          "f1": 0.9686204854943754
+        },
+        {
+          "label": "D",
+          "total": 864,
+          "precision": 0.9890776699029126,
+          "recall": 0.9432870370370371,
+          "f1": 0.9656398104265402
+        }
+      ],
+      "macroF1": 0.9702308643809481,
+      "unknownRejection": 0.993
+    },
+    "counts": {
+      "n": 9600,
+      "correct": 9370,
+      "wrongLabel": 0,
+      "missed": 188,
+      "falseAccept": 42
+    },
+    "groups": {
+      "dim": {
+        "n": 1200,
+        "correct": 1012,
+        "wrongLabel": 0,
+        "missed": 188,
+        "falseAccept": 0
+      },
+      "ordinary": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "unseen hue": {
+        "n": 1200,
+        "correct": 1159,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 41
+      },
+      "partial shadow": {
+        "n": 1200,
+        "correct": 1199,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 1
+      },
+      "unlit": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "near neutral": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "lateral cover": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      },
+      "ambient wash": {
+        "n": 1200,
+        "correct": 1200,
+        "wrongLabel": 0,
+        "missed": 0,
+        "falseAccept": 0
+      }
+    },
+    "perSeed": {
+      "2710493": {
+        "n": 2400,
+        "correct": 2340,
+        "wrongLabel": 0,
+        "missed": 51,
+        "falseAccept": 9
+      },
+      "5512039": {
+        "n": 2400,
+        "correct": 2359,
+        "wrongLabel": 0,
+        "missed": 33,
+        "falseAccept": 8
+      },
+      "6317309": {
+        "n": 2400,
+        "correct": 2341,
+        "wrongLabel": 0,
+        "missed": 49,
+        "falseAccept": 10
+      },
+      "7031547": {
+        "n": 2400,
+        "correct": 2330,
+        "wrongLabel": 0,
+        "missed": 55,
+        "falseAccept": 15
+      }
+    }
+  }
+}

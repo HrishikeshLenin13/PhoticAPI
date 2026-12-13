@@ -85,20 +85,24 @@ export async function proof(d: Device) {
   try {
     const data = await savedEvidence();
     if (data.source !== "synthetic") throw Error();
-    const { classification: replay } = data.phase4;
-    const { classification: c, groups } = data.light.phase4;
-    const baseline = data.light.phase3;
+    const c = data.holdout.photic,
+      old = data.holdout.phase4;
     const pct = (n: number) => (100 * n).toFixed(2) + "%";
     el("jMetrics").innerHTML = [
       [
-        pct(c.accuracy),
-        "Fresh · " + c.count + " crops, up from " + pct(baseline.classification.accuracy),
+        pct(c.classification.accuracy),
+        "Holdout · " + c.counts.correct + " / " + c.counts.n + " synthetic crops",
       ],
-      [baseline.groups.dim.correct + " → " + groups.dim.correct, "Dim matches out of " + groups.dim.n],
-      [pct(c.unknownRejection), "Unknown rejection · 4800 crops"],
       [
-        Math.round(replay.accuracy * replay.count) + " / " + replay.count,
-        "Original set · " + pct(replay.accuracy) + " correct",
+        old.groups.dim.correct + " → " + c.groups.dim.correct,
+        "Dim matches / " + c.groups.dim.n + " · " + c.groups.dim.missed + " missed",
+      ],
+      [old.counts.falseAccept + " → " + c.counts.falseAccept, "False accepts / 6000 unknowns"],
+      [
+        pct(data.replay.phase4.classification.accuracy) +
+          " → " +
+          pct(data.replay.photic.classification.accuracy),
+        "Earlier 7200 crops · separate original set of " + data.phase4.classification.count + " in JSON",
       ],
     ]
       .map(([v, k]) => "<div><strong>" + esc(v) + "</strong><span>" + esc(k) + "</span></div>")

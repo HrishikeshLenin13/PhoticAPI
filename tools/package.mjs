@@ -15,6 +15,8 @@ const files = [
   "docs/STRESS.json",
   "docs/RECOVERY.json",
   "docs/LIGHT.json",
+  "docs/PHOTIC-LIGHT.json",
+  "docs/PHOTIC-REPLAY.json",
   "public/logo.svg",
   "public/favicon.svg",
   "tools/mcp.mjs",
