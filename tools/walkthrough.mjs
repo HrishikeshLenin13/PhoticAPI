@@ -25,8 +25,8 @@ try {
       caption = document.createElement("span");
     bar.style.cssText =
       "position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:24px;background:#02090c;border-bottom:1px solid #356054;color:white;font:22px/1.4 -apple-system,sans-serif;padding:24px;z-index:100;pointer-events:none";
-    tag.style.color = "#58e5ce";
-    tag.textContent = "Synthetic walkthrough";
+    tag.style.color = "#68dfff";
+    tag.textContent = "Photic Studio · Synthetic";
     caption.id = "caption";
     bar.append(tag, caption);
     document.body.append(bar);
@@ -108,6 +108,10 @@ execFileSync("ffmpeg", [
   "yuv420p",
   "-vcodec",
   "libx264",
+  "-threads",
+  "2",
+  "-preset",
+  "veryfast",
   "-crf",
   "20",
   "-movflags",

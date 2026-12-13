@@ -32,7 +32,7 @@ The following work is dated December 12, 2026 in Chicago. The two earlier entrie
 | 8618f6f | Submission copy, rubric, storyboard and handoff |
 | c0263f9 | Second stream run and benchmark reproduction from the published snapshots |
 
-## PhoticAPI release · December 12, 2026
+## PhoticAPI release · December 12–13, 2026
 
 GitHub repository 1493505240 changed its name from StateLens to [PhoticAPI](https://github.com/HrishikeshLenin13/PhoticAPI) in place. Both branches retained their original 14 commits through `d7d2c10`. See [the baseline](PHOTIC-BASELINE.md). The checkout directory, branch, IndexedDB database, profile and benchmark schema identifiers, lock names, HTTP headers and environment variables deliberately retain legacy names for compatibility.
 
@@ -51,5 +51,6 @@ GitHub repository 1493505240 changed its name from StateLens to [PhoticAPI](http
 | 146ae47 | Prioritize event publication and report long-tail timing |
 | 133d83a | Improve audit throughput and document trust boundaries |
 | bd0942a | Accommodate slow browser startup in verification |
+| 0b0305f | Map the demonstration and known limits to the judging criteria |
 
-The [remaining release history](https://github.com/HrishikeshLenin13/PhoticAPI/commits/main/) records competition materials, generated screenshots and synthetic walkthroughs. Use `git log --reverse --format="%h %aI %cI %s"` to see the original author and committer times. All release commits up to this point record AI-assisted work.
+On December 13, `a79c792` added the release README, Devpost draft and 20 screenshots from synthetic sessions. The [remaining release history](https://github.com/HrishikeshLenin13/PhoticAPI/commits/main/) records the captioned walkthroughs and final verification evidence. Use `git log --reverse --format="%h %aI %cI %s"` to see the original author and committer times. All release commits up to this point record AI-assisted work.
