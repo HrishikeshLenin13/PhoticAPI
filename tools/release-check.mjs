@@ -16,6 +16,9 @@ const approved = new Set([
   "docs/synthetic-demo.mp4",
   ...[
     "api",
+    "teaching",
+    "inspector",
+    "signal",
     "calculator",
     "devices",
     "evidence",
@@ -35,6 +38,7 @@ const approved = new Set([
   ].map((x) => "docs/" + x + ".png"),
 ]);
 const secrets = [
+  /(?:vercel|vcp|vca)_[A-Za-z0-9_-]{24,}/,
   /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY/,
   /(?:gh[pousr]_|github_pat_|sk-)[\w-]{23,}|AKIA[A-Z0-9]{16}/,
   /[a-z]{3,}:\/\/[^/\s:]+:[^/\s]+@/i,
@@ -70,15 +74,51 @@ const files = git("ls-files", "-z").toString().split("\0").filter(Boolean);
 for (const file of files) review(file, await readFile(file));
 let count = 0;
 if (process.argv.includes("--history")) {
-  const seen = new Set();
+  // Avoid two child processes per object. Read binary data by byte length,
+  // so an embedded newline or delimiter cannot suppress another check.
+  const paths = new Map();
   for (const line of git("rev-list", "--objects", "--all").toString().trim().split("\n")) {
     const [oid, ...rest] = line.split(" ");
-    const name = rest.join(" ");
-    if (!name || seen.has(oid) || git("cat-file", "-t", oid).toString().trim() !== "blob") continue;
-    seen.add(oid);
-    review(name, git("cat-file", "blob", oid));
-    count++;
+    if (rest.length && rest.join(" ")) paths.set(oid, rest.join(" "));
   }
+  const ids = Array.from(paths.keys());
+  const batch = (mode, objects) =>
+    execFileSync("git", ["cat-file", mode], {
+      input: objects.join("\n") + "\n",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  const blobs = batch("--batch-check", ids)
+    .toString()
+    .trim()
+    .split("\n")
+    .flatMap((row, index) => {
+      const [oid, type, length] = row.split(" ");
+      assert.equal(oid, ids[index]);
+      assert.ok(["tree", "blob"].includes(type));
+      if (type !== "blob") return [];
+      assert.ok(Number(length) < 12 * 1024 * 1024, "Review size in " + paths.get(oid));
+      return [oid];
+    });
+  for (let start = 0; start < blobs.length; start += 5) {
+    const subset = blobs.slice(start, start + 5);
+    const bytes = batch("--batch", subset);
+    let offset = 0;
+    for (const oid of subset) {
+      const newline = bytes.indexOf(10, offset);
+      assert.ok(newline >= offset);
+      const [hash, type, length] = bytes.toString("ascii", offset, newline).split(" ");
+      assert.equal(hash, oid);
+      assert.equal(type, "blob");
+      offset = newline + 1;
+      const end = offset + Number(length);
+      assert.equal(bytes[end], 10);
+      review(paths.get(oid), bytes.subarray(offset, end));
+      offset = end + 1;
+      count++;
+    }
+    assert.equal(offset, bytes.length);
+  }
+  assert.equal(count, blobs.length);
 }
 console.log(
   "Checked",

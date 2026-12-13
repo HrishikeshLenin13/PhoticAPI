@@ -2,6 +2,36 @@
 
 The browser owns the capture session, calibration, local decisions and history. The Node process serves compiled static files and provides actual loopback access for another process. Neither the optional Python tools nor an internet connection sit in the monitoring path. See [the system diagram](../README.md#from-pixels-to-a-second-program).
 
+## The Optical State Compiler
+
+The public experience and local studio share spatial readers. A device profile tells the reader which pixels matter and what the examples mean. The term compiler describes converting those definitions into a reusable reader and typed event contract. No code is generated from user input.
+
+```mermaid
+flowchart TB
+  subgraph Public["Public website and portable Judge Mode"]
+    A["Synthetic instrument"] --> B["Selected pixels"]
+    B --> C["Photic Engine"]
+    C --> D["Observation or Unknown"]
+    D --> E["In-tab API and independent listener"]
+    D --> F["Ephemeral log rule"]
+  end
+  subgraph Local["Photic Studio · trusted computer"]
+    G["Camera / replay / labeled fixture"] --> H["Region and optional registration"]
+    H --> I["Spatial samples"]
+    I --> J["Example comparison / digits / dial"]
+    I -. "participant timing hook pending" .-> J
+    J --> K["signal.observed"]
+    K -. "participant confirmation hook pending" .-> L["state.changed"]
+    K --> M["Rules and bounded IndexedDB history"]
+    L -.-> M
+    M --> N["Opt-in loopback companion"]
+    N --> O["REST / SSE / Photic MCP"]
+    N --> P["Optional authorized signed webhook"]
+  end
+```
+
+There is no network route between the public listener and Studio. Source loss is recorded separately when monitoring. Raw labels can drive observation rules without asserting a confirmed state. A graph fixture is isolated from history. Browser camera and video capture run on the foreground main thread. Inspect the [spatial reader](../src/optics.ts), [event builder](../src/model.ts), [ordered publisher](../src/publisher.ts) and [companion](../server.ts).
+
 ## A frame through the system
 
 ```mermaid

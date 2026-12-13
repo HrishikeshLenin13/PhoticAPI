@@ -67,3 +67,9 @@ At the owner's direction, OpenAI Codex inspected the Git data, source snapshots,
 ## PhoticAPI release
 
 OpenAI Codex assisted with the baseline audit, repository rename, implementation, testing, design and release preparation. The participant directed the project and authorized publication. Git metadata identifies the account recording these changes. It does not establish personal authorship of AI-generated code. The two personal hooks, original experimental design, physical measurements, reflections and submission remain participant responsibilities. No live Adaption calls or credits are part of this work.
+
+### PhoticAPI changes on December 12
+
+- Codex wrote the spatial channel-difference veto and the stricter residual requirement for larger brightness corrections. It froze synthetic development and holdout sets in `d50b955`, committed the candidate in `3f2b003` and recorded its comparisons in `3ab34c7`. These fixtures are software engineering checks. They do not constitute the participant’s independent experiment.
+- Codex created the SVG artwork, publication layouts, frontend changes, test code, API examples, reporting extensions and draft submission materials. The product views and walkthroughs use synthetic inputs. The previous project’s generated instrument remains the source artwork. Browser layout and video tools rendered the exports.
+- Codex used the authorized GitHub identity to rename and update the existing repository, published only the reviewed synthetic site to a free Vercel project and performed signed-out checks. No sponsor job was started. The participant is responsible for reviewing any AI-generated text used in the final submission. No final video of real equipment or Devpost entry was submitted by Codex.
