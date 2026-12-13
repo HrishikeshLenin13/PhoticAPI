@@ -81,6 +81,20 @@ export function tutorial(available: boolean) {
   }
   for (const [name] of lessons) click(name, () => lesson(name));
   lesson("lessonTime");
+  select("gapAnswer").onchange = () =>
+    put(
+      "gapFeedback",
+      select("gapAnswer").value === "missing"
+        ? "Correct · missing time carries no brightness evidence. Explain your policy for gaps."
+        : "Check whether you actually measured any pixels during that interval.",
+    );
+  select("regionAnswer").onchange = () =>
+    put(
+      "regionFeedback",
+      select("regionAnswer").value === "fresh"
+        ? "Correct · isolation prevents one device’s history from changing another’s decisions."
+        : "Check the lifetime of each closure from createMachine().",
+    );
   el("timeQuiz").onsubmit = (e) => {
     e.preventDefault();
     put(

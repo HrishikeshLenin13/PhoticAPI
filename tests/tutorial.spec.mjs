@@ -15,7 +15,15 @@ test("tutorial quizzes offer feedback and actual installed hooks report their st
   await p.fill("#timeHz", "2");
   await p.click("#timeQuiz button");
   await expect(p.locator("#timeHelp")).toContainText("Correct");
+  await p.click("#timeTask details summary");
+  await p.selectOption("#gapAnswer", "dark");
+  await expect(p.locator("#gapFeedback")).toContainText("Check");
+  await p.selectOption("#gapAnswer", "missing");
+  await expect(p.locator("#gapFeedback")).toContainText("Correct");
   await p.click("#lessonChange");
+  await p.click("#changeTask details summary");
+  await p.selectOption("#regionAnswer", "fresh");
+  await expect(p.locator("#regionFeedback")).toContainText("Correct");
   await p.selectOption("#changeAnswer", "state.changed");
   await p.click("#changeQuiz button");
   await expect(p.locator("#changeHelp")).toContainText("Check");

@@ -756,6 +756,25 @@ npm start</pre>
               <button class="primary">Check calculation</button>
             </form>
             <p role="status" id="timeHelp"></p>
+            <details>
+              <summary>Why time changes the answer</summary>
+              <p>
+                Two green indicators can mean different things even when a single frame looks identical.
+                Sketch two examples with the same peak brightness and different periods. Shift the clock
+                by ten seconds. Which features should stay the same?
+              </p>
+              <label for="gapAnswer">An entire cycle is missing. What does the gap prove?</label>
+              <select id="gapAnswer">
+                <option value="">Choose an interpretation</option>
+                <option value="dark">The lamp was off</option>
+                <option value="missing">No observation was made</option>
+              </select>
+              <p id="gapFeedback" role="status"></p>
+              <p>
+                If training and prediction disagree, inspect timestamps, vector lengths and per-feature
+                scale. Check the actual call sites in src/optics.ts and src/app.ts.
+              </p>
+            </details>
             <h3>Write your extractor</h3>
             <p>
               Open <code>personal/temporal.ts</code>. Write <code>extractTemporal</code> for an ordered
@@ -781,6 +800,23 @@ npm start</pre>
               <button class="primary">Check choice</button>
             </form>
             <p role="status" id="changeHelp"></p>
+            <details>
+              <summary>Trace two regions by hand</summary>
+              <p>
+                Log sample time, input reliability, candidate, confirmed label and emitted event for each
+                region. An unstable light should not create a burst of alerts. If an alert repeats,
+                distinguish a recurring observation from a new confirmation.
+              </p>
+              <label for="regionAnswer"
+                >A second lamp starts at a different time. Which state does it inherit?</label
+              >
+              <select id="regionAnswer">
+                <option value="">Choose a scope</option>
+                <option value="shared">The first lamp’s confirmed state</option>
+                <option value="fresh">A fresh instance with its own history</option>
+              </select>
+              <p id="regionFeedback" role="status"></p>
+            </details>
             <h3>Write your state machine</h3>
             <p>
               Open <code>personal/transitions.ts</code>. Make <code>createMachine()</code> return a fresh
@@ -847,6 +883,16 @@ npm start</pre>
               the full interval.
             </li>
           </ol>
+          <p id="trialGuide" class="tip"></p>
+          <details>
+            <summary>Equipment and uncertainty</summary>
+            <p>
+              A built-in webcam and a stationary router or charger light are enough to begin. Use a
+              separate aligned display for digits. Personal timing code is needed to distinguish blink
+              patterns. For an uncertainty check, obscure the camera view and record any false
+              acceptance. Keep sessions anonymous.
+            </p>
+          </details>
           <button id="fieldBack">Return to Monitor</button>
           <p>
             Leaving this tab interrupts measurement. Reports live in memory until reload. Normal

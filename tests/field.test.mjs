@@ -42,6 +42,9 @@ test("unreliable fixture predictions abstain, zero is valid, unreadable numeric 
   const s = summarize([numeric]);
   assert.equal(s.meanAbsoluteError, 1);
   assert.equal(s.readable, 3);
+  assert.equal(s.unreadable, 1);
+  assert.equal(s.exactMatches, 1);
+  assert.equal(s.exactRate, 0.25);
   assert.equal(s.unknownRejection, null);
   assert.equal(summarize([{ ...numeric, rows: [] }]).meanAbsoluteError, null);
 });

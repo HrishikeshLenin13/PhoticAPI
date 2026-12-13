@@ -36,6 +36,13 @@ test("guided fixture measurement uses the selected truth, protects calibration a
   expect(a.summary.accuracy).toEqual(0);
   expect(a.summary.frames).toBeGreaterThan(1);
   expect(a.trials[0].origin).toBe("synthetic");
+  expect(a.trials[0].category).toBe("Synthetic fixture");
+  expect(a.trials[0].calibration.trainingCount).toBe(2);
+  expect(a.trials[0].calibration.w).toBeGreaterThan(0);
+  for (const row of a.trials[0].rows) {
+    expect(Date.parse(row.timestamp)).toBeGreaterThan(0);
+    expect(row.rejected).toBe(row.prediction === null);
+  }
   expect(a.trials[1].interrupted).toBeTruthy();
   await p.click("#fieldBack");
   await p.selectOption("#pattern", { label: "Dial" });
@@ -79,5 +86,7 @@ test("numeric fixture reports readable MAE with unit, no label score", async ({ 
   await expect(p.locator("#fieldStats")).toContainText("MAE 1.000 %");
   const a = await results(p);
   expect(a.summary.meanAbsoluteError).toBe(1);
+  expect(a.summary.exactMatches).toBe(0);
+  expect(a.summary.unreadable).toBe(0);
   expect(a.summary.accuracy).toBeUndefined();
 });

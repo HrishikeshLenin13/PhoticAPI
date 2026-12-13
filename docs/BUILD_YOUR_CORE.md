@@ -97,3 +97,16 @@ npm run e2e
 ```
 
 The first command builds, runs six conditional Node tests and exercises the tutorial in Chrome. Pending modules produce skips. A second browser test supplies literal answers solely to verify feedback. It does not measure your code. After installing both modules, require six Node passes with zero skips. Reload the studio, choose **Run interface checks**, inspect the two individual results, then test the actual profile switches as described above. Review source, tests and failure examples before using any result in the submission. Your protocol and evaluation remain separate work.
+
+## Integration checkpoint
+
+In **Photic Studio → Try demo → Tutorial**, answer the gap and region-scope prompts before coding. Write down an expected result before running each example. Keep debugging prints local. Do not print frames, tokens or device names.
+
+| Stage | Inspect | Failure clue |
+|---|---|---|
+| Window | Sample times and span entering your extractor | A valid pattern shifts after a replay seek. Inspect clock discontinuities and reset behavior |
+| Features | Vector length, finite coordinates and relative scales in training and prediction | A single coordinate dominates the distance. Compare a shifted sample of the same pattern with a different rhythm |
+| Confirmation | Region, sample time, reliable label, candidate, current and returned decision | Duplicates or cross-talk suggest state was reused or not reset |
+| Publication | Compare sample_ms, previous_state, current_state and event ID with the local stream | A raw observation alone is insufficient evidence of a confirmation |
+
+Rebuild, reload and run **Run interface checks**. Inspect the six named contracts in [the test file](../tests/participant.test.mjs). Skipped means missing. Use a separate real recording for your validation. When the hooks work, compare a pair with similar spatial appearance and different rhythms under spatial-only and timing settings, then show only the behavior you actually measured. The public synthetic build always excludes those hooks. Ask for review of your actual source and independent cases before updating the disclosure.

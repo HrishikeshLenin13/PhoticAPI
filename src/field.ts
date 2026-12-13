@@ -48,6 +48,18 @@ export function field(context: () => Context, back: () => void) {
                 ? "Choose Start monitoring above, then return here."
                 : device.name + " · " + region.name + " · " + region.mode,
     );
+    put(
+      "trialGuide",
+      !region
+        ? "Choose a region in Monitor to see alignment guidance."
+        : region.mode === "digits"
+          ? "Frame equal-width seven-segment cells. Read the value yourself before starting. A missing reading counts against exact agreement."
+          : region.mode === "gauge"
+            ? "Check the center, red pointer and two calibration endpoints. Enter a reference in the same unit."
+            : device.timing
+              ? "Use a separate recording of the pattern and a reference clock. Never infer the period from the model’s answer."
+              : "Use a tight crop. Teach the verified appearance in a separate recording. For a cover or a new color, mark the reference unknown before starting.",
+    );
     const numeric = region?.mode !== "color";
     input("fieldTruth").type = numeric ? "number" : "text";
     put("fieldLabel", numeric ? "Reference reading " + (region?.unit ?? "") : "Exact reference label");
@@ -74,7 +86,15 @@ export function field(context: () => Context, back: () => void) {
         "accuracy" in stats && stats.accuracy != null
           ? " · " + (stats.accuracy * 100).toFixed(1) + "% exact"
           : "meanAbsoluteError" in stats && stats.meanAbsoluteError != null
-            ? " · MAE " + stats.meanAbsoluteError.toFixed(3) + " " + stats.unit
+            ? " · MAE " +
+              stats.meanAbsoluteError.toFixed(3) +
+              " " +
+              stats.unit +
+              " · " +
+              stats.exactMatches +
+              " exact · " +
+              stats.unreadable +
+              " unreadable"
             : "";
       put(
         "fieldStats",
@@ -169,7 +189,10 @@ export function field(context: () => Context, back: () => void) {
       return status("Enter the source, recording group, condition and independent reference.");
     if (typeof expected === "string" && !region.examples.some((e) => !e.held && e.label === expected))
       return status("Use an exact taught label or mark the reference unknown.");
+    const targetFps = Number(select("fps").value);
     const key = JSON.stringify([
+      targetFps,
+      device.confirmations,
       device.id,
       session,
       source,
@@ -180,12 +203,27 @@ export function field(context: () => Context, back: () => void) {
     ]);
     if (scope && scope !== key)
       return status("Different input or calibration. Export and clear the previous report first.");
-    const seconds = input("fieldSeconds").valueAsNumber,
-      targetFps = Number(select("fps").value);
+    const seconds = input("fieldSeconds").valueAsNumber;
     if (trials.length >= 200 || count + seconds * targetFps > 60000)
       return status("Session limit. Export and clear before continuing.");
     scope = key;
+    const { x, y, w, h, scale, inverted, checkAppearance, cutoff, autoCutoff, digits } = region;
     active = {
+      category: device.category,
+      calibration: {
+        x,
+        y,
+        w,
+        h,
+        scale: scale?.slice() as Region["scale"],
+        inverted,
+        checkAppearance,
+        cutoff,
+        autoCutoff,
+        digits,
+        trainingCount: region.examples.filter((e) => !e.held).length,
+        confirmedStates: !!device.confirmations,
+      },
       source,
       origin,
       group,

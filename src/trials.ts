@@ -2,6 +2,8 @@ import type { Observation, Region, Source } from "./types.js";
 
 type Answer = string | number | null;
 type Row = {
+  timestamp: string;
+  rejected: boolean;
   elapsedMs: number;
   sampleMs: number;
   prediction: Answer;
@@ -12,6 +14,11 @@ type Row = {
 export type Trial = {
   source: Source;
   origin: string;
+  category: string;
+  calibration: Pick<
+    Region,
+    "x" | "y" | "w" | "h" | "scale" | "inverted" | "checkAppearance" | "cutoff" | "autoCutoff" | "digits"
+  > & { trainingCount: number; confirmedStates: boolean };
   group: string;
   condition: string;
   region: string;
@@ -29,6 +36,8 @@ export type Trial = {
 };
 export function measure(event: Observation, elapsedMs: number, analysisMs: number): Row {
   return {
+    timestamp: event.timestamp,
+    rejected: !event.match.reliable,
     elapsedMs,
     sampleMs: event.sample_ms,
     prediction: event.match.reliable ? (event.reading ?? event.match.label) : null,
@@ -94,6 +103,9 @@ export function summarize(trials: Trial[]) {
     ...(numeric
       ? {
           readable: errors.length,
+          unreadable: misses,
+          exactMatches: errors.filter((error) => error === 0).length,
+          exactRate: ratio(errors.filter((error) => error === 0).length, known.length),
           meanAbsoluteError: ratio(
             errors.reduce((a, b) => a + b, 0),
             errors.length,
@@ -122,7 +134,7 @@ export function report(trials: Trial[]) {
     scope:
       "User-labeled intervals. Camera input may be virtual. No hardware verification. Frame counts are correlated. Interrupted intervals excluded. No transition or end-to-end latency claims.",
     definitions:
-      "Null denotes unknown or unreadable. Matrix rows are truth, columns predictions. Macro F1 includes all represented classes. Numeric MAE uses readable known frames only. Analysis time covers one region from crop to prediction, excluding camera, registration and UI.",
+      "Null denotes unknown or unreadable. Matrix rows are truth, columns predictions. Macro F1 includes all represented classes. Numeric exact rate includes unreadable known frames in its denominator. Numeric MAE uses readable known frames only. Timestamps use UTC, sampleMs is the media or capture clock. Analysis time covers one region from crop to prediction, excluding camera, registration and UI.",
     summary: summarize(trials),
     trials: trials.map((t) => ({ ...t, summary: summarize([t]) })),
   };
