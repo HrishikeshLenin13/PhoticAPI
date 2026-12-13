@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { chromium, firefox, webkit, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -21,6 +22,19 @@ const headers = Object.fromEntries(
 );
 assert.match(headers["Content-Security-Policy"], /connect-src 'none'/);
 assert.match(headers["Permissions-Policy"], /camera=\(\)/);
+const config = JSON.parse(await readFile("site/vercel.json", "utf8"));
+assert.deepEqual(
+  Object.fromEntries(config.headers[0].headers.map(({ key, value }) => [key, value])),
+  headers,
+);
+const hash = createHash("sha256")
+  .update(content.split("<script>").at(-1).split("</script>")[0])
+  .digest("base64");
+assert.ok(headers["Content-Security-Policy"].includes("sha256-" + hash));
+assert.doesNotMatch(
+  content,
+  /-----BEGIN |gh[pousr]_[a-zA-Z0-9_]{25,}|ADAPTION_API_KEY|process\.env\.STATELENS_/,
+);
 const host = createServer((req, res) => {
   if (req.url !== "/preview/") {
     res.writeHead(404);

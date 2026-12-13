@@ -30,7 +30,8 @@
     "verify:personal": "npm run build && node --test tests/participant.test.mjs && playwright test tutorial.spec.mjs",
     "build:public": "npm run build && node tools/public.mjs",
     "test:public": "npm run build:public && node tools/public-test.mjs",
-    "audit:release": "node tools/release-check.mjs --history"
+    "audit:release": "node tools/release-check.mjs --history",
+    "verify:site": "node tools/verify-site.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

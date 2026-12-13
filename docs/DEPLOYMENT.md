@@ -4,7 +4,9 @@ The supported installation serves the studio and companion from one IPv4 loopbac
 
 ## Browser-only Judge Mode
 
-**Prepared locally. No hosted application has been published.** After building, double-click `release/PhoticAPI-Judge.html` in a modern desktop browser. The single file includes the synthetic device, saved evidence, recognition code and live controls. A judge receiving this file needs no installation or network connection. Open it in a browser, since a repository text viewer will show source.
+[Public website](https://photicapi.vercel.app/) · [Start the tour](https://photicapi.vercel.app/#judge)
+
+The static distribution has two entry points. The website opens the interactive landing page. The file starts directly in Judge Mode. After building, double-click `release/PhoticAPI-Judge.html` in a modern desktop browser. The single file includes the synthetic device, saved evidence, recognition code and live controls. A judge receiving this file needs no installation or network connection. Open it in a browser, since a repository text viewer will show source.
 
 From a clean checkout run the following on the build machine. Chrome and the Playwright WebKit and Firefox builds are needed for the optional browser matrix. Set WEBKIT_PATH and FIREFOX_PATH for custom executable locations.
 
@@ -14,14 +16,14 @@ npm run build:public
 npm run test:public
 ```
 
-The build writes `site/index.html`, `site/_headers` and the identical portable HTML under release. It uses an explicit module list, inert participant hooks and no publisher or database module. The page calls the real renderer, crop reader, classifier, event builder, log rule and optical bench. **Read browser API** uses `window.stateLens.events(1)` to return copies of this tab's synthetic events, newest first. At most 100 are returned. The studio version offers the separate loopback HTTP path. No device storage, camera, external notification or sponsor call is needed. Restart tour drops session data.
+The build writes the website, matching security headers, an error page, social image and a portable copy with the same script. It uses an explicit module list, inert participant hooks and no publisher or database module. The page calls the real renderer, crop reader, classifier, event builder, log rule and optical bench. **Read browser API** uses `window.photicAPI.events(1)` to return copies of this tab's synthetic events, newest first. At most 100 are returned. The studio version offers the separate loopback HTTP path. No device storage, camera, external notification or sponsor call is needed. Reset drops the tour session and its taught labels.
 
-### Static host configuration after explicit approval
+### Static host configuration
 
-1. Build the reviewed Git SHA in a clean checkout with Node 24.2+ and npm using `npm ci && npm run build:public`. Leave environment secrets empty and disable automatic deployment. Use `site` as the only publish directory. Never upload the project root, personal exports, release directory, Node server or local environment.
-2. Serve index.html over HTTPS with UTF-8 HTML and the headers generated in `site/_headers`. If the host ignores that file, apply the same headers manually. The hash binds the script to this exact build. Disable HTML rewriting, analytics or script injection. The document also carries a restrictive meta policy. Keep this origin separate from studio data.
-3. Verify the approved URL signed out on phone and desktop. Check the received permissions and CSP headers, use Red → Covered → Teach → Record blue → Connect → Read browser API → Measure → Dial → Evidence, run checks, download JSON and restart. Check developer tools for failed requests. No secondary network calls are expected. Roll back by restoring the previously verified index and matching headers together.
-4. Only add a hosted URL to Devpost after these checks. The GitHub source repository and a local loopback link are not hosted demos. Publication requires separate approval. No workflow in this repository deploys automatically.
+1. Use Node 24.2 or newer and a clean checkout. Run `npm ci && npm run test:public` and inspect the outputs. The authenticated project is a manual static deployment. There is no Git auto-deploy or server environment.
+2. Deploy only `site/index.html`, `site/404.html`, `site/social.png` and `site/vercel.json` as root files to the approved free Vercel project. The separate `_headers` file is a local test fixture for the same policy. Never upload the repository root, recordings, secrets, Studio runtime or local data. The hashed inline script and embedded image need no remote scripts, analytics or image fetches.
+3. Run `npm run verify:site` against the published origin. It checks signed-out response bytes, security headers, fresh desktop and mobile sessions, the four steps, an actual subscriber, evidence, reset and the 404 recovery link. Rebuild the same revision before comparing. Host caches must revalidate. Restore an earlier verified deployment as a unit if the document and policy get out of sync.
+4. Keep private operations on loopback. The offline HTML can be transferred separately and opened directly in a modern browser. The browser API and HTTP client are distinct. The public build deliberately excludes any participant hook implementation. After personal code review, revisit this boundary before promising a public timing demo.
 
 ## Source checkout
 
@@ -49,7 +51,7 @@ The local release directory retains statelens-phase3-source.tgz and its SHA-256 
 
 ## Release boundary
 
-There is no public deployment. Do not expose the loopback writer to a LAN, a public port, or a public proxy. Public hosting needs HTTPS, separate per-user authorization for ingestion and reads, persistent tenant isolation, explicit retention and revocation, platform testing, and approval. Only the isolated static Judge Mode above is prepared for anonymous viewing.
+Only synthetic static content is approved for public viewing. Do not expose the loopback writer to a LAN, a public port, or a public proxy. Hosting a multi-user companion would need HTTPS, separate per-user authorization for ingestion and reads, persistent tenant isolation, explicit retention and revocation, platform testing, and approval.
 
 ## Troubleshooting
 

@@ -162,6 +162,7 @@ const config = {
   redirects: [{ source: "/judge", destination: "/#judge", permanent: false }],
 };
 await writeFile("site/index.html", website);
+await writeFile("site/social.png", await readFile("docs/brand/social.png"));
 await writeFile("site/vercel.json", JSON.stringify(config, null, 2) + "\n");
 await writeFile(
   "site/404.html",

@@ -3,7 +3,7 @@ test("home controls perform a fresh optical read and keep the tour independent",
   await page.goto("/");
   await expect(page.locator("#heroState")).toHaveText("Ready");
   await page.click("#inspect");
-  const read = async () => JSON.parse(await page.locator("#heroJson").innerText());
+  const read = async () => JSON.parse(await page.locator("#heroJson").textContent());
   const first = await read();
   expect(first.source).toBe("synthetic");
   expect(first.evidence.rgb[1]).toBeGreaterThan(first.evidence.rgb[0]);
