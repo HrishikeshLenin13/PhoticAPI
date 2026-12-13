@@ -1,64 +1,59 @@
-# PhoticAPI · Devpost submission copy
+# PhoticAPI — Give the Physical World an API
 
-**Release draft.** The copy below describes verified work as of December 12. Complete the [participant checklist](HANDOFF.md), then revise the authorship and physical-results paragraphs with actual evidence before filing. The [storyboard](STORYBOARD.md) is a filming plan. A competition video has not been submitted.
-
-## Project name
-
-PhoticAPI
+**Devpost draft · participant review required.** Replace the bracketed prompts with your own work before filing. Keep the attribution in the description. The [rules](https://launchhacks-v.devpost.com/rules) require participant code, source and a video.
 
 ## Elevator pitch
 
-Teach a camera what an instrument’s light means. PhoticAPI turns visible changes into inspectable events another program can read, even when the instrument has no usable API.
+Teach a camera what an instrument’s light means. PhoticAPI lets software subscribe to the result, even when the instrument has no usable data port.
 
 ## Inspiration
 
-A lab instrument can announce that a job is finished to everyone standing beside it and still leave the software recording the experiment completely unaware. Its front panel already carries useful information. Could the person who understands the equipment teach a camera how to read it?
+A bench supply can tell a person when something changes with a single light. The program keeping the lab log has to wait for someone to notice and type it in. That gap is the starting point for PhoticAPI. What if the label an operator gives that light could become an event other programs understand?
+
+[Participant · Add one specific moment you actually observed and why you chose this problem.]
 
 ## What it does
 
-PhoticAPI lets an operator draw a box around a signal and name a short example. The studio shows the sampled crop, a similarity score and a reason for accepting or declining the match. A local rule can log an alert. A separate program can subscribe to observations and check their source, timestamp, region and evidence.
+Change the light on the synthetic bench supply to red. A crop turns red, the reader recognizes Warning and a rule records an alert. Blue is unfamiliar. Give it a label, record three seconds, switch away and come back. The new label follows the pixels. A separate listener in the browser receives an event with a timestamp, an identifier and the evidence behind the match.
 
-A browser-only tour uses a generated bench supply. Change the light, cover it, teach a new color and read the resulting event. The local studio adds camera input, private video replay, profile storage, calibrated numerical readers, an HTTP event stream and read-only tools. Camera frames stay in the browser. Sharing derived measurements is optional.
+Photic Studio runs locally. An operator can frame an indicator with an existing camera, replay a video, calibrate a seven-segment display or read a straight red pointer. Other programs can read shared observations through a local authenticated API. Each result describes something visible. The machine stays unmodified.
 
 ## How it was built
 
-The TypeScript pipeline uses Canvas to sample a selected region. It compares color, quadrant brightness and variation with labeled examples. A scene lock can correct modest translation and illumination changes. If a dim patch fails the initial comparison, a second check asks whether one brightness adjustment explains its color and structure. A competing taught label with a compatible color direction vetoes the adjustment.
+The Optical State Compiler starts with a region the operator selects. A small spatial signature represents its color, variation and brightness across four quadrants. The Photic Engine compares that signature with labeled examples, checks ambiguity and reports a reason when it abstains. Numeric readers use the geometry of the display. The browser keeps local profiles and bounded event history. An optional Node companion serves JSON, Server-Sent Events and a read-only Photic MCP bridge.
 
-The Node companion exposes selected observations over authenticated loopback endpoints and Server-Sent Events. IndexedDB retains profiles and bounded history. A log rule can fire directly on an observation. The separate participant interfaces for temporal features and confirmed transitions are still inactive in this release.
+[Participant · Explain your own timing representation, state policy and tests in your words. Link your actual commits.]
 
 ## Challenges
 
-A lower threshold can make a dim light easier to recognize while accepting more unfamiliar inputs. Of the original 79 misses, 75 amber examples lacked a clear lead over a competing label and four green ones were below threshold. Keeping the threshold fixed and fitting a constrained brightness change recovered those examples. Replaying those same cases was only a first check, so a second generator with different palettes and lighting was committed before revising the reader.
+A dim indicator can look far from its example. A previously unseen color can look surprisingly close. Raising sensitivity alone risks giving a confident name to the wrong light. Comparing the differences between color channels helps screen out incompatible hues, and a bounded brightness correction can recover a dim, uniform lamp. An ambiguous second label still blocks the correction.
 
 ## Accomplishments
 
-On 7,200 fresh synthetic crops, correct classifications rose from 6,582 to 6,817, or 91.42% to 94.68%. The revised reader recognized 896 of 1,200 dim examples, up from 661. It still missed 304. Both versions accepted 79 of 4,800 unknown examples. An aligned digit reader returned 705 exact strings and declined 15 of 720 generated cases.
+The team can demonstrate teaching, abstention, rule execution, browser delivery and a separate loopback consumer. In a frozen synthetic holdout, the earlier reader classified 8,973 of 9,600 crops correctly. The new reader classified 9,370 correctly, including 1,012 of 1,200 dim crops. False accepts fell from 199 to 42 among 6,000 unknowns. The remaining errors include 188 missed dim signals, 41 unfamiliar colors and one shadow. This measures generated pixels. Hardware performance remains unverified.
 
-In a separate synthetic stream run of roughly five and a half minutes, four local subscribers received the same 2,584 event IDs in order. The first subscriber measured 15 ms at the 95th percentile from event creation to receipt. That clock excludes camera acquisition, recognition and confirmation. The [engineering report](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/PHASE4.md) includes data, reproduction commands and limitations. Physical performance remains unmeasured.
+[Participant · Report independently checked hardware results with counts, conditions, reference method, exclusions and failures. Revise the validation status only after the work.]
 
-## What the engineering showed
+## What was learned
 
-The most informative result was the breakdown of errors. A high overall score obscured weaker performance on dim signals. Keeping unknowns, rejected known states and wrong labels separate showed exactly where the correction helped. An operator can inspect why a reading was withheld and decide whether to reposition the camera.
+The synthetic results expose a limit that overall accuracy hides. A system with 97.60% accuracy still missed nearly one in six dim signals. The useful question for a lab operator is which observations deserve manual review under their own lighting.
 
-Related products already use cameras to inspect meters and classify appearances. The design explored here combines operator-defined labels, local uncertainty evidence and a programmable event stream. The [prior-work comparison](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/RELATED_WORK.md) explains those overlaps.
+[Participant · Describe a personal design decision you changed after a real failure, what you tried and what happened.]
 
 ## What comes next
 
-A teaching lab could try PhoticAPI on existing equipment before replacing an instrument solely for logging. That idea needs operator feedback, independent trials, setup time, failure counts and a measurement of how often a person still has to check the reading. There are no verified savings or field results. The current tool is for observation only.
+The first proposed users are teaching labs with recurring, low-consequence checks on older instruments. The next question is whether time saved on transcription exceeds setup, recalibration and review. Accessibility applications would need co-design with users. Existing camera metering products and teachable classifiers are important precedents. The contribution here combines operator-defined visual meaning, inspectable uncertainty and a local event interface.
 
-## AI assistance and sponsor status
+## AI assistance and integrations
 
-I used OpenAI Codex extensively. It generated most of the application, including the studio, spatial readers, companion, synthetic fixtures, release tooling, tests and documentation. It also provided debugging, design guidance and pseudocode. The current release reserves temporal extraction, state confirmation and the physical evaluation design for my own work. The [AI assistance record](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/AI_USAGE.md) and [development history](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/HISTORY.md) explain the division of work and archived snapshot imports.
-
-Adaption is disabled pending eligibility confirmation. Optional offline planning and mock tests supplied no live sponsor results. No sponsor credits were used.
+OpenAI Codex generated most of the current implementation and assisted with the UI, optics, local service, synthetic fixtures, tests, artwork, evaluation, deployment and writing. [Participant · List the parts you personally designed, wrote and tested and any other tools used.] The complete assistance log is in [AI_USAGE.md](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/AI_USAGE.md). Adaption is disabled pending eligibility confirmation. Mocked integration checks used no sponsor credits and provide no sponsor results.
 
 ## Built with
 
-TypeScript, JavaScript, HTML, CSS, Canvas, MediaDevices, IndexedDB, Web Locks, Node.js, Server-Sent Events, SVG, MCP, Python for optional offline tooling, Blender for the synthetic instrument, FFmpeg, Playwright, axe-core and Biome.
+TypeScript, JavaScript, HTML, CSS, Canvas, MediaDevices, IndexedDB, Web Locks, Node.js, Server-Sent Events, SVG, MCP, Playwright, Python for offline tooling, Blender and FFmpeg.
 
-## Project links and filing notes
+## Filing notes · keep separate from the description
 
-- [GitHub source and history](https://github.com/HrishikeshLenin13/PhoticAPI) · [Setup](https://github.com/HrishikeshLenin13/PhoticAPI#try-it-in-under-a-minute) · [Captioned synthetic preview](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/judge-demo.mp4)
-- Use a real signed-out-accessible final video URL once filmed. The software preview alone omits required human work. Add a hosted demo only after approval and a successful live check. No public app URL exists at this checkpoint.
-- For the gallery, lead with the real device beside its result. Follow with a cropped, redacted event view, [desktop Judge Mode](judge.png), [mobile controls](judge-mobile.png) and [synthetic evidence](evidence.png). Label each source.
-- Before submission, keep direct AI attribution and add exactly what you personally wrote, the relevant commit links, tests and the measured outcomes of your own design. Check the [rules](https://launchhacks-v.devpost.com/rules), [rubric](RUBRIC.md) and [event listing](https://launchhacks-v.devpost.com/). No score or sponsor prize is claimed.
+- [Website](https://photicapi.vercel.app/) · [Direct demo](https://photicapi.vercel.app/#judge) · [Source and history](https://github.com/HrishikeshLenin13/PhoticAPI) · [Evidence](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/BENCHMARKS.md)
+- Use the [3:2 thumbnail](brand/devpost.png). Start the gallery with your real device and verified result. Add [Judge Mode](judge.png), [teaching](teaching.png), [event inspector](inspector.png) and [phone](judge-mobile.png).
+- [Participant · Supply the final signed-out video URL.] The [synthetic preview](judge-demo.mp4) is supplementary. Review the [checklist](HANDOFF.md) before filing personally.
