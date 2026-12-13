@@ -52,9 +52,9 @@ We froze [four separate holdout seeds](https://github.com/HrishikeshLenin13/Phot
 
 **188 dim lamps were missed.** The reader accepted 41 unfamiliar colors and one partial shadow. On the separate, previously used 7,200-crop set, accuracy went from 94.68% to 98.71% and false accepts fell from 79 to six. These are simulator results. Physical-device accuracy remains unknown.
 
-A loaded 330-second run delivered the same 2,584 event IDs to four local subscribers, but first-reader delay reached **15,083 ms p95**. A shorter repeat measured **12 ms median and 229 ms p95**. These numbers cover event creation to local receipt only. Check timestamps before acting. Never rely on the prototype for safety, medical, security or emergency decisions.
+A loaded 330-second run delivered the same 2,584 event IDs to four local subscribers, but first-reader delay reached **15,083 ms p95**. Two shorter repeats measured 12 ms median and 229 ms p95 under load, then **7 ms median and 12 ms p95** with lower host load. These numbers cover event creation to local receipt only. Check timestamps before acting. Never rely on the prototype for safety, medical, security or emergency decisions.
 
-[Holdout matrix](docs/PHOTIC-LIGHT.json) · [Replay](docs/PHOTIC-REPLAY.json) · [Controlled optics](docs/PHOTIC-CONTROLLED.json) · [Loaded stream](docs/PHOTIC-STREAM.json) · [Repeat](docs/PHOTIC-REPEAT.json)
+[Holdout matrix](docs/PHOTIC-LIGHT.json) · [Replay](docs/PHOTIC-REPLAY.json) · [Controlled optics](docs/PHOTIC-CONTROLLED.json) · [Loaded stream](docs/PHOTIC-STREAM.json) · [Repeat](docs/PHOTIC-REPEAT.json) · [Lower load](docs/PHOTIC-LOWLOAD.json)
 
 ## Run Photic Studio
 

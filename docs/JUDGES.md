@@ -30,7 +30,7 @@ Start at [Judge Mode](https://photicapi.vercel.app/#judge), the [standalone brow
 
 **What actually determines the state?** The current code publishes observations. A rule can act on a repeated observation. A separate participant function must confirm changes. A graph demo never counts as that function. Replace this answer only after personally implementing, testing and explaining the decision policy.
 
-**How fast does it detect a change?** Physical detection latency is unknown. The [loaded synthetic test](PHOTIC-STREAM.json) measured 29 ms median and 15,083 ms p95 from browser event creation to first local subscriber receipt. A shorter [instrumented repeat](PHOTIC-REPEAT.json) measured 12 ms and 229 ms, respectively. A consumer must check freshness. These timings exclude sensing and confirmation.
+**How fast does it detect a change?** Physical detection latency is unknown. The [loaded synthetic test](PHOTIC-STREAM.json) measured 29 ms median and 15,083 ms p95 from browser event creation to first local subscriber receipt. A shorter [instrumented repeat](PHOTIC-REPEAT.json) measured 12 ms and 229 ms, respectively. With [lower host load](PHOTIC-LOWLOAD.json), the same code measured 7 ms median and 12 ms p95. A consumer must check freshness. These timings exclude sensing and confirmation.
 
 **Where did it fail?** The [9,600-crop holdout](PHOTIC-LIGHT.json) still has 188 missed dim lamps and 42 false accepts. Of these, 41 are nearby hues and one is a partial shadow. That is a reason to verify the actual setup before automating any action.
 

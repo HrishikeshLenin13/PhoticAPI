@@ -1,6 +1,6 @@
 # Evidence ledger
 
-## PhoticAPI · December 12, 2026
+## PhoticAPI · December 12–13, 2026
 
 [Current held-out comparison](#frozen-candidate-3f2b003-vs-d7d2c10) · [Generation protocol](#photicapi-evaluation-protocol) · [Raw holdout](PHOTIC-LIGHT.json) · [Raw replay](PHOTIC-REPLAY.json)
 
@@ -15,8 +15,11 @@ With the companion on loopback, a visible 800×480 fixture and eight overlapping
 | [Phase 4 reference](SOAK_PHASE4_REPEAT.json) | 330.877 | 2,584 | 6 ms | 14 ms | 61 ms | see trace |
 | [PhoticAPI under heavy host load](PHOTIC-STREAM.json) | 330.926 | 2,584 | 29 ms | 15,083 ms | 23,622 ms | 19.50 |
 | [Instrumented repeat](PHOTIC-REPEAT.json) | 121.466 | 952 | 12 ms | 229 ms | 2,172 ms | 19.71 |
+| [Lower host load, Dec 13](PHOTIC-LOWLOAD.json) | 120.896 | 944 | 7 ms | 12 ms | 16 ms | 20.01 |
 
-The long run retained the latest 2,000 events on the server and after a browser reload. Multi-second delays occurred while the host was heavily loaded. The repeat started the ordered publish before rendering the log and added diagnostics. The one-minute host load was 234 at the start and 173 at the end. The receiving process’s 20 ms timer hit a 715 ms maximum. Each reader still received 14 events more than a second late. The workload duration and system load differed. **There is no isolated speedup claim.** Check timestamps and discard stale observations for time-sensitive applications. Never treat this as a safety mechanism.
+The long run retained the latest 2,000 events on the server and after a browser reload. Multi-second delays occurred while the host was heavily loaded. The repeat started the ordered publish before rendering the log and added diagnostics. The one-minute host load was 234 at the start and 173 at the end. The receiving process’s 20 ms timer hit a 715 ms maximum. Each reader still received 14 events more than a second late.
+
+On December 13 the same instrumented code ran for another two minutes. The one-minute host load went from 4.06 to 4.22. The four readers received the same 944 unique IDs in order, with p95 delays of 12, 13, 13 and 14 ms. The largest delay across all readers was 18 ms. The server and reloaded browser retained 944 observations. The different loads and durations prevent attributing the improvement to a code change. Check timestamps and discard stale observations for time-sensitive applications. Never treat this as a safety mechanism.
 
 Memory snapshots in the reports include Chrome JS heap, DOM and listeners and server RSS before forced collection. They do not bound total media memory or exclude a leak. The browser caps trace windows at 140 samples and plots at 240 values, and each region stores up to 50 examples. Event history retains 2,000 per profile. The publisher bounds its queue, fails closed on backlog and filters metadata. Work runs in the foreground. Camera loss, replay seeking, background suspension and other work on the machine can interrupt capture. Physical mobile performance and prolonged unattended operation are unverified.
 
