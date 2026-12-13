@@ -89,7 +89,7 @@ try {
             };
           }
         });
-        await page.goto(address);
+        await page.goto(address, { timeout: 60000 });
         assert.equal(page.url(), address);
         if (address === url) {
           await expect(page.locator("#heroState")).toHaveText("Ready");

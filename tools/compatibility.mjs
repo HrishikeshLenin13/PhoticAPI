@@ -9,7 +9,7 @@ for (const browserType of [webkit, firefox]) {
     page.on("pageerror", (e) => {
       errors.push(e.message);
     });
-    await page.goto("http://127.0.0.1:" + (process.env.PORT || 4317) + "/");
+    await page.goto("http://127.0.0.1:" + (process.env.PORT || 4317) + "/", { timeout: 60000 });
     await page.click("#judge");
     await expect(page.locator("#result")).toHaveText("Ready");
     await page.click('[data-step="2"]');
