@@ -101,3 +101,7 @@ Choose the questions, definitions, recording groups, trial counts, reference clo
 | npm audit | Zero reported vulnerabilities with optional packages omitted | Dependency advisory check only. This does not certify the application |
 
 Screenshots and the captioned clip are representative local runs. The browser regression suite checks narrow and desktop layouts from 320 to 1440 pixels, including eight walkthrough widths. No real mobile device, physical camera, operating-system alert delivery, screen-reader user study, external webhook endpoint, third-party agent application or hosted model was tested.
+
+### PhoticAPI evaluation protocol
+
+The extended generator in `tools/light.mjs` fixes disjoint development and holdout seeds before recognition changes. Run `node tools/light.mjs /path/to/built-phase4 /tmp/report.json develop` for exploration. Reserve `holdout` for the frozen candidate. Use `replay` for the former 7,200 crops. Both readers receive identical pixels at threshold 0.85. Each new device has four colors and two training exposures per label. The extended sets vary crop geometry, lower dim exposures, change the hue offsets and add a lateral obstruction and ambient color wash. Development has 4,800 trials and the holdout has 9,600. The latter includes 3,600 known and 6,000 negative examples. Null is a class in macro F1. These correlated procedural trials measure this generator only. There is no temporal, human or physical evaluation in these scores.

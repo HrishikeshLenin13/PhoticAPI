@@ -6,11 +6,20 @@ import { pathToFileURL } from "node:url";
 import { metrics } from "./score.mjs";
 const baseline = process.argv[2];
 if (!baseline || resolve(baseline) === process.cwd())
-  throw Error("Supply a separately built Phase 3 directory");
+  throw Error("Supply a separately built baseline directory");
 const readers = await Promise.all(
   [baseline, "."].map((root) => import(pathToFileURL(resolve(root, "dist/src/optics.js")))),
 );
-const seeds = [540823, 191107, 220665, 937741];
+const split = process.argv[4] ?? "legacy";
+const sets = {
+  legacy: [540823, 191107, 220665, 937741],
+  replay: [540823, 191107, 220665, 937741],
+  develop: [1490971, 7311023],
+  holdout: [7031547, 2710493, 6317309, 5512039],
+};
+if (!Object.hasOwn(sets, split)) throw Error("Unknown light split");
+const seeds = sets[split];
+const extended = split === "develop" || split === "holdout";
 const cases = [[], []];
 const palette = ["A", "B", "C", "D"];
 for (const seed of seeds) {
@@ -29,8 +38,8 @@ for (const seed of seeds) {
       return peak * (1 - contrast * Math.max(0, Math.min(k, 4 - k, 1)));
     });
   function lamp(rgb, gain, ambient, cover = 0) {
-    const width = 21,
-      height = 23,
+    const width = extended ? 18 + Math.floor(random() * 11) : 21,
+      height = extended ? 16 + Math.floor(random() * 9) : 23,
       data = new Uint8ClampedArray(width * height * 4);
     const balance = [1 + vary(0.035), 1 + vary(0.035), 1 + vary(0.035)];
     const tilt = vary(0.1),
@@ -41,10 +50,9 @@ for (const seed of seeds) {
           b = y / (height - 1) - 0.5;
         const exposure = gain * (1 - 0.32 * (a * a + b * b) + tilt * b);
         for (let k = 0; k < 3; k++)
-          data[i + k] =
-            y < height * cover
-              ? 6 + vary(3)
-              : rgb[k] * exposure * balance[k] + ambient + (vary(noise) + vary(noise)) * 0.65;
+          data[i + k] = (cover < 0 ? u < -width * cover : y < height * cover)
+            ? 6 + vary(3)
+            : rgb[k] * exposure * balance[k] + ambient + (vary(noise) + vary(noise)) * 0.65;
         data[i + 3] = 255;
       }
     return { width, height, data };
@@ -76,12 +84,26 @@ for (const seed of seeds) {
     for (let i = 0; i < 25; i++) {
       const k = i % 4,
         rgb = signals[k];
-      trial("dim", rgb, 0.45 + random() * 0.35, palette[k]);
+      trial("dim", rgb, (extended ? 0.42 : 0.45) + random() * 0.35, palette[k]);
       trial("ordinary", rgb, 0.85 + random() * 0.24, palette[k]);
-      trial("unseen hue", color(hues[k] + 45, 0.85, 221), 0.58 + random() * 0.42, null);
+      trial(
+        "unseen hue",
+        color(hues[k] + (extended ? 40 + vary(10) : 45), 0.85, 221),
+        0.58 + random() * 0.42,
+        null,
+      );
       trial("partial shadow", rgb, 0.65 + random() * 0.4, null, 0.3 + random() * 0.45);
       trial("unlit", color(hues[k], 0.75, 220), random() * 0.09, null);
       trial("near neutral", color(hues[k], 0.08, 170), 0.6 + random() * 0.4, null);
+      if (extended) {
+        trial("lateral cover", rgb, 0.76 + random() * 0.35, null, -0.28 - random() * 0.39);
+        trial(
+          "ambient wash",
+          rgb.map((c) => c + 22 + vary(9)),
+          0.74 + random() * 0.23,
+          palette[k],
+        );
+      }
     }
   }
 }
@@ -109,10 +131,11 @@ const report = {
   seeds,
   threshold: 0.85,
   scope:
-    "48 randomized four-color palettes, two references per label. Independent spatial crops, no physical camera or timing claims.",
-  phase3: summary(cases[0]),
-  phase4: summary(cases[1]),
+    "Randomized four-color palettes, two references per label. Independent spatial crops, no physical camera or timing claims.",
+  split,
+  [split === "legacy" ? "phase3" : "phase4"]: summary(cases[0]),
+  [split === "legacy" ? "phase4" : "photic"]: summary(cases[1]),
 };
-for (const result of [report.phase3, report.phase4])
+for (const result of [report.phase3 ?? report.phase4, report.photic ?? report.phase4])
   console.log(result.groups, result.classification.accuracy, result.classification.macroF1);
 if (process.argv[3]) await writeFile(process.argv[3], JSON.stringify(report, null, 2) + "\n");
