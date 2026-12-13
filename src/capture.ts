@@ -3,10 +3,11 @@ import type { Region } from "./types.js";
 export const instrument = new Image();
 instrument.src = "/instrument.png";
 export const colors = ["#42ffac", "#ff562b", "#3aa2ff", "#141b20"];
-export function synthetic(c: HTMLCanvasElement, index: number, t = 0) {
+export function synthetic(c: HTMLCanvasElement, index: number, t = 0, transparent = false) {
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = "#10191f";
-  ctx.fillRect(0, 0, c.width, c.height);
+  if (transparent) ctx.clearRect(0, 0, c.width, c.height);
+  else ctx.fillRect(0, 0, c.width, c.height);
   if (index === 4) {
     ctx.fillStyle = "#020907";
     ctx.fillRect(160, 160, 480, 160);

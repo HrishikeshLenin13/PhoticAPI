@@ -1,0 +1,526 @@
+:root {
+  --bg: #090d16;
+  --card: #101725;
+  --soft: #172033;
+  --line: #29344a;
+  --text: #f4f7ff;
+  --muted: #adb9cd;
+  --mint: #68dfff;
+  --action: #4c58e4;
+  --valid: #62ecc0;
+  --warn: #ffc573;
+  --error: #ff8a96;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --s: 8px;
+  --gap: 16px;
+  --r: 12px;
+  --edge: 1px solid var(--line);
+  --shade: 0 18px 48px #03081252;
+  --speed: 150ms;
+}
+body {
+  background: var(--bg);
+}
+header {
+  background: #090d16ed;
+}
+header .bar {
+  height: 74px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.042em;
+}
+.brand img {
+  width: 39px;
+}
+code,
+pre,
+.signature,
+.instrumentHead,
+.eventStrip small {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+button,
+.btn,
+input,
+select {
+  background: #162032;
+  border-color: #33415a;
+  transition:
+    background var(--speed),
+    border-color var(--speed);
+}
+.btn.light {
+  background: #161f32;
+  color: var(--text);
+}
+.btn.light:hover {
+  background: #263451;
+}
+button.primary,
+.btn.primary {
+  background: var(--action);
+  color: #fff;
+  border-color: #8890ff66;
+  box-shadow: inset 0 1px #ffffff17;
+}
+button.primary:hover,
+.btn.primary:hover {
+  background: #5a61e5 !important;
+  color: white;
+}
+.card {
+  background: var(--card);
+  border: var(--edge);
+}
+#home .hero {
+  grid-template-columns: 46% 51%;
+  gap: 3%;
+  padding-block: clamp(56px, 6vw, 95px);
+}
+.signature,
+.instrumentHead,
+.eventStrip small {
+  font-size: 12px;
+  font-weight: 540;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.signature span {
+  width: 34px;
+  height: 2px;
+  background: var(--mint);
+}
+#home h1 {
+  font-size: clamp(48px, 6.25vw, 86px);
+  font-weight: 630;
+  line-height: 1.01;
+  letter-spacing: -0.048em;
+  margin-block: 24px;
+}
+#home h1 em {
+  color: #8994ff;
+}
+.pitch p {
+  max-width: 480px;
+  color: #b4c0d4;
+  font-size: clamp(16px, 1.27vw, 19px);
+}
+.pitch .actions,
+#studioSetup .actions {
+  flex-wrap: wrap;
+}
+.pitch .big {
+  font-size: 15px;
+  padding: 15px 19px;
+  gap: 10px;
+}
+.pitch .big:not(.primary) {
+  background: #141c2c;
+}
+.optic {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.optic:before {
+  content: "";
+  position: absolute;
+  inset: -23% -32%;
+  z-index: -1;
+  mask-image: radial-gradient(ellipse, black 18%, transparent 68%);
+  background:
+    linear-gradient(90deg, #8bacff18 1px, transparent 1px) center / 44px 44px,
+    linear-gradient(#8bacff18 1px, transparent 1px) center / 44px 44px,
+    radial-gradient(ellipse at 45% 49%, #1f4973 0%, #1a2954 34%, transparent 70%);
+}
+.instrumentHead {
+  display: flex;
+  justify-content: space-between;
+  color: #bac6dc;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  align-items: center;
+}
+.instrumentHead span:first-child {
+  color: var(--mint);
+}
+.instrumentHead span:first-child:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  margin-right: 8px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.plate {
+  position: relative;
+  margin: 0 -4%;
+}
+#heroFeed {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 24px #0009);
+}
+.cropLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--mint);
+  filter: drop-shadow(0 0 3px #123253);
+}
+.eventStrip {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  background: #0f1728f5;
+  border: 1px solid #38516f;
+  border-radius: var(--r);
+  box-shadow: var(--shade);
+  padding: 16px 20px;
+  position: relative;
+}
+.eventStrip small {
+  color: var(--muted);
+  font-size: 11px;
+  display: block;
+  letter-spacing: 0.035em;
+}
+#heroCrop {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c7ecff40;
+  border-radius: 6px;
+}
+#heroRgb {
+  font-size: 14px;
+  color: var(--text);
+}
+#heroState {
+  font-size: 18px;
+  color: var(--valid);
+  font-weight: 600;
+}
+#heroState.uncertain {
+  color: var(--warn);
+}
+.eventStrip i {
+  color: var(--mint);
+  margin-inline: 3%;
+}
+#inspect {
+  margin-left: auto;
+  color: #c4ceff;
+  font: 13px var(--mono);
+}
+#heroJson {
+  max-height: 260px;
+  overflow: auto;
+}
+.switches {
+  margin-top: 15px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.switches button {
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: #0e1625;
+}
+.switches button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #132e41;
+  border-color: var(--mint);
+}
+#home .under {
+  background: #0e1522;
+  border-block: var(--edge);
+}
+#home .block {
+  padding-block: 64px;
+}
+#home .block h2 {
+  font-size: clamp(27px, 3vw, 40px);
+  letter-spacing: -0.045em;
+}
+#home .lead,
+#studioSetup p {
+  max-width: 740px;
+  font-size: 17px;
+  margin: 16px 0 28px;
+}
+#home .steps.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+#home .steps.two article {
+  min-width: 0;
+  padding: 0;
+}
+#home .steps.two p {
+  min-height: 4.6em;
+}
+#home pre {
+  overflow: auto;
+  word-break: normal;
+  white-space: pre;
+}
+.proofBand {
+  border-bottom: var(--edge);
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.proofBand strong {
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+}
+.proofBand a {
+  display: inline-block;
+  color: var(--mint);
+  margin-top: 16px;
+}
+#developers h2,
+.proofBand h2 {
+  margin: 16px 0;
+}
+#tour {
+  grid-template-columns: repeat(4, 1fr);
+}
+#tour button:hover,
+#tour button[aria-current],
+button#advanced[aria-current] {
+  border-color: #8d9bff;
+  background: #1a2340;
+  color: #c0caff;
+}
+.judgeTitle .actions {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.judgeTitle button {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+#receipt {
+  font: 12px / 1.6 var(--mono);
+  overflow-wrap: anywhere;
+  color: var(--mint);
+}
+#jMetrics strong {
+  font-size: clamp(18px, 1.7vw, 25px);
+}
+#jMetrics div {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .pitch .big {
+    font-size: 14px;
+    padding: 12px;
+    gap: 6px;
+  }
+  .eventStrip {
+    padding: 13px;
+    gap: 10px;
+  }
+  .eventStrip i {
+    margin: 0;
+  }
+  .switches button {
+    padding-inline: 12px;
+  }
+  header nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 820px) {
+  #home .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block: 42px;
+  }
+  .optic {
+    width: min(100%, 570px);
+    margin: auto;
+  }
+  .pitch .signature {
+    justify-content: center;
+  }
+  #home h1 {
+    font-size: clamp(46px, 9.5vw, 70px);
+    max-width: 9em;
+    margin-block: 18px;
+  }
+  .proofBand {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .proofBand div:first-child {
+    grid-column: 1 / -1;
+  }
+  #home .steps.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #home .steps.two p {
+    min-height: 0;
+  }
+  .judgeTitle .actions {
+    gap: 5px;
+  }
+  .judgeTitle button,
+  .judgeTitle .btn {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 610px) {
+  header .bar {
+    height: 62px;
+  }
+  #home .hero {
+    gap: 24px;
+    padding-top: 26px;
+  }
+  #home h1 {
+    font-size: clamp(40px, 12.2vw, 65px);
+  }
+  .pitch .actions {
+    gap: 9px;
+    margin-block: 20px 12px;
+  }
+  .pitch .big {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+  .pitch p {
+    font-size: 15px;
+  }
+  .signature {
+    font-size: 11px;
+  }
+  .instrumentHead {
+    font-size: 10px;
+  }
+  #home .block {
+    padding-block: 40px;
+  }
+  .eventStrip {
+    padding: 10px;
+    gap: 9px;
+  }
+  .eventStrip i {
+    display: none;
+  }
+  .eventStrip small {
+    font-size: 9px;
+  }
+  #heroRgb {
+    font-size: 12px;
+  }
+  #heroState {
+    font-size: 15px;
+  }
+  #heroCrop {
+    width: 26px;
+    height: 26px;
+  }
+  #inspect {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .switches button {
+    font-size: 12px;
+    padding-inline: 11px;
+  }
+  .judgeTitle {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .judgeTitle strong {
+    font-size: 16px;
+  }
+  .judgeTitle .actions {
+    justify-content: flex-start;
+  }
+  #jMetrics strong {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 380px) {
+  .pitch .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  header .brand img {
+    width: 30px;
+  }
+  .bar .btn {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .switches button {
+    padding-inline: 8px;
+  }
+  .eventStrip {
+    gap: 6px;
+  }
+  #heroCrop {
+    width: 18px;
+    height: 18px;
+  }
+  .proofBand strong {
+    font-size: 33px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    scroll-behavior: auto !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 610px) {
+  .pitch .signature {
+    font-size: 10px;
+  }
+  #home h1 {
+    margin-block: 14px;
+  }
+  .pitch .actions {
+    margin-block: 17px 9px;
+  }
+  .switches {
+    margin-top: 10px;
+  }
+  .plate {
+    margin-inline: 0;
+  }
+  .switches button {
+    min-height: 44px;
+  }
+}

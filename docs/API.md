@@ -93,3 +93,16 @@ The private browser-only POST /sync path checks host, origin, content type, size
 - A judge feed key permits only its own events read. It grants no access to other profiles, discovery, streams, or webhook dispatch. Ordinary API clients use the bearer token as before. The public loopback GET /evidence contains saved synthetic Phase 2–4 reports including the separate light test. No personal results are served there.
 - Browser writes carry a fresh X-StateLens-Feed value and run in order. The studio splits bursts into batches of at most 48, stops on a failed request or 16 waiting batches, and keeps monitoring locally. The server bounds JSON to 128,000 bytes and 120 events, verifies the current source, matches region IDs and names, and deduplicates within the retained event window. A repeat ID inside one batch is rejected. Webhook batches additionally need X-StateLens-Dispatch. Retired feed keys are blocked for 90 seconds, with a cap of 1,024 entries.
 - Use an ISO timestamp with timezone for since, an integer for limit and one value per accepted parameter. Invalid filter values return 400. Missing read credentials return 401. Mismatched writer or delivery keys return 403. A slow subscriber can be disconnected. Reconnect and reconcile by event ID using the available history. Polling, SSE and webhook receipts have different meanings.
+
+## PhoticAPI in a public browser tab
+
+The public and standalone builds provide a read-only snapshot in Judge Mode. Run `window.photicAPI.events(1)` there. Older clients may still use `window.stateLens`. Each read clones up to 100 recent synthetic events. The subscriber below receives new observations and rule events in the same tab. The example removes its listener after the first receipt.
+
+```js
+const stop = window.photicAPI.subscribe(event => {
+  console.log(event.id, event.match, event.evidence)
+  stop()
+})
+```
+
+The public site has no outbound fetch, local database, camera, server, webhook dispatch or MCP bridge. The local companion instead requires explicit sharing. Existing X-StateLens headers, STATELENS environment variables and on-disk identifiers are stable protocol names.

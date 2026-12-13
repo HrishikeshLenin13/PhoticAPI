@@ -4,8 +4,8 @@ import type { Device, Region } from "./types.js";
 import { display, drawGraph } from "./views.js";
 const tour = [
   [
-    "What if your instrument has no API?",
-    "Select Red to turn a light into a logged warning. Try Covered to see when the reader says Unknown.",
+    "Watch a light become an event",
+    "Select Red to log a warning. Cover the light to get Unknown. The outline marks the pixels the reader sees.",
     "Teach a color",
   ],
   [
@@ -23,10 +23,10 @@ const tour = [
   [
     "Read the instrument scale",
     "Watch the last digit change. Select Dial and move the angle to compare the needle with the reading.",
-    "See evidence",
+    "Advanced evidence",
   ],
   [
-    "What the prototype can prove",
+    "Inside the Optical State Compiler",
     "Compare the new light test with the original set. Run a fresh optical check in this browser. The graph uses separate sample events.",
     "Back to start",
   ],

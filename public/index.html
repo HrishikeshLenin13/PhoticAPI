@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>PhoticAPI · Optical monitoring studio</title>
+    <title>PhoticAPI · Give the physical world an API</title>
     <meta
       name="description"
       content="Give the physical world an API. Teach PhoticAPI to read visible machine signals and inspect the resulting events in your browser."
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/judge.css">
     <link rel="stylesheet" href="/workbench.css">
+    <link rel="stylesheet" href="/photic.css">
     <script type="module" src="/src/app.js"></script>
   </head>
   <body>
@@ -25,7 +26,7 @@
           ><a href="#calculator">Calculator</a><a href="#developers">Developers</a>
         </nav>
         <div class="actions" id="topActions">
-          <a class="btn light" href="#devices">Launch app <i data-icon="diagonal"></i></a>
+          <a class="btn light studioLink" href="#devices">Photic Studio <i data-icon="diagonal"></i></a>
         </div>
       </div>
     </header>
@@ -33,68 +34,73 @@
     <main id="home">
       <section class="hero wrap">
         <div class="pitch">
-          <div class="eyebrow"><span class="dot"></span>Optical device monitoring</div>
-          <h1>Give the <br>physical world<br>an <em>API.</em></h1>
+          <div class="signature"><span></span>Observe. Decode. Connect.</div>
+          <h1>Give the <br>physical world <br>an <em>API.</em></h1>
           <p>
-            Teach a camera to read lights, displays, and switches. Stream what it sees as software
-            events, without wiring or firmware changes.
+            PhoticAPI turns observable signals from ordinary machines into structured software events
+            using cameras, intelligent recognition, and teach-by-demonstration.
           </p>
           <div class="actions">
-            <a class="btn primary big" id="judge" href="#judge">Judge Mode <i data-icon="arrow"></i></a
-            ><button class="big" id="demo"><i data-icon="play"></i>Try demo</button>
+            <a class="btn primary big" id="judge" href="#judge"
+              >Experience the demo <i data-icon="arrow"></i></a
+            >
+            <a class="btn big studioLink" href="#devices">Open Photic Studio</a>
           </div>
-          <div class="note">
-            <i data-icon="lock"></i> Local processing <span>·</span> No sign-up required
-          </div>
+          <div class="note"><i data-icon="lock"></i> Browser demo · No camera or account needed</div>
         </div>
-        <div class="visual">
-          <div class="grid"></div>
-          <img
-            src="/instrument.png"
-            alt="Synthetic laboratory power supply with illuminated voltage display"
-            class="machine"
-          >
-          <div class="scan"><span>DISPLAY_01</span><b></b><b></b><b></b><b></b></div>
-          <svg class="leader" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              d="M43 56H54L64 66V75"
-              fill="none"
-              stroke="currentColor"
-              stroke-width=".23"
-              stroke-dasharray=".65 .5"
-            />
-            <circle cx="43" cy="56" r=".8" fill="currentColor" />
-          </svg>
-          <div class="payload">
-            <div class="between">
-              <strong><i data-icon="pulse"></i> Signal preview</strong><small>Synthetic</small>
-            </div>
-            <div class="readout">
-              <span>12.48 <em>V</em></span
-              ><svg viewBox="0 0 128 32" aria-label="Illustrative waveform">
-                <path
-                  d="M0 18H11L15 15 19 19H27L31 16 34 18H42L46 13 50 24 55 3 60 29 64 14 68 18H77L80 16 83 19 87 18H100L104 14 108 20 111 18H128"
-                  stroke="currentColor"
-                  fill="none"
-                  stroke-width="1.5"
-                />
-              </svg>
-            </div>
-            <code><em>signal.observed</em> <span>·</span> DC supply</code>
+        <div class="optic">
+          <div class="instrumentHead"><span>Synthetic input</span><span>Bench supply / 01</span></div>
+          <div class="plate">
+            <canvas
+              id="heroFeed"
+              width="800"
+              height="480"
+              role="img"
+              aria-label="Synthetic laboratory supply with a selectable indicator"
+            ></canvas>
+            <svg viewBox="0 0 800 480" aria-hidden="true" class="cropLine">
+              <path d="M322 323v-12h12m18 0h12v12m0 18v12h-12m-18 0h-12v-12" stroke-width="3" />
+              <path d="M343 353v32l-64 64H108v31" stroke-dasharray="5 5" stroke-width="2" />
+            </svg>
           </div>
+          <div class="eventStrip">
+            <canvas
+              id="heroCrop"
+              aria-label="Sampled indicator pixels"
+              role="img"
+              width="32"
+              height="32"
+            ></canvas>
+            <div class="sampleBox"><small>Crop · RGB</small><code id="heroRgb"></code></div>
+            <i data-icon="arrow"></i>
+            <div aria-live="polite">
+              <small id="heroType">Photic Engine</small><strong id="heroState">Sampling…</strong>
+            </div>
+            <button id="inspect" aria-controls="heroJson" aria-expanded="false">JSON</button>
+          </div>
+          <div class="switches" id="switches" role="group" aria-label="Change the synthetic light">
+            <button data-lamp="0">Green</button><button data-lamp="1">Red</button
+            ><button data-lamp="2">Blue</button><button data-lamp="3">Covered</button>
+          </div>
+          <pre id="heroJson" hidden tabindex="0" aria-label="Current synthetic observation"></pre>
         </div>
       </section>
       <div class="under">
         <section id="workflow" class="wrap block">
           <div class="sectiontitle">
-            <h2>How it works</h2>
-            <span>From camera feed to event stream</span>
+            <h2>The Optical State Compiler</h2>
+            <span>Photic Engine · Local processing</span>
           </div>
+          <p class="lead">
+            A machine can signal that a job is done even when it has no network connection. Teach
+            PhoticAPI what to look for and let a program read the result. The operator chooses the pixels
+            and the meaning.
+          </p>
           <div class="steps">
             <article>
               <i data-icon="camera"></i>
               <h3>Connect a camera</h3>
-              <p>Use your webcam or replay a video from your device.</p>
+              <p>In Photic Studio, use a webcam or replay a local video.</p>
             </article>
             <article>
               <i data-icon="focus"></i>
@@ -104,16 +110,43 @@
             <article>
               <i data-icon="layers"></i>
               <h3>Teach a state</h3>
-              <p>Record labeled examples of each appearance.</p>
+              <p>
+                Compare color and spatial brightness with labeled examples. Ambiguous matches return
+                Unknown.
+              </p>
             </article>
             <article>
               <i data-icon="code"></i>
               <h3>Stream events</h3>
-              <p>Monitor matches, trigger alerts, or subscribe locally.</p>
+              <p>
+                Inspect the score, evidence and time. Trigger local rules or subscribe to the stream.
+              </p>
             </article>
           </div>
         </section>
       </div>
+      <section class="wrap block proofBand" aria-label="Synthetic evaluation">
+        <div>
+          <div class="signature"><span></span>Synthetic holdout</div>
+          <h2>When to say Unknown</h2>
+          <p>
+            Try blue on the supply above. The engine only knows green and red until you teach it more in
+            Judge Mode. The separate holdout still missed 188 dim signals and accepted 42 unfamiliar
+            inputs. Physical validation is pending.
+          </p>
+          <a href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/BENCHMARKS.md"
+            >Explore the method and errors ↗</a
+          >
+        </div>
+        <div>
+          <strong>97.60%</strong>
+          <p>9,370 / 9,600 synthetic crops correct</p>
+        </div>
+        <div>
+          <strong>99.30%</strong>
+          <p>5,958 / 6,000 unknowns rejected</p>
+        </div>
+      </section>
       <section id="uses" class="wrap block">
         <h2>Use cases</h2>
         <div class="steps three">
@@ -199,13 +232,54 @@
         </div>
       </section>
       <section id="developers" class="wrap block">
-        <h2>For developers</h2>
+        <div class="signature"><span></span> Developer access</div>
+        <h2>One event, two ways to read it.</h2>
+        <div class="steps two">
+          <article>
+            <h3>In the browser</h3>
+            <p>
+              Start the synthetic tour. During Judge Mode, the public build keeps a short history in this
+              tab. Any label you teach disappears on reset.
+            </p>
+            <pre tabindex="0">window.photicAPI.events(1)</pre>
+            <a href="#judge" class="btn">Enter Judge Mode <i data-icon="arrow"></i></a>
+          </article>
+          <article>
+            <h3>In Photic Studio</h3>
+            <p>
+              Use your camera or a local video. Enable sharing to read events via REST, a continuous
+              stream or Photic MCP. Frames stay in the browser.
+            </p>
+            <pre
+              tabindex="0"
+            >curl -N -H "Authorization: Bearer $STATELENS_TOKEN" http://127.0.0.1:4317/stream</pre>
+            <a class="btn" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/API.md"
+              >API reference <i data-icon="diagonal"></i></a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="studioSetup" class="wrap block">
+        <h2>Run Photic Studio locally</h2>
         <p>
-          Enable local sharing in the studio to receive structured observations over HTTP and server-sent
-          events. Frames stay in your browser.
+          Use Node.js 24 or newer on your computer. Run these commands in a terminal, then open 127.0.0.1
+          on port 4317. Camera access, profiles and external integrations are local features.
         </p>
-        <pre tabindex="0">curl -N -H "Authorization: Bearer $TOKEN" http://127.0.0.1:4317/stream</pre>
-        <a class="btn" href="#devices">Open workspace <i data-icon="arrow"></i></a>
+        <pre tabindex="0">git clone https://github.com/HrishikeshLenin13/PhoticAPI.git
+cd PhoticAPI
+npm ci
+npm start</pre>
+        <div class="actions">
+          <a class="btn" href="https://github.com/HrishikeshLenin13/PhoticAPI"
+            >Source on GitHub <i data-icon="diagonal"></i></a
+          >
+          <a
+            class="btn"
+            href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/ARCHITECTURE.md"
+            >Architecture</a
+          >
+          <button id="demo"><i data-icon="play"></i>Try a local fixture</button>
+        </div>
       </section>
     </main>
     <main id="devices" class="wrap block" hidden>
@@ -236,14 +310,16 @@
       <div id="judging" hidden>
         <div class="between judgeTitle">
           <div><strong>Judge Mode</strong><span>Synthetic · 45-second tour</span></div>
-          <a href="#devices" class="btn">Exit to studio <i data-icon="diagonal"></i></a>
+          <div class="actions">
+            <button id="advanced" data-step="4">Advanced</button><button id="jReset">Reset</button
+            ><a href="#devices" class="btn">Exit to studio <i data-icon="diagonal"></i></a>
+          </div>
         </div>
         <nav id="tour" aria-label="Judge walkthrough">
           <button data-step="0"><span>01</span>Observe</button>
           <button data-step="1"><span>02</span>Teach</button>
           <button data-step="2"><span>03</span>Connect</button>
           <button data-step="3"><span>04</span>Measure</button>
-          <button data-step="4"><span>05</span>Evidence</button>
         </nav>
         <div class="brief">
           <div aria-live="polite">
@@ -536,6 +612,7 @@
             <div id="jLocal">
               <button id="jRead" class="primary">Share &amp; read local API</button>
               <button id="jStop" hidden>Stop sharing</button>
+              <p id="receipt" hidden></p>
               <p id="jStatus" role="status"></p>
               <pre id="jResponse" hidden tabindex="0" aria-label="Local API response"></pre>
             </div>
@@ -862,9 +939,9 @@
           </div>
           <div id="jMetrics" role="status"></div>
           <p>
-            The fresh set uses 48 randomized palettes. The reader missed 304 dim signals and accepted 79
-            unfamiliar crops. The original set was reused during development. All measurements here are
-            synthetic. Similarity is a distance score.
+            The frozen holdout uses 48 new four-color palettes. Of 42 false accepts, 41 were unfamiliar
+            colors and one was a shadow. The earlier crops were reused. These tests are synthetic.
+            Similarity measures distance, not probability.
           </p>
           <h3>Limits of this build</h3>
           <p>

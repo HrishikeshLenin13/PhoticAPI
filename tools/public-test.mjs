@@ -6,7 +6,9 @@ import { once } from "node:events";
 import assert from "node:assert/strict";
 const file = pathToFileURL("release/PhoticAPI-Judge.html");
 const content = await readFile("site/index.html", "utf8");
-assert.equal(content, await readFile(file, "utf8"));
+const offline = await readFile(file, "utf8");
+assert.ok(content.includes("data-website>") && !offline.includes("data-website>"));
+assert.equal(content.split("<script>").at(-1), offline.split("<script>").at(-1));
 const headers = Object.fromEntries(
   (await readFile("site/_headers", "utf8"))
     .trim()
@@ -75,6 +77,17 @@ try {
         });
         await page.goto(address);
         assert.equal(page.url(), address);
+        if (address === url) {
+          await expect(page.locator("#heroState")).toHaveText("Ready");
+          await page.click('[data-lamp="2"]');
+          await expect(page.locator("#heroState")).toHaveText("Unknown");
+          await page.click("#inspect");
+          assert.equal(JSON.parse(await page.locator("#heroJson").textContent()).match.label, null);
+          await page.click(".pitch .studioLink");
+          await expect(page.locator("#studioSetup")).toBeInViewport();
+          await page.click(".brand");
+          await page.click("#judge");
+        }
         await expect(page.locator("#result")).toHaveText("Ready");
         await page.click('[data-pattern="1"]');
         await expect(page.locator("#jAlert")).toContainText("Last alert");
@@ -89,6 +102,8 @@ try {
         const response = JSON.parse(await page.locator("#jResponse").textContent());
         assert.equal(response.source, "synthetic");
         assert.equal(response.match.label, "Warning");
+        await expect(page.locator("#receipt")).toContainText("Warning");
+        assert.equal(await page.evaluate(() => window.photicAPI === window.stateLens), true);
         assert.equal(
           await page.evaluate(() => {
             const api = window.stateLens;
@@ -120,7 +135,7 @@ try {
             7200,
           );
         }
-        await page.click(".judgeTitle a");
+        await page.click("#jReset");
         await expect(page.locator("#result")).toHaveText("Ready");
         await page.click('[data-step="1"]');
         await expect(page.locator("#result")).toHaveText("Unknown");

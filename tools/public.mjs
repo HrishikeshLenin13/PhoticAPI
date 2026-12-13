@@ -8,6 +8,7 @@ import { evidence } from "../dist/backend/evidence.js";
 
 const modules = [
   "app",
+  "landing",
   "environment",
   "anomaly",
   "automation",
@@ -27,7 +28,8 @@ const modules = [
 const asset = async (file, type) =>
   "data:" + type + ";base64," + (await readFile("public/" + file)).toString("base64");
 const logo = await asset("logo.svg", "image/svg+xml");
-const image = await asset("instrument.png", "image/png");
+const image = await asset("instrument.webp", "image/webp");
+const icon = await asset("favicon.svg", "image/svg+xml");
 const entries = [];
 for (const name of modules) {
   const source = await readFile("src/" + name + ".ts", "utf8");
@@ -80,7 +82,7 @@ const headers = `/*
   Cache-Control: no-cache
 `;
 const styles = await Promise.all(
-  ["style", "judge", "workbench"].map((name) => readFile("public/" + name + ".css", "utf8")),
+  ["style", "judge", "workbench", "photic"].map((name) => readFile("public/" + name + ".css", "utf8")),
 );
 const saved = JSON.stringify(await evidence()).replaceAll("<", "\\u003c");
 const html = (await readFile("public/index.html", "utf8"))
@@ -91,20 +93,20 @@ const html = (await readFile("public/index.html", "utf8"))
       policy +
       '">\n<meta name="referrer" content="no-referrer">',
   )
-  .replace("Optical monitoring studio", "Interactive Judge Mode")
+
   .replace(/<link rel="stylesheet"[^>]*>/g, "")
   .replace(
     '<script type="module" src="/src/app.js"></script>',
     () =>
       "<style>" +
       styles.join("\n") +
-      "\nhtml[data-standalone] #home {display:none!important}html[data-standalone] body.judging header .bar:after{content:'Browser demo / No camera'}</style>",
+      "\nhtml[data-standalone] body.judging header .bar:after{content:'Browser demo / No camera'}</style>",
   )
-  .replaceAll('"/favicon.svg"', () => JSON.stringify(logo))
+  .replaceAll('"/favicon.svg"', () => JSON.stringify(icon))
   .replaceAll('"/logo.svg"', () => JSON.stringify(logo))
-  .replace('src="/instrument.png"', 'src="' + logo + '"')
+
   .replace('href="/evidence"', 'href="#judge"')
-  .replace(/Exit to studio <i[^>]*><\/i>/, "Restart tour")
+
   .replace("Local API response", "Browser API response")
   .replace("Local workspace", "Browser demo")
   .replace(
@@ -123,9 +125,48 @@ for (const dir of ["site", "release"]) {
   if (!(await lstat(dir)).isDirectory()) throw Error("Unexpected build directory");
 }
 const files = await readdir("site", { withFileTypes: true });
-if (files.some((f) => !f.isFile() || !["index.html", "_headers"].includes(f.name)))
+if (
+  files.some(
+    (f) =>
+      !f.isFile() ||
+      !["index.html", "_headers", "vercel.json", "404.html", "social.png"].includes(f.name),
+  )
+)
   throw Error("Unexpected content in site/. Inspect it before rebuilding.");
-await writeFile("site/index.html", html);
+const website = html.replace("data-standalone>", "data-standalone data-website>").replace(
+  "</head>",
+  `<meta property="og:title" content="PhoticAPI · Give the physical world an API.">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Change a light. Teach a label. Receive an event. Try the optical reader in your browser.">
+<meta property="og:url" content="https://photicapi.vercel.app/">
+<meta property="og:image" content="https://photicapi.vercel.app/social.png">
+<meta property="og:image:alt" content="PhoticAPI turns an indicator light into a software event">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://photicapi.vercel.app/"></head>`,
+);
+const config = {
+  framework: null,
+  headers: [
+    {
+      source: "/(.*)",
+      headers: headers
+        .trim()
+        .split("\n")
+        .slice(1)
+        .map((row) => {
+          const i = row.indexOf(":");
+          return { key: row.slice(0, i).trim(), value: row.slice(i + 1).trim() };
+        }),
+    },
+  ],
+  redirects: [{ source: "/judge", destination: "/#judge", permanent: false }],
+};
+await writeFile("site/index.html", website);
+await writeFile("site/vercel.json", JSON.stringify(config, null, 2) + "\n");
+await writeFile(
+  "site/404.html",
+  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable · PhoticAPI</title><body style="background:#090d16;color:white;font:18px system-ui;padding:10%"><main><img width="62" alt="PhoticAPI" src="${icon}"><h1>Page not found</h1><p>That address isn’t part of the public demo.</p><a style="color:#68dfff" href="/">Home</a> · <a style="color:#68dfff" href="/#judge">Try Judge Mode</a></main></body></html>`,
+);
 await writeFile("site/_headers", headers);
 await writeFile("release/PhoticAPI-Judge.html", html);
 console.log(

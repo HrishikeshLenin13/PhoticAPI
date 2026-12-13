@@ -1,3 +1,4 @@
+import { landing } from "./landing.js";
 import { standalone, savedEvidence } from "./environment.js";
 import { tutorial } from "./tutorial.js";
 import { field } from "./field.js";
@@ -507,7 +508,17 @@ function tab(id: string) {
 async function route() {
   exit();
   const generation = routing;
-  const [page, id] = standalone ? ["judge"] : location.hash.slice(1).split("/");
+  const [requested, id] = location.hash.slice(1).split("/");
+  const homeSections = ["workflow", "uses", "calculator", "developers", "studioSetup"];
+  const page =
+    standalone &&
+    !(
+      requested === "home" ||
+      homeSections.includes(requested) ||
+      (!requested && document.documentElement.hasAttribute("data-website"))
+    )
+      ? "judge"
+      : requested;
   if (page === "device" && id) {
     const finish = await exclusive(id).catch(() => null);
     if (generation !== routing) {
@@ -585,7 +596,7 @@ async function route() {
       void connect("synthetic");
     }
   } else if (!home) cards();
-  if (home && ["workflow", "uses", "calculator", "developers"].includes(page)) el(page).scrollIntoView();
+  if (home && homeSections.includes(page)) el(page).scrollIntoView();
   else window.scrollTo(0, 0);
 }
 async function create(entry: Device) {
@@ -708,6 +719,7 @@ function changeStep(step: number) {
     void proof(d);
   } else {
     if (step === 2) {
+      put("receipt", "Waiting for an event…");
       resetGuide();
       input("jAngle").value = String(scene.angle);
       put("jValue", scene.angle + "°");
@@ -737,6 +749,10 @@ function startJudge() {
   changeStep(0);
   present(d);
 }
+click("advanced", () => changeStep(4));
+click("jReset", () => {
+  if (judging) void route();
+});
 el("tour").onclick = (e) => {
   const next = (e.target as HTMLElement).closest<HTMLElement>("[data-step]")?.dataset.step;
   if (next !== undefined && Number(next) !== currentStep) changeStep(Number(next));
@@ -804,7 +820,14 @@ click("jRead", async () => {
   }
 });
 
-click("demo", demo);
+click(
+  "demo",
+  standalone
+    ? () => {
+        location.hash = "judge";
+      }
+    : demo,
+);
 click("try", demo);
 el("tabs").onclick = (e) => {
   const id = (e.target as HTMLElement).dataset.tab;
@@ -1635,6 +1658,8 @@ function logBatch(events: Observation[]) {
   }
   out.forEach((e) => {
     append(d, e);
+    if (standalone && judging && e.source === "synthetic")
+      eventBus.dispatchEvent(new CustomEvent("observation", { detail: e }));
   });
   void persist();
   recent();
@@ -1935,7 +1960,14 @@ el("ruleList").onclick = (e) => {
   rules();
   void persist();
 };
+const eventBus = new EventTarget();
 const browserApi = Object.freeze({
+  subscribe(listener: (observation: Observation) => void) {
+    if (typeof listener !== "function") throw new TypeError("Pass a function");
+    const receive = (e: Event) => listener(structuredClone((e as CustomEvent<Observation>).detail));
+    eventBus.addEventListener("observation", receive);
+    return () => eventBus.removeEventListener("observation", receive);
+  },
   events(limit = 1) {
     if (!standalone || !judging || !Number.isSafeInteger(limit) || limit <= 0) return [];
     return structuredClone(
@@ -1944,16 +1976,31 @@ const browserApi = Object.freeze({
   },
 });
 async function boot() {
+  landing(demoDevice);
   if (standalone) {
     Object.defineProperty(window, "stateLens", { value: browserApi });
     Object.defineProperty(window, "photicAPI", { value: browserApi });
-    for (const a of document.querySelectorAll<HTMLAnchorElement>(".brand,.judgeTitle a")) {
-      a.href = "#judge";
-      a.onclick = (e) => {
-        e.preventDefault();
-        void route();
-      };
-    }
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".studioLink"))
+      link.href = "#studioSetup";
+    const homeLink = document.querySelector<HTMLAnchorElement>(".judgeTitle a")!;
+    homeLink.href = "#home";
+    homeLink.textContent = "Home";
+    show("demo", false);
+    show("receipt", true);
+    browserApi.subscribe((event) => {
+      if (currentStep !== 2) return;
+      put(
+        "receipt",
+        "In-browser subscriber · " +
+          event.event_type +
+          " · " +
+          display(event) +
+          " · " +
+          event.id.slice(0, 8) +
+          " · " +
+          new Date(event.timestamp).toLocaleTimeString(),
+      );
+    });
     const link = document.querySelector<HTMLAnchorElement>("#jReport a")!;
     link.onclick = async (e) => {
       e.preventDefault();

@@ -12,6 +12,7 @@ const files = [
   "public/style.css",
   "public/judge.css",
   "public/workbench.css",
+  "public/photic.css",
   "docs/STRESS.json",
   "docs/RECOVERY.json",
   "docs/LIGHT.json",
