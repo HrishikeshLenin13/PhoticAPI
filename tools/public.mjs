@@ -100,6 +100,7 @@ const html = (await readFile("public/index.html", "utf8"))
       styles.join("\n") +
       "\nhtml[data-standalone] #home {display:none!important}html[data-standalone] body.judging header .bar:after{content:'Browser demo / No camera'}</style>",
   )
+  .replaceAll('"/favicon.svg"', () => JSON.stringify(logo))
   .replaceAll('"/logo.svg"', () => JSON.stringify(logo))
   .replace('src="/instrument.png"', 'src="' + logo + '"')
   .replace('href="/evidence"', 'href="#judge"')
@@ -126,9 +127,9 @@ if (files.some((f) => !f.isFile() || !["index.html", "_headers"].includes(f.name
   throw Error("Unexpected content in site/. Inspect it before rebuilding.");
 await writeFile("site/index.html", html);
 await writeFile("site/_headers", headers);
-await writeFile("release/StateLens-Judge.html", html);
+await writeFile("release/PhoticAPI-Judge.html", html);
 console.log(
-  "Built site/index.html with policy headers and release/StateLens-Judge.html",
+  "Built site/index.html with policy headers and release/PhoticAPI-Judge.html",
   Buffer.byteLength(html),
   "bytes",
 );

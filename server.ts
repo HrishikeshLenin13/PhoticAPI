@@ -360,7 +360,7 @@ const server = createServer(async (req, res) => {
 server.requestTimeout = 15000;
 server.headersTimeout = 10000;
 server.listen(port, "127.0.0.1", () => {
-  console.log("StateLens http://127.0.0.1:" + port);
+  console.log("PhoticAPI http://127.0.0.1:" + port);
   if (dispatchToken) console.log("Private webhook dispatch token:", dispatchToken);
   if (!process.env.STATELENS_TOKEN) console.log("Private local API bearer token:", token);
 });

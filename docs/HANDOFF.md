@@ -7,7 +7,7 @@ The software is ready for synthetic review. The [rules](https://launchhacks-v.de
 From this checkout, run the following in Terminal. Use the address it prints. If the studio is already running, use that instance or set `PORT=4321 npm start` in a new terminal. Keep the bearer token private.
 
 ```sh
-cd "$HOME/Documents/StateLens"
+cd "$HOME/Documents/PhoticAPI"
 git status -sb
 npm ci
 npm start
@@ -22,7 +22,7 @@ Open [the studio](http://127.0.0.1:4317), choose **Try demo → Tutorial** and w
 In a second terminal, use the same project directory.
 
 ```sh
-cd "$HOME/Documents/StateLens"
+cd "$HOME/Documents/PhoticAPI"
 npm run verify:personal
 npm run check
 npm run lint

@@ -1,8 +1,8 @@
-# StateLens
+# PhoticAPI
 
 **Teach a camera what an indicator means. Let another program subscribe.**
 
-A bench instrument finishes its job. The light changes, but the software keeping the lab log never hears about it. StateLens lets an operator frame that light, label a short example and publish what the camera observes. The instrument stays intact.
+A bench instrument finishes its job. The light changes, but the software keeping the lab log never hears about it. PhoticAPI lets an operator frame that light, label a short example and publish what the camera observes. The instrument stays intact.
 
 [Watch the 58-second synthetic demo](docs/judge-demo.mp4) · [Run Judge Mode](#try-it-in-under-a-minute) · [Inspect the results](docs/PHASE4.md) · [Read the source history](docs/HISTORY.md) · [AI assistance](AI_USAGE.md)
 
@@ -10,13 +10,13 @@ A bench instrument finishes its job. The light changes, but the software keeping
 
 ## Try it in under a minute
 
-**If you received StateLens-Judge.html**, open it directly in a modern desktop browser. It runs in one tab without installing software, connecting a camera or sending events over the network. [How to build the file](docs/DEPLOYMENT.md) · [Phone view](docs/judge-mobile.png)
+**If you received PhoticAPI-Judge.html**, open it directly in a modern desktop browser. It runs in one tab without installing software, connecting a camera or sending events over the network. [How to build the file](docs/DEPLOYMENT.md) · [Phone view](docs/judge-mobile.png)
 
 **From source**, install Node 24.2+ and npm, then run
 
 ```sh
-git clone https://github.com/HrishikeshLenin13/StateLens.git
-cd StateLens
+git clone https://github.com/HrishikeshLenin13/PhoticAPI.git
+cd PhoticAPI
 npm ci
 npm start
 ```

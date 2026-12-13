@@ -37,3 +37,6 @@ device*.json
 events*.json
 statelens-trial*.json
 statelens-benchmark*.json
+photicapi-benchmark*.json
+photicapi-trial*.json
+.vercel/

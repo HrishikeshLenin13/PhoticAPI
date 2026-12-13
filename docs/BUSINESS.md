@@ -1,4 +1,4 @@
-# Where StateLens could earn a place on the bench
+# Where PhoticAPI could earn a place on the bench
 
 ## The first buyer
 
@@ -8,7 +8,7 @@ The first workflow is a supervised observation log. A technician frames an indic
 
 ## Competitive position
 
-Prefer a supported manufacturer interface when it is available and reliable. A paper log can be cheaper for infrequent checks. [Existing camera and industrial retrofit solutions](RELATED_WORK.md) already cover remote meter inspection, automated reporting and industrial protocols. StateLens offers a different combination of an ordinary camera, named regions taught locally, explicit rejection, portable calibration and device-specific access through REST, SSE and read-only MCP. All are inspectable in the local build. Setup time, accuracy and cost advantages require evidence.
+Prefer a supported manufacturer interface when it is available and reliable. A paper log can be cheaper for infrequent checks. [Existing camera and industrial retrofit solutions](RELATED_WORK.md) already cover remote meter inspection, automated reporting and industrial protocols. PhoticAPI offers a different combination of an ordinary camera, named regions taught locally, explicit rejection, portable calibration and device-specific access through REST, SSE and read-only MCP. All are inspectable in the local build. Setup time, accuracy and cost advantages require evidence.
 
 A defensible asset could be a growing collection of verified device profiles, alignment instructions and independently reviewed failure data across cameras and conditions. The current export format is only a starting point. A copied calibration can fail on another installation. A future catalog would need provenance, owner permission, versioning, compatible firmware and camera notes, reproducible validation, privacy review and withdrawal of unreliable entries. No catalog or network effect exists yet.
 

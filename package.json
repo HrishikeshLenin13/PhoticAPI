@@ -1,11 +1,11 @@
 {
-  "name": "statelens",
+  "name": "photicapi",
   "private": true,
   "type": "module",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HrishikeshLenin13/StateLens.git"
+    "url": "git+https://github.com/HrishikeshLenin13/PhoticAPI.git"
   },
   "engines": {
     "node": ">=24"
@@ -38,5 +38,6 @@
     "@types/node": "^24.19.5",
     "axe-core": "4.14.1",
     "typescript": "^5.9.3"
-  }
+  },
+  "description": "Convert visible machine signals to structured software events with Photic Studio."
 }

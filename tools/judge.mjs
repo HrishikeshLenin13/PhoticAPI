@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const dir = await mkdtemp(join(tmpdir(), "statelens-tour-"));
+const dir = await mkdtemp(join(tmpdir(), "photicapi-tour-"));
 const browser = await chromium.launch({ channel: "chrome" });
 const size = { width: 1440, height: 1040 };
 const page = await browser.newPage({
@@ -30,7 +30,7 @@ try {
     bar.style.cssText =
       "position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px;background:#07131a;border-bottom:1px solid #35504f;color:white;font:21px/1.4 -apple-system,sans-serif;height:62px;z-index:100;pointer-events:none";
     bar.innerHTML =
-      '<strong style="color:#58e5ce">StateLens · Synthetic demo</strong><span id="narration"></span>';
+      '<strong style="color:#58e5ce">PhoticAPI · Synthetic demo</strong><span id="narration"></span>';
     document.body.append(bar);
   });
   await caption("A bench supply has no data port. Its front panel already shows what matters.", 3900);

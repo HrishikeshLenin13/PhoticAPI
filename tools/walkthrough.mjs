@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const dir = await mkdtemp(join(tmpdir(), "statelens-demo-"));
+const dir = await mkdtemp(join(tmpdir(), "photicapi-demo-"));
 const browser = await chromium.launch({ channel: "chrome" });
 const size = { width: 1440, height: 1000 };
 const page = await browser.newPage({ viewport: size, recordVideo: { dir, size } });

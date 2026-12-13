@@ -3,8 +3,8 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
-const folder = await mkdtemp(join(tmpdir(), "statelens-review-"));
-execFileSync("tar", ["-xzf", "release/statelens-local.tgz", "-C", folder]);
+const folder = await mkdtemp(join(tmpdir(), "photicapi-review-"));
+execFileSync("tar", ["-xzf", "release/photicapi-local.tgz", "-C", folder]);
 const port = Number(process.env.REVIEW_PORT ?? 4397);
 const server = spawn(process.execPath, ["dist/server.js"], {
   cwd: folder,

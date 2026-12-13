@@ -4,7 +4,7 @@ The supported installation serves the studio and companion from one IPv4 loopbac
 
 ## Browser-only Judge Mode
 
-**Prepared locally. No hosted application has been published.** After building, double-click `release/StateLens-Judge.html` in a modern desktop browser. The single file includes the synthetic device, saved evidence, recognition code and live controls. A judge receiving this file needs no installation or network connection. Open it in a browser, since a repository text viewer will show source.
+**Prepared locally. No hosted application has been published.** After building, double-click `release/PhoticAPI-Judge.html` in a modern desktop browser. The single file includes the synthetic device, saved evidence, recognition code and live controls. A judge receiving this file needs no installation or network connection. Open it in a browser, since a repository text viewer will show source.
 
 From a clean checkout run the following on the build machine. Chrome and the Playwright WebKit and Firefox builds are needed for the optional browser matrix. Set WEBKIT_PATH and FIREFOX_PATH for custom executable locations.
 
@@ -25,18 +25,18 @@ The build writes `site/index.html`, `site/_headers` and the identical portable H
 
 ## Source checkout
 
-Install Node 24.2+ and npm. Open a terminal in the StateLens checkout. Run `npm ci` followed by `npm start`. Open http://127.0.0.1:4317 and leave the terminal running. Stop with Ctrl-C. If the port is in use, choose another with `PORT=4321 npm start`. Use the same port when returning to stored data. After installation the runtime works without internet. Signed delivery requires an approved destination. Adaption is disabled.
+Install Node 24.2+ and npm. Open a terminal in the PhoticAPI checkout. Run `npm ci` followed by `npm start`. Open http://127.0.0.1:4317 and leave the terminal running. Stop with Ctrl-C. If the port is in use, choose another with `PORT=4321 npm start`. Use the same port when returning to stored data. After installation the runtime works without internet. Signed delivery requires an approved destination. Adaption is disabled.
 
 ## Portable runtime
 
-Run `npm run package` on a build machine with tar. The command copies an explicit runtime file list and generates release/statelens-local.tgz and its SHA-256 check file. It excludes recordings, environment files, training data, the Python environment and development dependencies. This is a convenience artifact for local review. The competition requires source and contribution history as well.
+Run `npm run package` on a build machine with tar. The command copies an explicit runtime file list and generates release/photicapi-local.tgz and its SHA-256 check file. It excludes recordings, environment files, training data, the Python environment and development dependencies. This is a convenience artifact for local review. The competition requires source and contribution history as well.
 
 On the target Mac, use a new directory. Copy the archive and checksum into it. From that directory run
 
 ```sh
-shasum -a 256 -c statelens-local.tgz.sha256
+shasum -a 256 -c photicapi-local.tgz.sha256
 mkdir app
-tar -xzf statelens-local.tgz -C app
+tar -xzf photicapi-local.tgz -C app
 cd app
 node dist/server.js
 ```

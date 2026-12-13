@@ -610,7 +610,7 @@ input("profileFile").onchange = async () => {
     const restored = importProfile(await file.text());
     if (await create(restored)) toast("Imported calibration. Review disabled rules before use.");
   } catch {
-    toast("Invalid calibration file. Choose a StateLens profile under 24 MB.");
+    toast("Invalid calibration file. Choose a PhoticAPI profile under 24 MB.");
   } finally {
     input("profileFile").value = "";
   }
@@ -773,7 +773,7 @@ click("jRead", async () => {
   if (standalone) {
     const [event] = browserApi.events(1);
     if (!event) return put("jStatus", "Waiting for an observation. Try again.");
-    put("jStatus", "window.stateLens.events(1) · browser only");
+    put("jStatus", "window.photicAPI.events(1) · browser only");
     put("jResponse", JSON.stringify(event, null, 2));
     show("jResponse");
     return;
@@ -1705,7 +1705,7 @@ function notify(action: Rule["action"], message: string) {
     if (action === "speak") speechSynthesis.speak(new SpeechSynthesisUtterance(message));
     if (action === "browser") {
       if (Notification.permission !== "granted") throw Error();
-      new Notification("StateLens", { body: message });
+      new Notification("PhoticAPI", { body: message });
     }
   } catch {
     toast("Alert unavailable · " + message);
@@ -1910,7 +1910,7 @@ el("ruleList").onclick = (e) => {
   if (test) {
     if (x.action === "webhook") toast("Dry run only · No request sent.");
     else if (x.action === "log") toast("Test only · A real match will be logged.");
-    else notify(x.action, "StateLens test alert");
+    else notify(x.action, "PhoticAPI test alert");
     return;
   }
   if (toggle) {
@@ -1946,6 +1946,7 @@ const browserApi = Object.freeze({
 async function boot() {
   if (standalone) {
     Object.defineProperty(window, "stateLens", { value: browserApi });
+    Object.defineProperty(window, "photicAPI", { value: browserApi });
     for (const a of document.querySelectorAll<HTMLAnchorElement>(".brand,.judgeTitle a")) {
       a.href = "#judge";
       a.onclick = (e) => {
@@ -1956,7 +1957,7 @@ async function boot() {
     const link = document.querySelector<HTMLAnchorElement>("#jReport a")!;
     link.onclick = async (e) => {
       e.preventDefault();
-      download("StateLens-evidence.json", await savedEvidence());
+      download("PhoticAPI-evidence.json", await savedEvidence());
     };
   } else {
     void fetch("/capabilities")

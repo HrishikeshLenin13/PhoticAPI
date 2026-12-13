@@ -31,3 +31,7 @@ The following work is dated December 12, 2026 in Chicago. The two earlier entrie
 | 8ce5462 | Optical report, first stream test and captioned demo |
 | 8618f6f | Submission copy, rubric, storyboard and handoff |
 | c0263f9 | Second stream run and benchmark reproduction from the published snapshots |
+
+## PhoticAPI release · December 12, 2026
+
+GitHub repository 1493505240 changed its name from StateLens to [PhoticAPI](https://github.com/HrishikeshLenin13/PhoticAPI) in place. Both branches retained their original 14 commits through `d7d2c10`. See [the baseline](PHOTIC-BASELINE.md). The checkout directory, branch, IndexedDB database, profile and benchmark schema identifiers, lock names, HTTP headers and environment variables deliberately retain legacy names for compatibility.

@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 const git = (...args) => execFileSync("git", args, { maxBuffer: 64 * 1024 * 1024 });
 const approved = new Set([
   "public/instrument.png",
+  ...["dark", "light", "mono"].flatMap((mode) =>
+    ["wordmark", "icon"].map((shape) => "docs/brand/" + shape + "-" + mode + ".png"),
+  ),
   "tests/fixtures/colors.webm",
   "docs/judge-demo.mp4",
   "docs/synthetic-demo.mp4",

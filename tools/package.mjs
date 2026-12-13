@@ -4,7 +4,7 @@ import { join, dirname, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
-const staging = await mkdtemp(join(tmpdir(), "statelens-release-"));
+const staging = await mkdtemp(join(tmpdir(), "photicapi-release-"));
 const files = [
   "dist/server.js",
   "public/index.html",
@@ -16,6 +16,7 @@ const files = [
   "docs/RECOVERY.json",
   "docs/LIGHT.json",
   "public/logo.svg",
+  "public/favicon.svg",
   "tools/mcp.mjs",
   "AI_USAGE.md",
   "docs/API.md",
@@ -43,12 +44,12 @@ await writeFile(
   }),
 );
 await mkdir("release", { recursive: true });
-const path = resolve("release", "statelens-local.tgz");
+const path = resolve("release", "photicapi-local.tgz");
 execFileSync("tar", ["-czf", path, "-C", staging, "."], {
   env: { ...process.env, COPYFILE_DISABLE: "1" },
 });
 const hash = createHash("sha256")
   .update(await readFile(path))
   .digest("hex");
-await writeFile(path + ".sha256", hash + "  statelens-local.tgz\n");
+await writeFile(path + ".sha256", hash + "  photicapi-local.tgz\n");
 console.log("Built local runtime", path, hash);

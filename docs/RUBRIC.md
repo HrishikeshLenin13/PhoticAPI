@@ -24,7 +24,7 @@ Checked December 12, 2026 against the [official rules](https://launchhacks-v.dev
 | P2 integration | Read-only MCP, red dial, cross-tab conditions and calibration transfers | Multiple actual cameras, a real external MCP host and a transfer to another physical setup |
 | Usability and access | [Captioned synthetic preview](judge-demo.mp4), automated checks across 17 screen states, multiple widths and three desktop browser engines | Timed first-use feedback from judges, assistive technology walkthrough and physical phone validation |
 | Security | Declared event fields, bounded feeds, ownership and read checks, static isolation, history scan and mock webhook transports | No independent security assessment or real external recipient. The companion assumes a trusted local machine |
-| Distribution | [GitHub](https://github.com/HrishikeshLenin13/StateLens), reproducible builds, offline browser file, local static-host simulation | Approved hosted URL and signed-out check if hosting is chosen. No public deployment has occurred |
+| Distribution | [GitHub](https://github.com/HrishikeshLenin13/PhoticAPI), reproducible builds, offline browser file, local static-host simulation | Approved hosted URL and signed-out check if hosting is chosen. No public deployment has occurred |
 | Submission | [Draft](SUBMISSION.md) and [2:35 recording plan](STORYBOARD.md) | Final video, updated personal evidence, actual form review and submission receipt |
 | Adaption | Offline planner and mock checks only | Eligibility and permission unresolved. No sponsor use, credit consumption, measured benefit or prize claim |
 

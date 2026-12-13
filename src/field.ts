@@ -141,7 +141,7 @@ export function field(context: () => Context, back: () => void) {
   }
   click("fieldBack", back);
   click("fieldStop", () => stop("Stopped by operator"));
-  click("fieldExport", () => download("statelens-benchmark.json", report(trials)));
+  click("fieldExport", () => download("photicapi-benchmark.json", report(trials)));
   click("fieldReset", () => {
     if (active || !confirm("Clear this tab’s benchmark data? Export it first if needed.")) return;
     trials.length = 0;

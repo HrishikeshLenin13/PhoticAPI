@@ -254,9 +254,9 @@ test("browser, voice and sound alerts invoke stubbed outputs, with a denied perm
     await p.locator("[data-test]").last().click();
   }
   expect(await p.evaluate(() => window.fixtureCalls)).toEqual([
-    ["StateLens", "StateLens test alert"],
+    ["PhoticAPI", "PhoticAPI test alert"],
     "tone",
-    "StateLens test alert",
+    "PhoticAPI test alert",
   ]);
   await expect(p.locator("#toast")).toContainText("Test only");
 });

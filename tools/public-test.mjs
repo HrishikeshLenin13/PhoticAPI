@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { once } from "node:events";
 import assert from "node:assert/strict";
-const file = pathToFileURL("release/StateLens-Judge.html");
+const file = pathToFileURL("release/PhoticAPI-Judge.html");
 const content = await readFile("site/index.html", "utf8");
 assert.equal(content, await readFile(file, "utf8"));
 const headers = Object.fromEntries(
@@ -85,7 +85,7 @@ try {
         await expect(page.locator("#result")).toHaveText("Standby", { timeout: 7500 });
         await page.click("#jNext");
         await page.click("#jRead");
-        await expect(page.locator("#jStatus")).toContainText("window.stateLens.events(1)");
+        await expect(page.locator("#jStatus")).toContainText("window.photicAPI.events(1)");
         const response = JSON.parse(await page.locator("#jResponse").textContent());
         assert.equal(response.source, "synthetic");
         assert.equal(response.match.label, "Warning");

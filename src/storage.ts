@@ -8,7 +8,7 @@ const db = new Promise<IDBDatabase>((resolve, reject) => {
       open.result.createObjectStore("profiles", { keyPath: "id" });
     open.result.createObjectStore("history");
   };
-  open.onblocked = () => reject(Error("Close older StateLens windows and reload."));
+  open.onblocked = () => reject(Error("Close older PhoticAPI windows and reload."));
   open.onsuccess = () => {
     open.result.onversionchange = () => open.result.close();
     resolve(open.result);
