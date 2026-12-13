@@ -8,7 +8,7 @@
       name="description"
       content="Give the physical world an API. Teach PhoticAPI to read visible machine signals and inspect the resulting events in your browser."
     >
-    <meta name="theme-color" content="#090e19">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="/favicon.svg">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/judge.css">
@@ -20,36 +20,49 @@
     <a class="skip" href="#content" id="skip">Skip to workspace</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#home"><img src="/logo.svg" width="35" alt="">PhoticAPI</a>
-        <nav id="siteNav">
-          <a href="#workflow">How it works</a><a href="#uses">Use cases</a
-          ><a href="#calculator">Calculator</a><a href="#developers">Developers</a>
+        <a class="brand" href="#home" aria-label="PhoticAPI home"
+          ><img src="/logo.svg" width="28" alt="">PhoticAPI</a
+        >
+        <nav id="siteNav" aria-label="Main">
+          <a href="#uses">Use cases</a><a href="#calculator">Calculator</a
+          ><a href="#developers">Developers</a>
+          <a href="https://github.com/HrishikeshLenin13/PhoticAPI"
+            >GitHub <i data-icon="diagonal"></i></a
+          >
         </nav>
         <div class="actions" id="topActions">
-          <a class="btn light studioLink" href="#devices">Photic Studio <i data-icon="diagonal"></i></a>
+          <a class="studioLink" href="#devices">Photic Studio <i data-icon="diagonal"></i></a>
+          <button id="menuToggle" aria-label="Navigation" aria-controls="siteNav" aria-expanded="false">
+            <i data-icon="menu"></i>
+          </button>
         </div>
       </div>
     </header>
     <div id="content" tabindex="-1"></div>
     <main id="home">
-      <section class="hero wrap">
+      <div class="productBar">
+        <nav class="wrap" aria-label="Product">
+          <a class="productName" href="#home">PhoticAPI</a>
+          <a class="overview" href="#overview">Overview</a><a href="#workflow">How it works</a>
+          <a class="evidenceLink" href="#performance">Results</a>
+          <a class="btn primary" href="#judge">Try demo</a>
+        </nav>
+      </div>
+      <section class="hero" id="overview">
         <div class="pitch">
-          <div class="signature"><span></span>Observe. Decode. Connect.</div>
-          <h1>Give the <br>physical world <br>an <em>API.</em></h1>
+          <h1>Give the physical world an API.</h1>
           <p>
-            PhoticAPI turns observable signals from ordinary machines into structured software events
-            using cameras, intelligent recognition, and teach-by-demonstration.
+            Teach a camera to read a light, display or dial.<br>
+            Get an event your software can use.
           </p>
           <div class="actions">
             <a class="btn primary big" id="judge" href="#judge"
-              >Experience the demo <i data-icon="arrow"></i></a
+              ><i data-icon="play"></i>Try Judge Mode</a
             >
-            <a class="btn big studioLink" href="#devices">Open Photic Studio</a>
+            <a class="big studioLink" href="#devices">Open Photic Studio <i data-icon="right"></i></a>
           </div>
-          <div class="note"><i data-icon="lock"></i> Browser demo · No camera or account needed</div>
         </div>
         <div class="optic">
-          <div class="instrumentHead"><span>Synthetic input</span><span>Bench supply / 01</span></div>
           <div class="plate">
             <canvas
               id="heroFeed"
@@ -59,122 +72,135 @@
               aria-label="Synthetic laboratory supply with a selectable indicator"
             ></canvas>
             <svg viewBox="0 0 800 480" aria-hidden="true" class="cropLine">
-              <path d="M322 323v-12h12m18 0h12v12m0 18v12h-12m-18 0h-12v-12" stroke-width="3" />
-              <path d="M343 353v32l-64 64H108v31" stroke-dasharray="5 5" stroke-width="2" />
+              <path d="M321 323v-13h13m18 0h13v13m0 18v13h-13m-18 0h-13v-13" stroke-width="3" />
+              <path d="M321 333 217 438H46" stroke-width="1.6" class="wire" />
+              <circle cx="46" cy="438" r="4" />
             </svg>
-          </div>
-          <div class="eventStrip">
-            <canvas
-              id="heroCrop"
-              aria-label="Sampled indicator pixels"
-              role="img"
-              width="32"
-              height="32"
-            ></canvas>
-            <div class="sampleBox"><small>Crop · RGB</small><code id="heroRgb"></code></div>
-            <i data-icon="arrow"></i>
-            <div aria-live="polite">
-              <small id="heroType">Photic Engine</small><strong id="heroState">Sampling…</strong>
+            <div class="eventStrip">
+              <canvas
+                id="heroCrop"
+                aria-label="Sampled indicator pixels"
+                role="img"
+                width="32"
+                height="32"
+              ></canvas>
+              <div aria-live="polite">
+                <small id="heroType">Photic Engine</small><strong id="heroState">Sampling…</strong>
+              </div>
+              <span id="heroRgb" class="sr"></span>
+              <button
+                id="inspect"
+                aria-controls="heroJson"
+                aria-label="Inspect event JSON"
+                title="Inspect event JSON"
+                aria-expanded="false"
+              >
+                <i data-icon="code"></i>
+              </button>
             </div>
-            <button id="inspect" aria-controls="heroJson" aria-expanded="false">JSON</button>
           </div>
           <div class="switches" id="switches" role="group" aria-label="Change the synthetic light">
-            <button data-lamp="0">Green</button><button data-lamp="1">Red</button
-            ><button data-lamp="2">Blue</button><button data-lamp="3">Covered</button>
+            <button data-lamp="0">Green</button><button data-lamp="1">Red</button>
+            <button data-lamp="2">Blue</button><button data-lamp="3">Covered</button>
           </div>
+          <p class="note">Change the synthetic light to see the reading. No camera required.</p>
           <pre id="heroJson" hidden tabindex="0" aria-label="Current synthetic observation"></pre>
         </div>
       </section>
-      <div class="under">
-        <section id="workflow" class="wrap block">
-          <div class="sectiontitle">
-            <h2>The Optical State Compiler</h2>
-            <span>Photic Engine · Local processing</span>
-          </div>
-          <p class="lead">
-            A machine can signal that a job is done even when it has no network connection. Teach
-            PhoticAPI what to look for and let a program read the result. The operator chooses the pixels
-            and the meaning.
-          </p>
-          <div class="steps">
-            <article>
-              <i data-icon="camera"></i>
-              <h3>Connect a camera</h3>
-              <p>In Photic Studio, use a webcam or replay a local video.</p>
-            </article>
-            <article>
-              <i data-icon="focus"></i>
-              <h3>Select a signal</h3>
-              <p>Draw a box around a status light, switch, or display.</p>
-            </article>
-            <article>
-              <i data-icon="layers"></i>
-              <h3>Teach a state</h3>
+      <section id="workflow" class="feature soft">
+        <div class="wrap">
+          <h2>Meet Photic Studio.</h2>
+          <p class="lead">Frame a signal. Teach it a name. Watch the readings arrive.</p>
+          <a class="studioLink featureLink" href="#devices">Explore Studio <i data-icon="right"></i></a>
+          <figure class="showcase">
+            <img
+              width="1440"
+              height="900"
+              loading="lazy"
+              src="/studio.webp"
+              alt="Photic Studio monitoring a generated bench supply, showing the selected lamp, signal history and region inspector."
+            >
+            <figcaption>Photic Studio with a synthetic bench supply</figcaption>
+          </figure>
+          <div class="process">
+            <div>
+              <h3>Choose the pixels.</h3>
+              <p>Connect a webcam or open a video. Draw a box around the signal you care about.</p>
+            </div>
+            <div>
+              <h3>Teach by example.</h3>
               <p>
-                Compare color and spatial brightness with labeled examples. Ambiguous matches return
-                Unknown.
+                Record a labeled sample. The Optical State Compiler compares new crops with what you
+                taught.
               </p>
-            </article>
-            <article>
-              <i data-icon="code"></i>
-              <h3>Stream events</h3>
+            </div>
+            <div>
+              <h3>Connect your tools.</h3>
               <p>
-                Inspect the score, evidence and time. Trigger local rules or subscribe to the stream.
+                Inspect the evidence, trigger a rule or share a stream with another app on your computer.
               </p>
-            </article>
+            </div>
           </div>
-        </section>
-      </div>
-      <section class="wrap block proofBand" aria-label="Synthetic evaluation">
-        <div>
-          <div class="signature"><span></span>Synthetic holdout</div>
-          <h2>When to say Unknown</h2>
-          <p>
-            Try blue on the supply above. The engine only knows green and red until you teach it more in
-            Judge Mode. The separate holdout still missed 188 dim signals and accepted 42 unfamiliar
-            inputs. Physical validation is pending.
-          </p>
-          <a href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/BENCHMARKS.md"
-            >Explore the method and errors ↗</a
-          >
-        </div>
-        <div>
-          <strong>97.60%</strong>
-          <p>9,370 / 9,600 synthetic crops correct</p>
-        </div>
-        <div>
-          <strong>99.30%</strong>
-          <p>5,958 / 6,000 unknowns rejected</p>
         </div>
       </section>
-      <section id="uses" class="wrap block">
-        <h2>Use cases</h2>
-        <div class="steps three">
-          <article>
-            <h3>Lab instruments</h3>
-            <p>Log aligned seven-segment readings to a CSV for analysis.</p>
-          </article>
-          <article>
-            <h3>Legacy equipment</h3>
-            <p>Observe indicator colors on machines that have no network interface.</p>
-          </article>
-          <article>
-            <h3>Accessible alerts</h3>
-            <p>Turn a visible indicator into a spoken update or audible tone.</p>
-          </article>
+      <section id="uses" class="feature">
+        <div class="wrap">
+          <h2>Read what’s already there.</h2>
+          <p class="lead">Try a different instrument. Each reading comes from the pixels you see.</p>
+          <div class="switches" id="examplesSwitch" role="group" aria-label="Instrument demonstration">
+            <button data-reader="0" aria-pressed="true">Indicator</button
+            ><button data-reader="1" aria-pressed="false">Display</button
+            ><button data-reader="2" aria-pressed="false">Dial</button>
+          </div>
+          <div class="readingShow">
+            <canvas
+              id="instrumentDemo"
+              width="800"
+              height="480"
+              role="img"
+              aria-label="Generated optical input"
+            ></canvas>
+            <div>
+              <h3 id="exampleName">Status light</h3>
+              <output id="exampleValue" aria-live="polite"></output>
+              <p id="exampleText"></p>
+              <button id="changeExample">Change light</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="performance" class="feature soft">
+        <div class="wrap">
+          <h2>Knowing when to say Unknown.</h2>
+          <p class="lead">
+            An unfamiliar color or a blocked light can make a reading unreliable. PhoticAPI can abstain
+            and show why.
+          </p>
+          <div class="proofBand">
+            <div>
+              <strong>97.60%</strong>
+              <p>9,370 of 9,600 synthetic crops correct</p>
+            </div>
+            <div>
+              <strong>99.30%</strong>
+              <p>5,958 of 6,000 unknown inputs rejected</p>
+            </div>
+          </div>
+          <p>188 dim signals missed. 42 false accepts. Physical validation is pending.</p>
+          <a
+            class="featureLink"
+            href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/BENCHMARKS.md"
+            >Explore the benchmark <i data-icon="diagonal"></i></a
+          >
         </div>
       </section>
       <section class="wrap block" id="calculator">
         <div class="sectiontitle">
-          <h2>What could a lab save?</h2>
-          <span class="badge">Hypothetical estimate</span>
+          <h2>What could your lab save?</h2>
         </div>
         <div class="business">
           <div>
-            <p>
-              Model a month of manual equipment checks. Change the assumptions to reflect your own
-              workflow.
-            </p>
+            <p>Estimate a month of manual checks using your own numbers.</p>
             <div class="assumptions">
               <label
                 >Checks per day<input id="checks" type="number" min="0" max="100000" value="24"></label
@@ -231,32 +257,33 @@
           </div>
         </div>
       </section>
-      <section id="developers" class="wrap block">
-        <div class="signature"><span></span> Developer access</div>
-        <h2>One event, two ways to read it.</h2>
-        <div class="steps two">
-          <article>
-            <h3>In the browser</h3>
-            <p>
-              Start the synthetic tour. During Judge Mode, the public build keeps a short history in this
-              tab. Any label you teach disappears on reset.
-            </p>
-            <pre tabindex="0">window.photicAPI.events(1)</pre>
-            <a href="#judge" class="btn">Enter Judge Mode <i data-icon="arrow"></i></a>
-          </article>
-          <article>
-            <h3>In Photic Studio</h3>
-            <p>
-              Use your camera or a local video. Enable sharing to read events via REST, a continuous
-              stream or Photic MCP. Frames stay in the browser.
-            </p>
-            <pre
-              tabindex="0"
-            >curl -N -H "Authorization: Bearer $STATELENS_TOKEN" http://127.0.0.1:4317/stream</pre>
-            <a class="btn" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/API.md"
-              >API reference <i data-icon="diagonal"></i></a
-            >
-          </article>
+      <section id="developers" class="soft">
+        <div class="wrap block">
+          <h2>One event. Two ways to read it.</h2>
+          <div class="steps two">
+            <article>
+              <h3>In the browser</h3>
+              <p>
+                Start the synthetic tour. During Judge Mode, the public build keeps a short history in
+                this tab. Any label you teach disappears on reset.
+              </p>
+              <pre tabindex="0">window.photicAPI.events(1)</pre>
+              <a href="#judge" class="btn">Enter Judge Mode <i data-icon="arrow"></i></a>
+            </article>
+            <article>
+              <h3>In Photic Studio</h3>
+              <p>
+                Use your camera or a local video. Enable sharing to read events via REST, a continuous
+                stream or Photic MCP. Frames stay in the browser.
+              </p>
+              <pre
+                tabindex="0"
+              >curl -N -H "Authorization: Bearer $STATELENS_TOKEN" http://127.0.0.1:4317/stream</pre>
+              <a class="btn" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/API.md"
+                >API reference <i data-icon="diagonal"></i></a
+              >
+            </article>
+          </div>
         </div>
       </section>
       <section id="studioSetup" class="wrap block">
@@ -278,7 +305,7 @@ npm start</pre>
             href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/ARCHITECTURE.md"
             >Architecture</a
           >
-          <button id="demo"><i data-icon="play"></i>Try a local fixture</button>
+          <button id="demo"><i data-icon="play"></i>Try demo</button>
         </div>
       </section>
     </main>
@@ -297,7 +324,16 @@ npm start</pre>
         enable imported rules individually.
       </p>
       <div id="fleet" aria-live="polite"></div>
+      <label class="searchBox" id="filterProfiles"
+        ><i data-icon="search"></i><input
+          type="search"
+          id="profileSearch"
+          placeholder="Search devices"
+          aria-label="Search devices"
+        ></label
+      >
       <div id="cards"></div>
+      <p id="noDevices" hidden>No matching devices.</p>
       <div class="demoCard between">
         <div>
           <h3>Bench power supply</h3>
@@ -331,18 +367,102 @@ npm start</pre>
           </button>
         </div>
       </div>
-      <div class="between title">
-        <div><a href="#devices" class="muted">Devices /</a> <strong id="name"></strong></div>
-        <div class="actions">
-          <span class="tiny" id="health"></span
-          ><button id="monitor" class="primary">Start monitoring</button>
+      <aside id="sidebar" aria-label="Studio sidebar">
+        <div class="sidebarHead">
+          <span>Photic Studio</span
+          ><button id="closeSide" aria-label="Close sidebar"><i data-icon="close"></i></button>
         </div>
-      </div>
-      <div class="tabs" id="tabs">
-        <button data-tab="observe">Monitor</button><button data-tab="events">Event log</button
-        ><button data-tab="rules">Automations</button><button data-tab="api">Developer</button
-        ><button data-tab="lab">Lab</button><button data-tab="field">Device test</button
-        ><button data-tab="tutorial">Tutorial</button>
+        <button id="quickSearch" aria-haspopup="dialog">
+          <i data-icon="search"></i>Search commands<kbd>⌘ K</kbd>
+        </button>
+        <div class="tabs" id="tabs" role="group" aria-label="Workspace">
+          <button data-tab="observe" title="Monitor">
+            <i data-icon="monitor"></i><span>Monitor</span>
+          </button>
+          <button data-tab="events" title="Event log">
+            <i data-icon="list"></i><span>Event log</span>
+          </button>
+          <button data-tab="rules" title="Automations">
+            <i data-icon="bolt"></i><span>Automations</span>
+          </button>
+          <button data-tab="api" title="Developer">
+            <i data-icon="code"></i><span>Developer</span>
+          </button>
+          <button data-tab="lab" title="Lab"><i data-icon="flask"></i><span>Lab</span></button>
+          <button data-tab="field" title="Device test">
+            <i data-icon="check"></i><span>Device test</span>
+          </button>
+          <button data-tab="tutorial" title="Tutorial">
+            <i data-icon="book"></i><span>Tutorial</span>
+          </button>
+        </div>
+        <details id="deviceGroup" open>
+          <summary>Devices</summary>
+          <label class="searchBox"
+            ><i data-icon="search"></i><input
+              type="search"
+              id="deviceSearch"
+              placeholder="Find a device"
+              aria-label="Find a device"
+            ></label
+          >
+          <nav id="deviceList" aria-label="Saved devices"></nav>
+          <a href="#devices" class="allDevices"><i data-icon="layers"></i>Manage devices</a>
+        </details>
+      </aside>
+      <div
+        id="sideSplitter"
+        class="splitter"
+        role="separator"
+        tabindex="0"
+        aria-label="Device sidebar width"
+        aria-controls="sidebar"
+        aria-orientation="vertical"
+      ></div>
+      <div class="title">
+        <button
+          id="toggleSide"
+          title="Toggle sidebar"
+          aria-label="Toggle sidebar"
+          aria-expanded="true"
+          aria-controls="sidebar"
+        >
+          <i data-icon="sidebar"></i>
+        </button>
+        <a href="#devices" title="All devices" aria-label="All devices"><i data-icon="back"></i></a>
+        <div class="identity"><strong id="name"></strong><span class="tiny" id="health"></span></div>
+        <button
+          id="commandButton"
+          aria-label="Search commands"
+          title="Search commands"
+          aria-haspopup="dialog"
+        >
+          <i data-icon="search"></i>
+        </button>
+        <button
+          id="toggleInspector"
+          title="Toggle inspector"
+          aria-label="Toggle inspector"
+          aria-controls="inspector"
+          aria-expanded="true"
+        >
+          <i data-icon="inspector"></i>
+        </button>
+        <button id="monitor" class="primary">Start monitoring</button>
+        <button
+          id="moreActions"
+          popovertarget="contextMenu"
+          aria-label="More actions"
+          title="More actions"
+        >
+          <i data-icon="more"></i>
+        </button>
+        <div popover id="contextMenu" aria-label="Device actions">
+          <button data-jump="settings"><i data-icon="settings"></i>Capture settings</button>
+          <button data-jump="add"><i data-icon="plus"></i>Add region</button>
+          <button data-jump="events"><i data-icon="list"></i>View event log</button>
+          <button data-jump="profile"><i data-icon="download"></i>Export profile</button>
+        </div>
       </div>
       <div id="setup" class="setup">
         <span>Connect a source</span><span>Frame a signal</span><span>Teach or calibrate</span
@@ -351,7 +471,7 @@ npm start</pre>
       <div id="observe" class="panel">
         <div class="left">
           <section class="card">
-            <div class="tools">
+            <div class="tools sources">
               <button id="camera"><i data-icon="camera"></i>Camera</button>
               <button id="upload"><i data-icon="upload"></i>Open video</button><input
                 id="file"
@@ -360,7 +480,13 @@ npm start</pre>
                 hidden
               >
               <button id="fixture">Synthetic</button
-              ><button id="settings" aria-label="Capture settings" title="Capture settings">
+              ><button
+                id="settings"
+                aria-expanded="false"
+                aria-controls="options"
+                aria-label="Capture settings"
+                title="Capture settings"
+              >
                 <i data-icon="settings"></i>
               </button>
             </div>
@@ -506,10 +632,19 @@ npm start</pre>
             <p id="summary"></p>
           </section>
         </div>
-        <div class="right">
+        <div
+          id="inspectSplitter"
+          class="splitter"
+          role="separator"
+          aria-label="Signal inspector width"
+          aria-orientation="vertical"
+          tabindex="0"
+          aria-controls="inspector"
+        ></div>
+        <div class="right" id="inspector">
           <section class="card pad">
             <div class="between">
-              <h3>Signal regions</h3>
+              <h3>Signal inspector</h3>
               <button id="add"><i data-icon="plus"></i>Region</button>
             </div>
             <p id="guide">Draw on the preview or add a centered region.</p>
@@ -1057,7 +1192,7 @@ npm start</pre>
       </section>
       <section id="api" class="panel card pad" hidden>
         <div class="between">
-          <h3>PhoticAPI · Local access</h3>
+          <h3>Developer access</h3>
           <span id="shareStatus" class="badge" role="status">Private</span>
         </div>
         <p>
@@ -1137,7 +1272,22 @@ npm start</pre>
         <pre id="payload" tabindex="0" aria-label="Latest event payload"></pre>
       </section>
     </main>
-    <dialog id="new">
+    <dialog id="commandsDialog" aria-label="Command search">
+      <div class="commandHead">
+        <i data-icon="search"></i><input
+          id="commandSearch"
+          placeholder="Search commands or devices"
+          aria-label="Search commands or devices"
+          autocomplete="off"
+          type="search"
+          autofocus
+        >
+        <button id="closeCommands" aria-label="Close command search"><i data-icon="close"></i></button>
+      </div>
+      <div id="commandResults" aria-label="Commands" role="group"></div>
+      <p class="tiny">↑ ↓ to browse &nbsp; Return to select &nbsp; Esc to close</p>
+    </dialog>
+    <dialog id="new" aria-label="New device">
       <form id="newForm">
         <h2>New device</h2>
         <label

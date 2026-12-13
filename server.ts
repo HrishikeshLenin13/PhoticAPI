@@ -72,6 +72,7 @@ const mime: Record<string, string> = {
   css: "text/css",
   js: "text/javascript",
   png: "image/png",
+  webp: "image/webp",
   svg: "image/svg+xml",
 };
 function summary(f: Feed) {
@@ -346,7 +347,7 @@ const server = createServer(async (req, res) => {
     const file = path === "/" ? "/index.html" : path;
     const base = /^\/(src|personal)\/[a-z]+\.js$/.test(file)
       ? "dist"
-      : /^\/[a-z]+\.(html|css|svg|png)$/.test(file)
+      : file === "/studio.webp" || /^\/[a-z]+\.(html|css|svg|png)$/.test(file)
         ? "public"
         : null;
     if (!base) return send(404, "Missing");

@@ -1,3 +1,7 @@
+import { renderFixture, defaults } from "./simulation.js";
+import { readDigits } from "./digits.js";
+import { gauge } from "./vision.js";
+import { region } from "./model.js";
 import { canvas, put, el, show, click } from "./ui.js";
 import { instrument, synthetic, cropFrame } from "./capture.js";
 import { train, sample, classify } from "./optics.js";
@@ -36,6 +40,89 @@ export function landing(fixture: () => Device) {
     show("heroJson", open);
     el("inspect").setAttribute("aria-expanded", String(open));
   });
+  // Second hands-on demonstration. Keep its settings and samples independent of the tour.
+  const sampleCanvas = canvas("instrumentDemo"),
+    patchCanvas = document.createElement("canvas");
+  const digits = Object.assign(region("Voltage", 0.2, 1 / 3, 0.6, 1 / 3), {
+    mode: "digits" as const,
+    digits: 4,
+  });
+  const dial = Object.assign(region("Dial", 0.25, 1 / 12, 0.5, 5 / 6), { mode: "gauge" as const });
+  let example = 0,
+    iteration = 0;
+  function showExample() {
+    const item = [roi, digits, dial][example];
+    renderFixture(
+      sampleCanvas,
+      [iteration % 4, 4, 6][example],
+      { ...defaults, angle: [0, 68, -54, 108][iteration % 4] },
+      (iteration + 5) * 2000,
+    );
+    const frame = cropFrame(sampleCanvas, item, patchCanvas);
+    let value: string | null;
+    if (example === 0) value = classify(model, sample(frame, performance.now()), d.threshold).label;
+    else if (example === 1) {
+      const v = readDigits(frame, 4, false, 120);
+      value = v === null ? null : v.toFixed(2) + " V";
+    } else {
+      const v = gauge(frame, -135, 135, 0, 100);
+      value = v === null ? null : v.toFixed(1) + " %";
+    }
+    put("exampleName", ["Status light", "Seven-segment display", "Analog dial"][example]);
+    put("exampleValue", value ?? "Unknown");
+    put(
+      "exampleText",
+      [
+        "Connect a visible indicator to a log or spoken alert, even on equipment without a data port.",
+        "Read aligned digits and save timestamped voltage readings to a local file.",
+        "Follow a red pointer on a calibrated scale. Readings depend on the angle and framing.",
+      ][example],
+    );
+    put("changeExample", ["Change light", "Change digits", "Move needle"][example]);
+    for (const b of el("examplesSwitch").querySelectorAll("button"))
+      b.setAttribute("aria-pressed", String(b.dataset.reader === String(example)));
+  }
+  el("examplesSwitch").onclick = (event) => {
+    const selected = (event.target as Element).closest("button")?.dataset.reader;
+    if (selected === undefined) return;
+    example = Number(selected);
+    iteration = 0;
+    showExample();
+  };
+  click("changeExample", () => {
+    iteration++;
+    showExample();
+  });
+  showExample();
+  if (!instrument.complete) instrument.addEventListener("load", showExample, { once: true });
+  const menu = el("menuToggle");
+  const close = () => menu.setAttribute("aria-expanded", "false");
+  click("menuToggle", () =>
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true")),
+  );
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target as Node)) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      close();
+      menu.focus();
+    }
+  });
+  window.addEventListener("hashchange", close);
+  const frame = document.querySelector(".showcase");
+  if (frame && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          frame.classList.add("reveal");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.14 },
+    );
+    observer.observe(frame);
+  }
   render();
   if (!instrument.complete) instrument.addEventListener("load", render, { once: true });
   instrument.addEventListener("error", () => put("heroType", "Artwork unavailable · synthetic lamp"), {

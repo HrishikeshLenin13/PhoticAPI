@@ -1,4 +1,19 @@
 const paths: Record<string, string> = {
+  menu: "M4 8h16M4 16h16",
+  right: "m9 5 7 7-7 7",
+  back: "m15 5-7 7 7 7",
+  close: "m6 6 12 12M6 18 18 6",
+  monitor: "M4 4h16q2 0 2 2v10H2V6q0-2 2-2M9 20h6m-3-4v4M5 11h3l2-4 4 7 2-3h3",
+  list: "M9 6h12m-12 6h12M9 18h12M3 6h1m-1 6h1m-1 6h1",
+  bolt: "M14 2 4 14h7l-1 8 10-12h-7Z",
+  flask: "M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8",
+  check: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6",
+  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6",
+  sidebar: "M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M9 4v16M5 8h1m-1 4h1",
+  inspector: "M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M15 4v16m3-12h1m-1 4h1",
+  more: "M5 12h.4m6.4 0h.4m6.4 0h.4",
+  download: "M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5",
   diagonal: "M5 19 19 5M6 5h13v13",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   play: "M8 6v12l10-6z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
@@ -60,7 +75,7 @@ export function plot(values: (number | null)[], numeric: boolean) {
     ctx = c.getContext("2d")!,
     valid = values.filter((v) => v !== null);
   ctx.clearRect(0, 0, c.width, c.height);
-  ctx.strokeStyle = "#24343b";
+  ctx.strokeStyle = "#e3e5eb";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 960; i += 60) {
     ctx.beginPath();
@@ -83,7 +98,7 @@ export function plot(values: (number | null)[], numeric: boolean) {
     base = numeric ? lo - 0.1 : 0,
     span = numeric ? hi - lo + 0.2 : 255;
   ctx.beginPath();
-  ctx.strokeStyle = "#58e5ce";
+  ctx.strokeStyle = "#0071e3";
   ctx.lineWidth = 3;
   let start = true;
   values.forEach((v, i) => {

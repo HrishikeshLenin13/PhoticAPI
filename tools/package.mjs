@@ -9,6 +9,7 @@ const files = [
   "dist/server.js",
   "public/index.html",
   "public/instrument.png",
+  "public/studio.webp",
   "public/style.css",
   "public/judge.css",
   "public/workbench.css",

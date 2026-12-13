@@ -1,3 +1,4 @@
+import { workspace } from "./workspace.js";
 import { clientExample } from "./clients.js";
 import { landing } from "./landing.js";
 import { standalone, savedEvidence } from "./environment.js";
@@ -79,6 +80,7 @@ if (channel)
       try {
         devices = (await loadProfiles()).map((x) => (x.id === d?.id && !el("studio").hidden ? d : x));
         if (!el("devices").hidden) cards();
+        else if (d) desk?.update(devices, d.id);
         if (!el("rules").hidden && d) rules();
       } catch {
         toast("Could not refresh device list.");
@@ -196,6 +198,7 @@ function steps() {
 }
 calculator();
 lab();
+const desk = standalone ? null : workspace();
 const transitionReady = createMachine() !== null;
 tutorial(transitionReady);
 function newMachine() {
@@ -325,6 +328,12 @@ function monitor(on: boolean) {
   steps();
   if (d) twin(d, observations, source, monitoring);
   if (sharing) sync([]);
+  for (const [key, kind] of [
+    ["camera", "camera"],
+    ["upload", "replay"],
+    ["fixture", "synthetic"],
+  ])
+    el(key).setAttribute("aria-pressed", String(source === kind));
   put("monitor", on ? "Stop monitoring" : "Start monitoring");
   el("monitor").classList.toggle("primary", !on);
   put(
@@ -343,6 +352,7 @@ function disconnect() {
   observations.clear();
   source = null;
   pending = false;
+  el("stage").removeAttribute("aria-busy");
   ready = false;
   monitor(false);
   resetTrace();
@@ -444,9 +454,9 @@ function cards() {
           esc(x.category) +
           " · " +
           x.regions.length +
-          " regions · " +
+          (x.regions.length === 1 ? " region · " : " regions · ") +
           x.events.length +
-          " events · " +
+          (x.events.length === 1 ? " event · " : " events · ") +
           x.rules.filter((rule) => rule.enabled).length +
           " rules enabled</p>" +
           lastSeen(x) +
@@ -460,6 +470,7 @@ function cards() {
       )
       .join("") ||
     "<p>No profiles yet. Choose New device for a camera or video. Pick Try demo below to work with synthetic pixels.</p>";
+  desk?.update(devices, "");
 }
 el("cards").onclick = async (e) => {
   const id = (e.target as HTMLElement).dataset.del,
@@ -484,6 +495,7 @@ el("cards").onclick = async (e) => {
   }
 };
 function tab(id: string) {
+  desk?.tab(id);
   show("setup", id === "observe");
   for (const b of document.querySelectorAll<HTMLElement>("[data-tab]"))
     b.setAttribute("aria-pressed", String(b.dataset.tab === id));
@@ -520,9 +532,18 @@ click("copyExample", async () => {
 });
 async function route() {
   exit();
+  desk?.enter();
   const generation = routing;
   const [requested, id] = location.hash.slice(1).split("/");
-  const homeSections = ["workflow", "uses", "calculator", "developers", "studioSetup"];
+  const homeSections = [
+    "workflow",
+    "uses",
+    "calculator",
+    "developers",
+    "studioSetup",
+    "performance",
+    "overview",
+  ];
   const page =
     standalone &&
     !(
@@ -565,6 +586,8 @@ async function route() {
       ? devices.find((x) => x.id === id)
       : undefined;
   const home = !entry && page !== "devices" && page !== "device";
+  document.body.classList.toggle("working", !!entry && !judging);
+  if (entry && !judging) desk?.update(devices, entry.id);
   show("home", home);
   show("devices", !home && !entry);
   show("studio", !!entry);
@@ -593,7 +616,7 @@ async function route() {
     input("label").value = "";
     input("search").value = "";
     select("period").selectedIndex = 0;
-    show("options", false);
+    settings(false);
     recognitionOptions();
     tab("observe");
     editor();
@@ -843,11 +866,15 @@ click(
 );
 click("try", demo);
 el("tabs").onclick = (e) => {
-  const id = (e.target as HTMLElement).dataset.tab;
+  const id = (e.target as Element).closest<HTMLElement>("[data-tab]")?.dataset.tab;
   if (id) tab(id);
 };
 click("view", () => tab("events"));
-click("settings", () => show("options", el("options").hidden));
+function settings(open: boolean) {
+  show("options", open);
+  el("settings").setAttribute("aria-expanded", String(open));
+}
+click("settings", () => settings(el("options").hidden));
 click("monitor", () => {
   if (monitoring) {
     monitor(false);
@@ -863,7 +890,7 @@ click("monitor", () => {
     return;
   }
   if ((d.timing && !temporalEnabled) || (d.confirmations && !transitionReady)) {
-    show("options");
+    settings(true);
     tab("observe");
     toast("This profile requires an unavailable module. Disable it in Capture settings.");
     return;
@@ -888,6 +915,7 @@ async function connect(kind: Source, file?: File) {
   if (standalone && kind !== "synthetic") return;
   disconnect();
   pending = true;
+  el("stage").setAttribute("aria-busy", "true");
   input("disconnect").disabled = false;
   put("source", "Connecting…");
   put("health", "Connecting…");
@@ -921,6 +949,7 @@ async function connect(kind: Source, file?: File) {
     show("visionControls");
 
     pending = false;
+    el("stage").removeAttribute("aria-busy");
     source = kind;
     resetTrace();
     monitor(false);
@@ -1643,22 +1672,31 @@ function history() {
   const rows = filtered();
   timeline(rows);
   put("total", rows.length + " events · showing latest 100");
-  el("history").innerHTML =
-    rows
-      .slice(0, 100)
-      .map(
-        (e) =>
-          "<details><summary>" +
-          esc(
-            [new Date(e.timestamp).toLocaleString(), e.source, e.region, e.event_type, describe(e)].join(
-              " · ",
-            ),
-          ) +
-          "</summary><pre>" +
-          esc(JSON.stringify(e, null, 2)) +
-          "</pre></details>",
-      )
-      .join("") || "<p>No matching events.</p>";
+  const columns = ["Time", "Source", "Region", "Event", "Reading"];
+  const header =
+    '<div class="eventColumns" aria-hidden="true">' +
+    columns.map((label) => "<span>" + label + "</span>").join("") +
+    "</div>";
+  const items = rows.slice(0, 100).map((e) => {
+    const values = [
+      new Date(e.timestamp).toLocaleString(),
+      e.source,
+      e.region,
+      e.event_type,
+      describe(e),
+    ];
+    const cells = values
+      .map((value, i) => '<span><span class="sr">' + columns[i] + " </span>" + esc(value) + "</span>")
+      .join("");
+    return (
+      '<details><summary class="eventColumns">' +
+      cells +
+      '</summary><pre tabindex="0" aria-label="Event JSON">' +
+      esc(JSON.stringify(e, null, 2)) +
+      "</pre></details>"
+    );
+  });
+  el("history").innerHTML = items.length ? header + items.join("") : "<p>No matching events.</p>";
 }
 function payload() {
   put(

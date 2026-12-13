@@ -6,6 +6,7 @@ const git = (...args) => execFileSync("git", args, { maxBuffer: 64 * 1024 * 1024
 const approved = new Set([
   "public/instrument.png",
   "public/instrument.webp",
+  "public/studio.webp",
   "docs/brand/social.png",
   "docs/brand/devpost.png",
   ...["dark", "light", "mono"].flatMap((mode) =>

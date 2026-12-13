@@ -149,11 +149,11 @@ export function drawGraph(
         tx +
         " " +
         ty +
-        '" stroke="#68b3b4" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="' +
+        '" stroke="#7a889b" stroke-width="2" fill="none" marker-end="url(#tip)"/><text x="' +
         cx +
         '" y="' +
         cy +
-        '" fill="#aeccd3">×' +
+        '" fill="#515158">×' +
         e.times.length +
         "</text>"
       );
@@ -169,11 +169,11 @@ export function drawGraph(
         " " +
         y +
         ')"><rect x="-82" y="-21" width="164" height="42" rx="10" fill="' +
-        (active ? "#58e5ce" : "#13252f") +
+        (active ? "#0071e3" : "#f5f5f7") +
         '" stroke="' +
-        (n === null ? "#f8bb6b" : "#508482") +
+        (n === null ? "#995503" : "#6585aa") +
         '"/><text y="6" fill="' +
-        (active ? "#081b19" : "#effaff") +
+        (active ? "#ffffff" : "#1d1d1f") +
         '">' +
         esc((n ?? "Unknown").slice(0, 16)) +
         "</text></g>"
@@ -208,7 +208,7 @@ export function drawGraph(
     note +
     '</p><svg viewBox="0 0 640 ' +
     h +
-    '" role="img" aria-label="Directed state graph with counts" text-anchor="middle"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#68b3b4"/></marker></defs>' +
+    '" role="img" aria-label="Directed state graph with counts" text-anchor="middle"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#7a889b"/></marker></defs>' +
     links +
     nodes +
     "</svg>" +
@@ -245,7 +245,7 @@ export function timeline(events: Observation[]) {
         '<span title="' +
         esc([new Date(o.timestamp).toLocaleTimeString(), o.region, display(o)].join(" · ")) +
         '" style="background:' +
-        (o.match.reliable ? "#58e5ce" : "#e4a858") +
+        (o.match.reliable ? "#0071e3" : "#ae6306") +
         ";height:" +
         (o.evidence ? 12 + o.evidence.mean / 4 : 12) +
         '%"></span>',

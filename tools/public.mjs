@@ -58,6 +58,7 @@ ${entries.join(",\n")},
 "./field.js":e=>{e.field=()=>({active:false,stop(){},refresh(){}})},
 "./tutorial.js":e=>{e.tutorial=()=>{}},
 "./storage.js":()=>{},
+"./workspace.js":()=>{},
 "./clients.js":()=>{},
 "./publisher.js":()=>{}
 };
@@ -98,12 +99,10 @@ const html = (await readFile("public/index.html", "utf8"))
   .replace(/<link rel="stylesheet"[^>]*>/g, "")
   .replace(
     '<script type="module" src="/src/app.js"></script>',
-    () =>
-      "<style>" +
-      styles.join("\n") +
-      "\nhtml[data-standalone] body.judging header .bar:after{content:'Browser demo / No camera'}</style>",
+    () => "<style>" + styles.join("\n") + "</style>",
   )
   .replaceAll('"/favicon.svg"', () => JSON.stringify(icon))
+  .replaceAll('"/studio.webp"', JSON.stringify(await asset("studio.webp", "image/webp")))
   .replaceAll('"/logo.svg"', () => JSON.stringify(logo))
 
   .replace('href="/evidence"', 'href="#judge"')
@@ -167,7 +166,7 @@ await writeFile("site/social.png", await readFile("docs/brand/social.png"));
 await writeFile("site/vercel.json", JSON.stringify(config, null, 2) + "\n");
 await writeFile(
   "site/404.html",
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable · PhoticAPI</title><body style="background:#090d16;color:white;font:18px system-ui;padding:10%"><main><img width="62" alt="PhoticAPI" src="${icon}"><h1>Page not found</h1><p>That address isn’t part of the public demo.</p><a style="color:#68dfff" href="/">Home</a> · <a style="color:#68dfff" href="/#judge">Try Judge Mode</a></main></body></html>`,
+  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page unavailable · PhoticAPI</title><body style="background:#f5f5f7;color:#1d1d1f;font:18px system-ui;padding:10%;text-align:center"><main><img width="62" alt="PhoticAPI" src="${icon}"><h1>Page not found</h1><p>That address isn’t part of the public demo.</p><a style="color:#0066cc" href="/">Home</a> · <a style="color:#0066cc" href="/#judge">Try Judge Mode</a></main></body></html>`,
 );
 await writeFile("site/_headers", headers);
 await writeFile("release/PhoticAPI-Judge.html", html);
