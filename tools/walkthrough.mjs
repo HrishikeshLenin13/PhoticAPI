@@ -24,15 +24,16 @@ try {
       tag = document.createElement("strong"),
       caption = document.createElement("span");
     bar.style.cssText =
-      "position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;gap:24px;background:#02090c;border-bottom:1px solid #356054;color:white;font:22px/1.4 -apple-system,sans-serif;padding:24px;z-index:100;pointer-events:none";
-    tag.style.color = "#68dfff";
+      "position:fixed;bottom:116px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;display:flex;align-items:center;justify-content:center;gap:20px;background:#fffffff7;box-shadow:0 4px 28px #1d1d1f24;border:1px solid #dedee3;border-radius:30px;color:#1d1d1f;font:20px/1.4 -apple-system,system-ui,sans-serif;padding:12px 24px;z-index:100;pointer-events:none";
+    tag.style.color = "#0066cc";
     tag.textContent = "Photic Studio · Synthetic";
     caption.id = "caption";
     bar.append(tag, caption);
     document.body.append(bar);
   });
   await caption("Teach a visual signal, then inspect the events it produces.", 2500);
-  await page.click("#demo");
+  await page.click(".pitch .studioLink");
+  await page.click("#try");
   await expect(page.locator("#result")).toHaveText("Ready");
   await caption("Two example colors are already labeled. Green matches Ready.", 3000);
   await choose("Red", "Warning");
@@ -72,6 +73,10 @@ try {
   await caption("The classifier recognizes blue again using the recorded example.", 2600);
   await page.click("[data-tab=events]");
   await page.locator("#history summary").first().click();
+  await page
+    .locator("#history summary")
+    .first()
+    .evaluate((row) => row.scrollIntoView({ block: "center" }));
   await caption("Check the source, timestamp and similarity of this color observation.", 4300);
   await page.click("[data-tab=observe]");
   await choose("Digits", /^12\.4\d V$/);

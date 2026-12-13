@@ -29,9 +29,9 @@ try {
   await page.evaluate(() => {
     const bar = document.createElement("aside");
     bar.style.cssText =
-      "position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px;background:#07131a;border-bottom:1px solid #35504f;color:white;font:21px/1.4 -apple-system,sans-serif;height:62px;z-index:100;pointer-events:none";
+      "position:fixed;bottom:116px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;display:flex;align-items:center;justify-content:center;gap:20px;background:#fffffff7;box-shadow:0 4px 28px #1d1d1f24;border:1px solid #dedee3;border-radius:30px;color:#1d1d1f;font:20px/1.4 -apple-system,system-ui,sans-serif;padding:12px 24px;z-index:100;pointer-events:none";
     bar.innerHTML =
-      '<strong style="color:#68dfff">PhoticAPI · Synthetic demo</strong><span id="narration"></span>';
+      '<strong style="color:#0066cc">PhoticAPI · Synthetic demo</strong><span id="narration"></span>';
     document.body.append(bar);
   });
   await caption("A bench supply has no data port. Its front panel already shows what matters.", 3900);
