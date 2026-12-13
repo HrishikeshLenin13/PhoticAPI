@@ -11,6 +11,12 @@
 
 Here optical telemetry means obtaining measurements from ordinary visible behavior. There is no added optical transmitter or encoded communications protocol. Programming by demonstration currently consists of showing appearances and attaching labels. Rules are selected explicitly. The proposed contribution is the combination of local region calibration, interpretable rejection, persistent profiles and typed external subscriptions. Testing that combination on independent real recordings remains necessary. No priority claim is made.
 
+## Name and scope
+
+The unrelated [StateLens research paper by Guo and colleagues](https://www.cs.cmu.edu/~jbigham/pubs/pdfs/2019/statelens.pdf) reconstructs interfaces from usage video to support blind users on existing touchscreens. That project predates this hackathon. Here StateLens was an earlier working name only. PhoticAPI relies on an operator to choose a fixed region and teach visible labels, then delivers observations to programs. It does not infer a touchscreen navigation model. No affiliation or authorship connection is claimed.
+
+A fixed color rule may be easier to validate for one stable signal. In PhoticAPI a user can add examples in the same UI that exposes rejection reasons, reframe the crop, transfer a calibration and subscribe to typed events. A vendor-supported data port remains preferable where available. The defensible design contribution is this combination. Timing interpretation and state confirmation remain future participant work.
+
 ## Commercial comparisons
 
 Two vendors illustrate that camera-based metering and external data access already exist. These descriptions are from the vendors. There has been no independent head-to-head evaluation.

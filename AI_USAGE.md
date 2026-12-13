@@ -30,7 +30,7 @@ The verification used generated signals, a fake camera, a generated replay, loop
 
 Suggested project-description wording before participant additions
 
-> I used OpenAI Codex extensively to build and test StateLens, including the browser studio, spatial recognition, local event and agent services, optional Adaption tooling, fixtures, visuals and documentation. The contribution record and linked sources are in AI_USAGE.md.
+> I used OpenAI Codex extensively to build and test PhoticAPI (formerly StateLens), including the browser studio, spatial recognition, local event and agent services, optional Adaption tooling, fixtures, visuals and documentation. The contribution record and linked sources are in AI_USAGE.md.
 
 Before submission, replace this draft with a truthful final description of both the assistance and the participant's actual work. Keep the original attribution in the project description as well as in the repository.
 

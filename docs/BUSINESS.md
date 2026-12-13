@@ -14,7 +14,7 @@ A defensible asset could be a growing collection of verified device profiles, al
 
 ## Hypothetical economics
 
-Open the [interactive calculator](http://127.0.0.1:4317/#calculator) while the local server runs. Every input is editable. It estimates monthly time freed and its gross labor value less recurring costs. It does not measure cash flow, revenue or actual savings.
+Open the [interactive calculator](https://photicapi.vercel.app/#calculator) in a browser. Every input is editable. It estimates monthly time freed and its gross labor value less recurring costs. It does not measure cash flow, revenue or actual savings.
 
 - Baseline hours equal daily checks × minutes per check × working days ÷ 60.
 - Hours freed equal baseline hours × (1 − remaining manual effort ÷ 100).

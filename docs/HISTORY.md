@@ -5,9 +5,9 @@ The public history starts with two verified snapshot imports on December 12, 202
 | Chicago date | Work and evidence | Git history |
 |---|---|---|
 | December 11 | Initial implementation, fake-camera and synthetic browser checks. The surviving development log recorded eight browser passes. No standalone Phase 1 tree was available | Included in the first complete snapshot |
-| December 11–12 | Studio, numerical readers, event service, local storage, optional tooling, generated fixtures and documentation. The Phase 2 source archive contained 79 files | [First complete snapshot](https://github.com/HrishikeshLenin13/StateLens/commit/07e3a9cd6c7bd5f4035f091161a470ba9d2615f3) |
-| December 12 | Phase 3 Judge Mode, spatial reliability work, storage and transport changes and evidence. The Phase 3 archive contained 99 files | [Phase 3 snapshot](https://github.com/HrishikeshLenin13/StateLens/commit/4635e446af725c0e9d38d8fe609a43cb8e966504) |
-| December 12 onward | Release engineering, usability, analysis, security and verification | [Current commit history](https://github.com/HrishikeshLenin13/StateLens/commits/main/) |
+| December 11–12 | Studio, numerical readers, event service, local storage, optional tooling, generated fixtures and documentation. The Phase 2 source archive contained 79 files | [First complete snapshot](https://github.com/HrishikeshLenin13/PhoticAPI/commit/07e3a9cd6c7bd5f4035f091161a470ba9d2615f3) |
+| December 12 | Phase 3 Judge Mode, spatial reliability work, storage and transport changes and evidence. The Phase 3 archive contained 99 files | [Phase 3 snapshot](https://github.com/HrishikeshLenin13/PhoticAPI/commit/4635e446af725c0e9d38d8fe609a43cb8e966504) |
+| December 12 onward | Release engineering, usability, analysis, security and verification | [Current commit history](https://github.com/HrishikeshLenin13/PhoticAPI/commits/main/) |
 
 Before importing, the checkout had an unborn codex/statelens branch, zero Git objects, no valid refs, reflog entries, tags, stashes or recoverable dangling objects. The remote advertised no refs. The archived sources passed SHA-256 verification and both staged trees were checked byte for byte. Development notes, test logs and generated files establish milestones but cannot recover exact edit history or individual authorship.
 
@@ -35,3 +35,21 @@ The following work is dated December 12, 2026 in Chicago. The two earlier entrie
 ## PhoticAPI release · December 12, 2026
 
 GitHub repository 1493505240 changed its name from StateLens to [PhoticAPI](https://github.com/HrishikeshLenin13/PhoticAPI) in place. Both branches retained their original 14 commits through `d7d2c10`. See [the baseline](PHOTIC-BASELINE.md). The checkout directory, branch, IndexedDB database, profile and benchmark schema identifiers, lock names, HTTP headers and environment variables deliberately retain legacy names for compatibility.
+
+### December 12 PhoticAPI milestones
+
+| Revision | Change |
+|---|---|
+| 3520146 | Rename, vector identity and compatibility aliases |
+| d50b955 | Freeze the development and holdout generator before changing the reader |
+| 3f2b003 | Color-direction veto and constrained brightness correction |
+| 3ab34c7 | Publish the paired measurements and expose the results in Judge Mode |
+| 3c2bfa4 | Interactive optical homepage, four-step tour and browser subscriber |
+| 24c1417 | Public deployment verification and competition artwork |
+| d2071d7 | Device measurements, rejection counts and participant workshop |
+| a8985a0 | Studio feedback and working client examples |
+| 146ae47 | Prioritize event publication and report long-tail timing |
+| 133d83a | Improve audit throughput and document trust boundaries |
+| bd0942a | Accommodate slow browser startup in verification |
+
+The [remaining release history](https://github.com/HrishikeshLenin13/PhoticAPI/commits/main/) records competition materials, generated screenshots and synthetic walkthroughs. Use `git log --reverse --format="%h %aI %cI %s"` to see the original author and committer times. All release commits up to this point record AI-assisted work.

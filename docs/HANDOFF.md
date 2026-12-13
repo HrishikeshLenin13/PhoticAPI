@@ -13,7 +13,7 @@ npm ci
 npm start
 ```
 
-Open [the studio](http://127.0.0.1:4317), choose **Try demo → Tutorial** and work through Timing, Changes and Integration. Read [the contracts and pseudocode](BUILD_YOUR_CORE.md), [types](../src/types.ts) and [conditional tests](../tests/participant.test.mjs).
+Open [the studio](http://127.0.0.1:4317), choose **Open Photic Studio → Try demo → Tutorial** and work through Timing, Changes and Integration. Read [the contracts and pseudocode](BUILD_YOUR_CORE.md), [types](../src/types.ts) and [conditional tests](../tests/participant.test.mjs).
 
 - Write [personal/temporal.ts](../personal/temporal.ts) yourself. Implement `extractTemporal` on ordered read-only samples, account for uneven timing and dropouts, and return reliable finite signatures or abstain. Choose the representation, edge handling, unit scaling and sufficiency criteria. Enable `temporalEnabled` only when ready.
 - Write [personal/transitions.ts](../personal/transitions.ts) yourself. Implement `createMachine` as an independent function per region. Decide how to handle candidate changes, startup, single-frame noise, prolonged uncertainty and loss. Return a Decision with previous, current and the supplied sample time when a change is confirmed.
@@ -61,9 +61,16 @@ git status -sb
 
 Use fast-forward pushes only after committing reviewed work. Send your actual development branch to GitHub and merge the reviewed work into main before supplying the final SHA. The single-file Judge build deliberately excludes personal hooks, cameras and storage. Use the full studio to demonstrate the personal implementation.
 
+For the current branch, review `git diff -- personal tests` and stage only your own code, relevant tests and sanitized documentation. Use `git diff --cached`, then `git commit` with an accurate message followed by `git push --atomic origin HEAD:main HEAD:codex/statelens`. Stop to review any remote changes if a fast-forward is refused. Keep dated evidence of your own decisions.
+
 ## 5. Submit
 
 1. Follow the [filming plan](STORYBOARD.md). Caption the final recording. Check video permissions signed out. Keep the short synthetic walkthrough labeled as a separate software demonstration.
-2. If you approve hosting, publish only the reviewed [static output](DEPLOYMENT.md) and check the real URL. Otherwise provide the working GitHub source, video and reproducible instructions. Never supply a localhost address as a public demo.
+2. Recheck [the public tour](https://photicapi.vercel.app/#judge) while signed out. It deliberately excludes personal hooks. Demonstrate those locally on camera. Only upload reviewed [static output](DEPLOYMENT.md) when updating the site. Never supply a localhost address as a public demo.
 3. Keep Adaption disabled pending organizer confirmation and applicable sponsor eligibility. No key, credit, remote run or sponsor prize claim is needed for this release.
 4. Open [LaunchHacks V](https://launchhacks-v.devpost.com/) and use the project submission form. Confirm the team, current deadlines, rules, eligible tools and required fields. Enter the title, pitch, narrative with direct AI attribution, technologies, source URL and actual video. Add approved screenshots and demo URL if applicable. Review as a judge, submit yourself and verify receipt. Recheck the listed December 15, 2026 deadline at 6 p.m. Pacific, 8 p.m. Chicago time.
+
+
+The [official deadline](https://launchhacks-v.devpost.com/rules) displayed on December 12 is **December 15, 2026 at 8:00 pm Chicago time**. Confirm the December 11–15 creation window, team limit of four, personal eligibility, originality, permitted external tooling, AI attribution in the description, source link and accessible video. Sponsor eligibility is a separate question. Ask organizers for written confirmation before any Adaption use and obtain explicit authorization before any data transfer or credit use.
+
+Open [My projects](https://devpost.com/submit-to/21633-launchhacks-v/manage/submissions), select your entry, use the [draft](SUBMISSION.md) and [thumbnail](brand/devpost.png), complete your personal sections, remove drafting prompts, check the gallery and all URLs signed out, confirm applicable categories and submit yourself. Keep the submission confirmation. The project has not been submitted by Codex.

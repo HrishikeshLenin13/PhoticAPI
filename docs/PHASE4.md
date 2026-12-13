@@ -10,7 +10,7 @@ Two taught labels consistent with the same color direction veto correction. The 
 
 ## Fresh evaluation
 
-[The generator](../tools/light.mjs) was [committed before the correction](https://github.com/HrishikeshLenin13/StateLens/commit/f7a239a). It generates randomized hues, independent 21 × 23 crops, channel imbalance, gain, spatial gradients, ambient light and noise separately from the app renderer and the original stress harness. The same AI assistant wrote the generator and reader. This is an internal software check with new inputs. There is no independent human replication.
+[The generator](../tools/light.mjs) was [committed before the correction](https://github.com/HrishikeshLenin13/PhoticAPI/commit/f7a239a). It generates randomized hues, independent 21 × 23 crops, channel imbalance, gain, spatial gradients, ambient light and noise separately from the app renderer and the original stress harness. The same AI assistant wrote the generator and reader. This is an internal software check with new inputs. There is no independent human replication.
 
 Four fixed seeds produce 48 simulated four-label palettes. Each label gets two training crops. The threshold is 0.85. Both versions see the same evaluation crops. The known dim group spans gains of 0.45–0.80. The unknown groups use colors displaced from the palette, partial shadows, unlit lamps and near-neutral lamps. Each group has 1,200 examples. The generation policy defines truth. Actual devices may behave differently.
 
