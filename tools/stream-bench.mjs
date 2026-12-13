@@ -1,5 +1,7 @@
 // Exercise real browser storage, UI updates and a separate SSE consumer on an isolated port.
 
+import { monitorEventLoopDelay } from "node:perf_hooks";
+import { loadavg } from "node:os";
 import { chromium, expect } from "@playwright/test";
 import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -83,6 +85,9 @@ try {
     });
   };
   await page.click("[data-tab=observe]");
+  const lag = monitorEventLoopDelay({ resolution: 20 });
+  const startLoad = loadavg()[0];
+  lag.enable();
   const start = Date.now();
   await page.click("#monitor");
   const rates = [];
@@ -95,6 +100,7 @@ try {
   }
   await page.click("#monitor");
   const elapsedMs = Date.now() - start;
+  lag.disable();
   await delay(400);
   const events = await (await fetch(base + "/devices/" + id + "/events", { headers })).json();
   await memorySample();
@@ -133,6 +139,25 @@ try {
     regions: 8,
     received: readings.size,
     subscribers: clients.length,
+    diagnostics: {
+      scope:
+        "Reader process timer intervals at 20 ms resolution and host one-minute load. Includes delays outside the application. All subscribers run in this same Node process.",
+      hostLoad: { start: startLoad, end: loadavg()[0] },
+      readerTimerMs: {
+        p50: lag.percentile(50) / 1e6,
+        p95: lag.percentile(95) / 1e6,
+        max: lag.max / 1e6,
+      },
+      deliveryBySubscriberMs: clients.map((client) => {
+        const times = [...client.readings.values()].sort((a, b) => a - b);
+        return {
+          p50: quantile(times, 0.5),
+          p95: quantile(times, 0.95),
+          max: times.at(-1),
+          overOneSecond: times.filter((t) => t > 1000).length,
+        };
+      }),
+    },
     identicalStreamIds: true,
     rssAndHeapSamples: memory,
     memoryScope:

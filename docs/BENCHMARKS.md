@@ -1,6 +1,28 @@
 # Evidence ledger
 
-## Phase 4 release
+## PhoticAPI · December 12, 2026
+
+[Current held-out comparison](#frozen-candidate-3f2b003-vs-d7d2c10) · [Generation protocol](#photicapi-evaluation-protocol) · [Raw holdout](PHOTIC-LIGHT.json) · [Raw replay](PHOTIC-REPLAY.json)
+
+The [controlled optical bench](PHOTIC-CONTROLLED.json) ran in foreground Chrome 158 on Apple Silicon. Position within two pixels and color or rejection each passed 48/48, cover 1/1, dial within 0.5 units 31/31 and aligned strings 20/20. On 48 single-lamp frames, registration, crop and classification took 5.2 ms median and 17.2 ms p95. Six UI rate samples averaged 20.13 fps at a target of 20. These few, generated cases are regression checks.
+
+### Delivery and scheduling
+
+With the companion on loopback, a visible 800×480 fixture and eight overlapping regions, four SSE readers in a separate Node process saw identical, ordered IDs in each run. One region had labeled examples. Seven were deliberately untrained. Each event contains the browser creation time. The following delays end when the first subscriber parses the message. They exclude camera acquisition and recognition. Rate is the mean of sampled UI rates.
+
+| Run | Seconds | Events per reader | Median | p95 | Max | FPS |
+|---|---:|---:|---:|---:|---:|---:|
+| [Phase 4 reference](SOAK_PHASE4_REPEAT.json) | 330.877 | 2,584 | 6 ms | 14 ms | 61 ms | see trace |
+| [PhoticAPI under heavy host load](PHOTIC-STREAM.json) | 330.926 | 2,584 | 29 ms | 15,083 ms | 23,622 ms | 19.50 |
+| [Instrumented repeat](PHOTIC-REPEAT.json) | 121.466 | 952 | 12 ms | 229 ms | 2,172 ms | 19.71 |
+
+The long run retained the latest 2,000 events on the server and after a browser reload. Multi-second delays occurred while the host was heavily loaded. The repeat started the ordered publish before rendering the log and added diagnostics. The one-minute host load was 234 at the start and 173 at the end. The receiving process’s 20 ms timer hit a 715 ms maximum. Each reader still received 14 events more than a second late. The workload duration and system load differed. **There is no isolated speedup claim.** Check timestamps and discard stale observations for time-sensitive applications. Never treat this as a safety mechanism.
+
+Memory snapshots in the reports include Chrome JS heap, DOM and listeners and server RSS before forced collection. They do not bound total media memory or exclude a leak. The browser caps trace windows at 140 samples and plots at 240 values, and each region stores up to 50 examples. Event history retains 2,000 per profile. The publisher bounds its queue, fails closed on backlog and filters metadata. Work runs in the foreground. Camera loss, replay seeking, background suspension and other work on the machine can interrupt capture. Physical mobile performance and prolonged unattended operation are unverified.
+
+Reproduce on an otherwise idle host. Run `npm run bench -- docs/your-run.json` with the local studio already running, or choose a private output outside the repository. For the stream use `BENCH_SECONDS=330 npm run bench:stream -- /tmp/photic-stream.json` and repeat with 120 seconds. The tool launches its own loopback server. The current harness also reports per-client delay and reader scheduling. Do not overwrite the archived results.
+
+## Phase 4 release · historical
 
 [Engineering report and reproduction](PHASE4.md) · [New light test](LIGHT.json) · [Original regression set](RECOVERY.json) · [Controlled browser run](CONTROLLED_PHASE4.json) · [Streaming run](SOAK_PHASE4.json) · [Post-filtering repeat](SOAK_PHASE4_REPEAT.json)
 

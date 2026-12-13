@@ -1697,6 +1697,8 @@ function logBatch(events: Observation[]) {
     if (standalone && judging && e.source === "synthetic")
       eventBus.dispatchEvent(new CustomEvent("observation", { detail: e }));
   });
+  // Start the ordered write before rebuilding a potentially long visible log.
+  if (sharing) sync(out);
   void persist();
   recent();
   if (judging) {
@@ -1713,7 +1715,6 @@ function logBatch(events: Observation[]) {
     if (!active) history();
     else put("total", filtered().length + " matching · refresh to update");
   }
-  if (sharing) sync(out);
 }
 click("refresh", history);
 input("search").oninput = history;

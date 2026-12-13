@@ -1,0 +1,50 @@
+{
+  "source": "synthetic",
+  "checks": [
+    {
+      "name": "Position within 2 px",
+      "passed": 48,
+      "total": 48
+    },
+    {
+      "name": "Color or rejection under stress",
+      "passed": 48,
+      "total": 48
+    },
+    {
+      "name": "Blocked scene rejected",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "name": "Dial within 0.5 units",
+      "passed": 31,
+      "total": 31
+    },
+    {
+      "name": "Aligned digit strings",
+      "passed": 20,
+      "total": 20
+    }
+  ],
+  "workload": "48 single-LED frames, 800x480, registration + ROI + classification only",
+  "medianMs": 5.199999988079071,
+  "p95Ms": 17.19999998807907,
+  "dialMaxAbsoluteError": 0.030000000000001137,
+  "temporalEnabled": false,
+  "chrome": "158.0.8127.108",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "live": {
+    "frameRates": [
+      21.1,
+      20,
+      20,
+      20,
+      20,
+      19.7
+    ],
+    "average": 20.133333333333333,
+    "description": "Synthetic bench supply, 20 fps target, one region with lock, logging in foreground Chrome, six UI samples at 1.1 s intervals"
+  }
+}
