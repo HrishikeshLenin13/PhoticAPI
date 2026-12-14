@@ -231,6 +231,66 @@ test("participant transition interface · two independent regions use supplied c
   assert.equal(changes.filter((e) => e.previous === "A" && e.current === "B").length, 1);
 });
 
+test("participant transition module · clock resets, gaps, duplicates, and unknown recovery", {
+  skip: !createMachine(),
+}, () => {
+  const observed = (label) => ({ label, reason: "Synthetic", similarity: 1, reliable: true });
+
+  const rewound = createMachine();
+  assert.equal(rewound(observed("A"), 5000), null);
+  assert.equal(rewound(observed("B"), 5050), null);
+  assert.equal(rewound(observed("B"), 5100), null);
+  assert.equal(rewound(observed("B"), 100), null);
+  assert.equal(rewound(observed("B"), 150), null);
+  assert.equal(rewound(observed("A"), 200), null);
+  assert.equal(rewound(observed("A"), 300), null);
+  const postResetChange = rewound(observed("A"), 400);
+  assert.deepEqual(postResetChange, { previous: "B", current: "A", at: 400 });
+
+  const interrupted = createMachine();
+  assert.equal(interrupted(observed("A"), 0), null);
+  assert.equal(interrupted(observed("B"), 50), null);
+  assert.equal(interrupted(observed("B"), 100), null);
+  assert.deepEqual(interrupted(observed("B"), 1200), {
+    previous: "A",
+    current: null,
+    at: 1200,
+  });
+  assert.equal(interrupted(observed("B"), 1250), null);
+  assert.equal(interrupted(observed("B"), 1350), null);
+  assert.deepEqual(interrupted(observed("B"), 1450), {
+    previous: null,
+    current: "B",
+    at: 1450,
+  });
+
+  const uncertain = createMachine();
+  assert.equal(uncertain(observed("A"), 0), null);
+  const unknown = { label: null, reason: "Uncertain", similarity: null, reliable: false };
+  assert.equal(uncertain(unknown, 50), null);
+  assert.equal(uncertain(unknown, 500), null);
+  assert.deepEqual(uncertain(unknown, 1050), {
+    previous: "A",
+    current: null,
+    at: 1050,
+  });
+  assert.equal(uncertain(observed("A"), 1100), null);
+  assert.equal(uncertain(observed("A"), 1200), null);
+  assert.deepEqual(uncertain(observed("A"), 1300), {
+    previous: null,
+    current: "A",
+    at: 1300,
+  });
+
+  const duplicate = createMachine();
+  assert.equal(duplicate(observed("A"), 0), null);
+  assert.equal(duplicate(observed("B"), 50), null);
+  assert.equal(duplicate(observed("B"), 50), null);
+  assert.equal(duplicate(observed("A"), 100), null);
+  assert.equal(duplicate(observed("A"), 200), null);
+  assert.equal(duplicate(observed("A"), 300), null);
+});
+
 test("participant timing output reaches both training and prediction, held-out fixtures stay excluded", {
   skip: !temporalEnabled,
 }, async () => {
