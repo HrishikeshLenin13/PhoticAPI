@@ -1,5 +1,9 @@
 # PhoticAPI
 
+[Final engineering evidence](docs/FINAL.md) · [Try the false accept](https://photicapi.vercel.app/#secondLook) · [Physical test](docs/PHYSICAL_TESTING.md)
+
+On 1,200 new **synthetic** lamp crops, the advisory policy got 1,165 right versus 1,137 for the existing hybrid. False accepts fell from 35 to 2 while known-color rejections rose from 28 to 33. No automatic override. Blink-rate discrimination failed the phase audit. Hardware validation is pending.
+
 **Give the physical world an API.**
 
 [Try Judge Mode](https://photicapi.vercel.app/#judge) · [Explore the website](https://photicapi.vercel.app/) · [Watch the synthetic walkthrough](docs/judge-demo.mp4) · [Inspect the results](docs/BENCHMARKS.md)

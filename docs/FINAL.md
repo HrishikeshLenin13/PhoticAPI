@@ -113,3 +113,11 @@ Event timestamp to first subscriber p50 / p95 / p99 was **6 / 13 / 16 ms before 
 ## Boundaries for release
 
 Camera checks use synthetic or browser fixture inputs. Use [the actual device procedure](PHYSICAL_TESTING.md) and [film plan](STORYBOARD.md) before claiming hardware reliability. Keep credentials and recordings out of the project. The public build has a browser-local consumer only. [Sponsor preparation](ADAPTION.md) remains disabled pending written eligibility, funding confirmation, a real quote and explicit approval. [Draft](SUBMISSION.md) · [Rubric and missing evidence](RUBRIC.md).
+
+### Concurrent load follow-up
+
+A [90-second run](DELIVERY-LOAD.json) overlapping browser regression work delivered 704 matching IDs per subscriber at 20.00 mean fps. First-reader p50 / p95 / p99 / max was 10 / 58 / 84 / 92 ms. Reader timer intervals peaked at 130 ms. This is an additional stress observation without a matched baseline. No claim that long stalls are fixed.
+
+### Release audit
+
+The local tests exercise scoped REST and streaming, all seven read-only MCP tools, invalid feeds and profile isolation, permission denial, camera loss, replay discontinuities, numeric readers, rules, checkpoint consent and malformed model responses. Webhook tests intercept the receiver. Recheck credentials and receiver authorization in your own environment. Public browser tests require no secondary requests, database, camera or model service. The migration regression exposed a race where an empty history could be reported before durable deletion. Studio now waits for the transaction and restores the in-memory log on failure. The 2,000-event retention limit still applies. An operator must separately remove exports.

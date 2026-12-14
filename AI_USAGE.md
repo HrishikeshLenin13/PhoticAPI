@@ -87,3 +87,7 @@ At the participant’s request, OpenAI Codex redesigned the website, Judge Mode 
 Before this work, the team pushed `e804871` and `0e4d87e` with GitHub Copilot co-author trailers. They implement temporal recognition, state transitions and participant tests. Codex fast-forwarded to those commits and did not edit those files. Each contributor should describe and verify their own contribution.
 
 Under participant direction, OpenAI Codex generated the additional synthetic data, trained a local prototype model, evaluated it, and implemented the checkpoint adapter, consent workflow, Studio view, public crop explorer, automated tests and supporting documents. The Adaption connector provided read-only catalog and account discovery. No data was sent for training, no sponsor model was trained or queried for predictions, and no expense or sponsor improvement is claimed. The original hardware experiment and final submission remain with the team.
+
+## December 14 · final engineering review
+
+OpenAI Codex implemented the advisory hue and agreement check, generated synthetic evaluations, added the false accept demonstration, capture advice, timing diagnostics, scheduling changes, sharing notices, history-clear fix and tests, and drafted the final engineering and submission updates. The two participant source files and participant contract tests were preserved. Git account association is separate from personal authorship. No hardware capture, sponsor upload, sponsor training or Devpost submission was performed by Codex.

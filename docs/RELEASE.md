@@ -1,5 +1,7 @@
 # PhoticAPI 0.5 · release record
 
+[December 14 engineering review](FINAL.md) supersedes older measurements only for the explicitly paired trials. See [handoff](HANDOFF.md) before recording. Agreement is advisory, timing discrimination remains unreliable and hardware evidence is missing.
+
 [Website](https://photicapi.vercel.app/) · [Direct tour](https://photicapi.vercel.app/#judge) · [Source](https://github.com/HrishikeshLenin13/PhoticAPI) · [Physical test checklist](PHYSICAL_TESTING.md)
 
 The synthetic release is distinct from a completed competition entry. This project started as StateLens. The [baseline](PHOTIC-BASELINE.md) and [history](HISTORY.md) preserve that provenance.

@@ -1,5 +1,7 @@
 # LaunchHacks V evidence matrix
 
+**December 14 evidence update.** For innovation and technical execution, select **False accept** in [the crop explorer](https://photicapi.vercel.app/#secondLook) and inspect [paired outcomes](FINAL.md). For completion, demonstrate recovery after a camera interruption and match one real event ID. Missing evidence includes physical trials, reliable frequency discrimination, user research, independently documented participant authorship and the final video. Do not claim sponsor training.
+
 Reviewed December 12 against the [organizer rules](https://launchhacks-v.devpost.com/rules) and [official scoring chart](https://imgur.com/1x174pc). Each row links to the exact criterion in that chart. The high-band summaries below paraphrase the 15–20 point column. The other bands are 0–5, 5–10 and 10–15. The organizer also asks about societal relevance, unusual use of technology, product maturity and venture potential. No predicted score is assigned.
 
 | Official criterion | What the highest band looks for | Implemented evidence and test | Show a judge | Weakness and participant action |

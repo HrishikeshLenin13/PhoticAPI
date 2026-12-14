@@ -1,5 +1,7 @@
 # Judge distribution, local deployment and recovery
 
+For this release use Node 24+, run `npm ci` and `npm start` from the repository root and open [local Studio](http://127.0.0.1:4317/). Keep the token private. Run `npm run test:package` to verify the extracted portable runtime and `npm run test:public` with the test browsers installed to check the account-free tour.
+
 The supported installation serves the studio and companion from one IPv4 loopback process. This is the deployment used in testing. No hosted URL or cloud account is required.
 
 ## Browser-only Judge Mode

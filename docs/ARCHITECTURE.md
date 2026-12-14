@@ -1,5 +1,7 @@
 # Architecture and operating limits
 
+[Decision diagrams and failure analysis](FINAL.md). The advisory path reuses frozen crop measurements. Its output is isolated from monitoring, rules and API events. The primary classifier and participant implementations remain unchanged.
+
 The browser owns the capture session, calibration, local decisions and history. The Node process serves compiled static files and provides actual loopback access for another process. Neither the optional Python tools nor an internet connection sit in the monitoring path. See [the system diagram](../README.md#the-optical-state-compiler).
 
 ## The Optical State Compiler

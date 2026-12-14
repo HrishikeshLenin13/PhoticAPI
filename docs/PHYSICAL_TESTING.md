@@ -1,5 +1,7 @@
 # Physical-device checklist
 
+**Suggested subjects.** Frame a USB keyboard’s Caps Lock indicator with the MacBook camera. Independently check the mode by typing a letter in a blank document. An unlit lamp may be indistinguishable from cover. Record that result as a limitation. For a second subject, try a kitchen timer with aligned seven-segment digits and independently record its displayed number. Use a fresh lighting session for evaluation. Keep timing disabled for these spatial tests.
+
 **No physical validation has been performed.** These are operating instructions for exercising the software. The participant chooses and documents the research question, cases, labels, repetitions, recording groups, split assignments, scoring and acceptance criteria in [the evidence ledger](BENCHMARKS.md).
 
 ## Prepare the bench

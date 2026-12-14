@@ -1,5 +1,7 @@
 # Evidence ledger
 
+[Final paired evaluation](FINAL.md) includes negative outcomes, [per-class evidence](FINAL-evaluation.json), [phase and transition trials](TIMING.json) and matched delivery traces. Keep the previous experiments below separate.
+
 ## December 14 · Local color review
 
 A [frozen prototype model and validation policy](ADAPTIVE-PLAN.json) yielded 675 correct out of 720 in hybrid review versus 583 for the primary on those same synthetic crops. Of 300 unknowns both falsely accepted 23. The model alone reached 681 correct but missed more known colors. [Methods, limitations and per-task results](ADAPTIVE.md) · [Raw metrics](ADAPTIVE.json). Training used no sponsor credits. This is a separate generated distribution from the earlier optical holdout below.
