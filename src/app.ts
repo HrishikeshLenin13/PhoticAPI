@@ -1,3 +1,5 @@
+import { review } from "./review.js";
+import { features, reviewable } from "./adaptive.js";
 import { workspace } from "./workspace.js";
 import { clientExample } from "./clients.js";
 import { landing } from "./landing.js";
@@ -198,6 +200,7 @@ function steps() {
 }
 calculator();
 lab();
+const advisor = standalone ? null : review();
 const desk = standalone ? null : workspace();
 const transitionReady = createMachine() !== null;
 tutorial(transitionReady);
@@ -406,6 +409,7 @@ function turnOff() {
 let release: (() => void) | null = null;
 let routing = 0;
 function exit() {
+  advisor?.reset();
   routing++;
   release?.();
   release = null;
@@ -496,6 +500,7 @@ el("cards").onclick = async (e) => {
 };
 function tab(id: string) {
   desk?.tab(id);
+  if (id !== "adaptive") advisor?.leave();
   show("setup", id === "observe");
   for (const b of document.querySelectorAll<HTMLElement>("[data-tab]"))
     b.setAttribute("aria-pressed", String(b.dataset.tab === id));
@@ -503,6 +508,7 @@ function tab(id: string) {
   for (const panel of document.querySelectorAll<HTMLElement>(".panel")) panel.hidden = panel.id !== id;
   for (const btn of document.querySelectorAll<HTMLElement>("[data-tab]"))
     btn.classList.toggle("selected", btn.dataset.tab === id);
+  if (id === "adaptive") advisor?.enter();
   if (id === "field") bench.refresh();
   else bench.stop("Left device test");
   if (id === "events") {
@@ -542,6 +548,7 @@ async function route() {
     "developers",
     "studioSetup",
     "performance",
+    "secondLook",
     "overview",
   ];
   const page =
@@ -1571,6 +1578,8 @@ function analyze(now: number) {
     tr.values.push(issue ? null : numeric ? value : s.mean);
     if (tr.values.length > 240) tr.values.shift();
     if (a === r && ui) {
+      if (advisor && !judging && !numeric && !d.timing && !issue && reviewable(match))
+        advisor.observe(features(s), match, source);
       const crop = canvas("crop");
       crop.getContext("2d")!.drawImage(tr.crop, 0, 0, crop.width, crop.height);
       put(

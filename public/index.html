@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/judge.css">
     <link rel="stylesheet" href="/workbench.css">
     <link rel="stylesheet" href="/photic.css">
+    <link rel="stylesheet" href="/adaptive.css">
     <script type="module" src="/src/app.js"></script>
   </head>
   <body>
@@ -193,6 +194,20 @@
             >Explore the benchmark <i data-icon="diagonal"></i></a
           >
         </div>
+      </section>
+      <section id="secondLook" class="wrap block">
+        <h2>A second look at dim lights.</h2>
+        <p>Try the local color model on a synthetic crop. It offers a suggestion for review. The original device event stays intact.</p>
+        <div class="auditReader">
+          <canvas id="auditPixels" width="16" height="16" role="img" aria-label="Magnified synthetic lamp crop"></canvas>
+          <div>
+            <label>Lighting and appearance<select id="auditChoice"></select></label>
+            <output id="auditAnswer" aria-live="polite"></output>
+            <p id="auditReason"></p>
+          </div>
+        </div>
+        <p>On a separate 720-crop synthetic test, the Photic Engine got 583 right. With local review suggestions, 675 were correct. Both accepted 23 unfamiliar inputs. No Adaption model was used.</p>
+        <a class="featureLink" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/ADAPTIVE.md">Inspect the experiment <i data-icon="diagonal"></i></a>
       </section>
       <section class="wrap block" id="calculator">
         <div class="sectiontitle">
@@ -395,6 +410,7 @@ npm start</pre>
           <button data-tab="tutorial" title="Tutorial">
             <i data-icon="book"></i><span>Tutorial</span>
           </button>
+          <button data-tab="adaptive" title="Adaptive Intelligence"><i data-icon="pulse"></i><span>Adaptive Intelligence</span></button>
         </div>
         <details id="deviceGroup" open>
           <summary>Devices</summary>
@@ -1189,6 +1205,79 @@ npm start</pre>
             </p>
           </details>
         </div>
+      </section>
+      <section id="adaptive" class="panel" hidden aria-labelledby="reviewHeading">
+        <h2 id="reviewHeading">Adaptive Intelligence</h2>
+        <p>Review uncertain lamp colors. Suggestions never change device states, calibration or rules.</p>
+        <div class="reviewSheet">
+          <div class="between">
+            <h3>Observation inspector</h3>
+            <select id="reviewCase" aria-label="Observation to review"></select>
+          </div>
+          <div class="reviewSignal">
+            <canvas id="reviewSwatch" width="16" height="16" aria-hidden="true"></canvas>
+            <div>
+              <strong id="reviewSource"></strong>
+              <div id="reviewRgb"></div>
+            </div>
+          </div>
+          <dl class="reviewValues">
+            <div><dt>Photic Engine</dt><dd id="reviewPrimary"></dd></div>
+            <div><dt>Local reviewer</dt><dd id="reviewLocal"></dd></div>
+            <div><dt>Hybrid suggestion</dt><dd id="reviewDecision"></dd></div>
+          </dl>
+          <p id="reviewReason"></p>
+          <p id="reviewPrediction" hidden></p>
+          <div class="actions">
+            <button id="reviewAccept" class="primary">Accept suggestion</button>
+            <button id="reviewReject">Keep unknown</button>
+            <button id="reviewClear">Clear review</button>
+          </div>
+          <p id="reviewNote" role="status"></p>
+        </div>
+        <div class="reviewConnection between">
+          <div>
+            <strong>Adaption checkpoint</strong>
+            <div id="reviewStatus" role="status"></div>
+          </div>
+          <button id="reviewRefresh">Check connection</button>
+        </div>
+        <details id="reviewPrivacy">
+          <summary>Verification, privacy and limits</summary>
+          <p id="reviewVersion"></p>
+          <p>AutoScientist training and cloud calls are off. Cloud credit limit is zero.
+            Only a separately installed checkpoint on this computer can receive a request.</p>
+          <label>Manual checks allowed in this tab
+            <select id="reviewLimit">
+              <option value="0">Off</option>
+              <option value="1">1 request</option>
+              <option value="5">5 requests</option>
+              <option value="10">10 requests</option>
+            </select>
+          </label>
+          <p id="reviewCount"></p>
+          <label><input type="checkbox" id="reviewConsent" disabled>
+            Send only the eight measurements shown above to the local checkpoint once.</label>
+          <button id="reviewVerify" disabled>Verify observation</button>
+          <p id="reviewResponse" role="status"></p>
+        </details>
+        <section class="reviewBench" aria-labelledby="reviewEvidence">
+          <h3 id="reviewEvidence">Synthetic benchmarks</h3>
+          <p id="reviewDataset"></p>
+          <div class="actions">
+            <button id="reviewLoad">Open paired audit</button>
+            <input id="reviewFile" type="file" accept=".json" hidden>
+            <button id="reviewUnload" hidden>Remove audit</button>
+          </div>
+          <p id="reviewReceipt" role="status"></p>
+          <div id="reviewCharts"></div>
+          <div class="between">
+            <h3>Confusion matrix</h3>
+            <select id="reviewMethod" aria-label="Benchmark method"></select>
+          </div>
+          <dl class="reviewValues" id="reviewStats"></dl>
+          <div id="reviewMatrix"></div>
+        </section>
       </section>
       <section id="api" class="panel card pad" hidden>
         <div class="between">

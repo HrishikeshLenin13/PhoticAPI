@@ -1,3 +1,5 @@
+import { predict, decide, reviewable } from "./adaptive.js";
+import { model as reviewer, images, report } from "./weights.js";
 import { renderFixture, defaults } from "./simulation.js";
 import { readDigits } from "./digits.js";
 import { gauge } from "./vision.js";
@@ -9,6 +11,25 @@ import { eventFor } from "./model.js";
 import type { Device } from "./types.js";
 
 export function landing(fixture: () => Device) {
+  const choiceField = el("auditChoice") as HTMLSelectElement;
+  for (const c of report.cases)
+    choiceField.add(new Option(c.condition[0].toUpperCase() + c.condition.slice(1)));
+  function secondLook() {
+    const i = choiceField.selectedIndex;
+    const { x, primary, expected } = report.cases[i];
+    const ctx = canvas("auditPixels").getContext("2d")!;
+    const image = ctx.createImageData(16, 16);
+    image.data.set(Uint8Array.from(atob(images[i]), (c) => c.charCodeAt(0)));
+    ctx.putImageData(image, 0, 0);
+    const next = decide(primary, reviewable(primary) ? predict(reviewer, x) : null);
+    put(
+      "auditAnswer",
+      "Primary · " + (primary.label ?? "Unknown") + "   →   Review · " + (next ?? "Unknown"),
+    );
+    put("auditReason", primary.reason + " · Reference · " + (expected ?? "Unknown"));
+  }
+  choiceField.onchange = secondLook;
+  secondLook();
   const feed = canvas("heroFeed"),
     crop = canvas("heroCrop");
   let choice = 0;

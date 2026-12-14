@@ -43,6 +43,13 @@ try {
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), surface);
     }
     await expect(p.locator("#heroState")).toHaveText("Ready");
+    await expect(p.locator("#adaptive,[data-tab=adaptive]")).toHaveCount(0);
+    await expect(p.locator("#auditAnswer")).toHaveText(/Unknown.*amber/);
+    await p.selectOption("#auditChoice", { label: "Mixed" });
+    await expect(p.locator("#auditAnswer")).toHaveText(/Unknown.*Unknown/);
+    await p.selectOption("#auditChoice", { label: "Steady" });
+    await expect(p.locator("#auditAnswer")).toHaveText(/red.*red/);
+
     await p.locator(".showcase img").evaluate((img) => img.decode());
     await expect(p.locator(".showcase img")).toHaveJSProperty("naturalWidth", 1440);
     await p.click('[data-reader="1"]');

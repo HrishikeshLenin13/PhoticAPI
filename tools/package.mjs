@@ -11,6 +11,7 @@ const files = [
   "public/instrument.png",
   "public/studio.webp",
   "public/style.css",
+  "public/adaptive.css",
   "public/judge.css",
   "public/workbench.css",
   "public/photic.css",

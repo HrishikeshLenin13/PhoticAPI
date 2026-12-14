@@ -8,6 +8,8 @@ import { evidence } from "../dist/backend/evidence.js";
 
 const modules = [
   "app",
+  "adaptive",
+  "weights",
   "landing",
   "environment",
   "anomaly",
@@ -59,6 +61,7 @@ ${entries.join(",\n")},
 "./tutorial.js":e=>{e.tutorial=()=>{}},
 "./storage.js":()=>{},
 "./workspace.js":()=>{},
+"./review.js":()=>{},
 "./clients.js":()=>{},
 "./publisher.js":()=>{}
 };
@@ -88,6 +91,8 @@ const styles = await Promise.all(
 );
 const saved = JSON.stringify(await evidence()).replaceAll("<", "\\u003c");
 const html = (await readFile("public/index.html", "utf8"))
+  .replace(/<section id="adaptive"[\s\S]*?(?=<section id="api")/, "")
+  .replace(/<button data-tab="adaptive"[\s\S]*?<\/button>/, "")
   .replace('<html lang="en">', '<html lang="en" data-standalone>')
   .replace(
     '<meta charset="utf-8">',

@@ -654,3 +654,52 @@ body:has(#home:not([hidden])) .bar nav {
     display: none;
   }
 }
+#secondLook {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+#secondLook p {
+  max-width: 650px;
+  margin: 14px auto;
+  color: var(--subtle);
+}
+.auditReader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin: 32px auto;
+  text-align: left;
+}
+#auditPixels {
+  width: 148px;
+  height: 148px;
+  image-rendering: pixelated;
+  border-radius: 20px;
+}
+.auditReader label {
+  font-size: 13px;
+  color: var(--subtle);
+}
+#auditAnswer {
+  display: block;
+  margin-top: 14px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+#secondLook .auditReader p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+@media (max-width: 600px) {
+  .auditReader {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  #auditPixels {
+    width: 108px;
+    height: 108px;
+  }
+}

@@ -162,7 +162,7 @@ export function workspace() {
   function run(target: string) {
     if (menu.matches(":popover-open")) menu.hidePopover();
     closeSide();
-    if (["events", "rules", "api", "field", "lab", "tutorial", "observe"].includes(target)) {
+    if (["events", "rules", "api", "field", "lab", "tutorial", "adaptive", "observe"].includes(target)) {
       tabs.find((b) => b.dataset.tab === target)?.click();
       return;
     }
@@ -334,7 +334,7 @@ export function workspace() {
       e.preventDefault();
       toggleSide();
     }
-    if (e.altKey && !modified && /^Digit[1-7]$/.test(e.code)) {
+    if (e.altKey && !modified && /^Digit[1-8]$/.test(e.code)) {
       e.preventDefault();
       tabs[Number(e.code.slice(5)) - 1].click();
     }

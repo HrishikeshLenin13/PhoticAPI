@@ -66,7 +66,7 @@ test("automated WCAG A and AA audit across primary workspaces, dialogs and walkt
   await check("digits");
   await p.selectOption("#pattern", { label: "Dial" });
   await check("dial");
-  for (const panel of ["events", "rules", "api", "lab", "field", "tutorial"]) {
+  for (const panel of ["events", "rules", "api", "lab", "field", "tutorial", "adaptive"]) {
     await p.click("[data-tab=" + panel + "]");
     await check(panel);
   }

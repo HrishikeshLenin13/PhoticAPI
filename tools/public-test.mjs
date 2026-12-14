@@ -93,6 +93,13 @@ try {
         assert.equal(page.url(), address);
         if (address === url) {
           await expect(page.locator("#heroState")).toHaveText("Ready");
+          await expect(page.locator("#adaptive,[data-tab=adaptive]")).toHaveCount(0);
+          await expect(page.locator("#auditAnswer")).toHaveText(/Unknown.*amber/);
+          await page.selectOption("#auditChoice", { label: "Mixed" });
+          await expect(page.locator("#auditAnswer")).toHaveText(/Unknown.*Unknown/);
+          await page.selectOption("#auditChoice", { label: "Steady" });
+          await expect(page.locator("#auditAnswer")).toHaveText(/red.*red/);
+
           await page.locator(".showcase img").evaluate((img) => img.decode());
           await expect(page.locator(".showcase img")).toHaveJSProperty("naturalWidth", 1440);
           await page.click('[data-reader="1"]');

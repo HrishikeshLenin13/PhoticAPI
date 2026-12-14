@@ -1,0 +1,174 @@
+#adaptive {
+  --muted: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#adaptive .reviewSheet {
+  background: var(--soft);
+  padding: clamp(16px, 2vw, 26px);
+  border-radius: 16px;
+}
+#adaptive .between select {
+  width: min(100%, 276px);
+  text-overflow: ellipsis;
+}
+#adaptive .reviewSignal,
+#adaptive .reviewConnection {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block: 21px;
+}
+#reviewSwatch {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  border: 1px solid #0002;
+  flex: none;
+}
+#reviewRgb,
+#reviewStatus {
+  color: var(--subtle);
+  font-size: 13px;
+  margin-top: 4px;
+}
+#adaptive .reviewValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+#adaptive dt {
+  font-size: 13px;
+  color: var(--subtle);
+}
+#adaptive dd {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 4px 0 0;
+}
+#adaptive #reviewDecision {
+  color: #005bb9;
+}
+#adaptive #reviewNote,
+#adaptive #reviewCount,
+#adaptive #reviewResponse {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+#adaptive #reviewNote[data-reviewed="true"] {
+  color: var(--green);
+}
+#adaptive #reviewVerify {
+  margin-top: 14px;
+}
+#adaptive #reviewLimit {
+  max-width: 200px;
+}
+#adaptive .reviewBench {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+#reviewCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 20px 0 32px;
+}
+#reviewCharts figcaption {
+  font-weight: 600;
+}
+#reviewCharts .between {
+  gap: 6px;
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+#reviewCharts .between span:last-child {
+  font-weight: 550;
+}
+#reviewCharts .track {
+  border-radius: 8px;
+  height: 8px;
+  background: #ebebf0;
+  overflow: hidden;
+}
+#reviewCharts .track span {
+  display: block;
+  border-radius: inherit;
+  height: 100%;
+  background: #74747c;
+}
+#reviewCharts .track:last-child span {
+  background: var(--accent);
+}
+#adaptive #reviewStats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+}
+#adaptive table {
+  border-spacing: 3px;
+  table-layout: fixed;
+  font-size: 14px;
+  width: 100%;
+}
+#adaptive caption {
+  text-align: left;
+  margin: 16px 0 10px;
+  color: var(--subtle);
+  font-size: 13px;
+}
+#adaptive th {
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 530;
+}
+#adaptive th[scope="row"] {
+  text-align: left;
+}
+#adaptive td {
+  text-align: center;
+  padding-block: 10px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+#adaptive td.correct {
+  background: var(--tint);
+  color: #044f9d;
+  font-weight: 610;
+}
+@media (max-width: 720px) {
+  #reviewCharts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  #adaptive #reviewStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  #adaptive .between select {
+    width: 100%;
+  }
+  #adaptive .reviewValues:not(#reviewStats) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  #adaptive .reviewSheet .reviewValues > div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #adaptive .reviewSheet dd {
+    margin: 0;
+  }
+  #adaptive th {
+    font-size: 12px;
+  }
+  #adaptive .reviewSheet button {
+    flex: 1 0 auto;
+  }
+}

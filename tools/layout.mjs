@@ -42,6 +42,8 @@ try {
     }
     await page.locator("#calculator").evaluate((s) => s.scrollIntoView());
     await shot("calculator");
+    await page.locator("#secondLook").evaluate((s) => s.scrollIntoView());
+    await shot("second-look");
     await page.locator("#developers").evaluate((s) => s.scrollIntoView());
     await shot("developers");
     await page.goto(home + "#judge");
@@ -87,7 +89,7 @@ try {
     await page.click("#settings");
     await shot("settings");
     await page.click("#settings");
-    for (const key of ["events", "rules", "api", "lab", "field", "tutorial"]) {
+    for (const key of ["events", "rules", "api", "lab", "field", "tutorial", "adaptive"]) {
       await page.click('[data-tab="' + key + '"]');
       await expect(page.locator("#" + key)).toBeVisible();
       if (key === "events") {
