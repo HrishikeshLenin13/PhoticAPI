@@ -39,7 +39,7 @@ for (const split of [
     });
     const errors = results.filter((r) => r.expected !== r.predicted);
     const dim = results.filter((r) => r.condition.includes("dim"));
-    const out = (methods[method] = {
+    const out = {
       ...metrics(results),
       p99Ms: results.map((r) => r.ms).sort((a, b) => a - b)[Math.ceil(0.99 * rows.length) - 1],
       correct: rows.length - errors.length,
@@ -52,7 +52,8 @@ for (const split of [
           errors.filter((r) => r.condition === k).length,
         ]),
       ),
-    });
+    };
+    methods[method] = out;
     console.log(split, method, out.correct, out.dim, out.falseAccepts, out.falseRejects, out.errors);
   }
   const auxiliary = Object.fromEntries(

@@ -1,0 +1,370 @@
+{
+  "split": "evaluation",
+  "groups": 100,
+  "synthetic": true,
+  "inputs": "0d7b4d49e5e6c75a5e66865d1607e047b9e94d7a7d7bf71c24969e684de1e349",
+  "methods": {
+    "primary": {
+      "count": 1200,
+      "accuracy": 0.8158333333333333,
+      "classes": [
+        "red",
+        "green",
+        null,
+        "amber"
+      ],
+      "matrix": [
+        [
+          186,
+          0,
+          52,
+          0
+        ],
+        [
+          0,
+          179,
+          55,
+          0
+        ],
+        [
+          6,
+          1,
+          466,
+          27
+        ],
+        [
+          0,
+          0,
+          80,
+          148
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 238,
+          "precision": 0.96875,
+          "recall": 0.7815126050420168,
+          "f1": 0.8651162790697674
+        },
+        {
+          "label": "green",
+          "total": 234,
+          "precision": 0.9944444444444445,
+          "recall": 0.7649572649572649,
+          "f1": 0.8647342995169082
+        },
+        {
+          "label": null,
+          "total": 500,
+          "precision": 0.7136294027565084,
+          "recall": 0.932,
+          "f1": 0.808326105810928
+        },
+        {
+          "label": "amber",
+          "total": 228,
+          "precision": 0.8457142857142858,
+          "recall": 0.6491228070175439,
+          "f1": 0.7344913151364765
+        }
+      ],
+      "macroF1": 0.8181669998835199,
+      "unknownRejection": 0.932,
+      "p50Ms": 0.001458000000013726,
+      "p95Ms": 0.0020419999999603533,
+      "p99Ms": 0.0027079999999841675,
+      "correct": 979,
+      "dim": [
+        46,
+        200
+      ],
+      "falseAccepts": 34,
+      "falseRejects": 187,
+      "errors": {
+        "dim": 54,
+        "very dim": 100,
+        "overexposure": 20,
+        "glare": 9,
+        "mixed": 20,
+        "unfamiliar": 14,
+        "background": 4
+      }
+    },
+    "prototype": {
+      "count": 1200,
+      "accuracy": 0.9475,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          182,
+          0,
+          0,
+          56
+        ],
+        [
+          0,
+          234,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          223,
+          5
+        ],
+        [
+          0,
+          0,
+          2,
+          498
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 238,
+          "precision": 1,
+          "recall": 0.7647058823529411,
+          "f1": 0.8666666666666667
+        },
+        {
+          "label": "green",
+          "total": 234,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "amber",
+          "total": 228,
+          "precision": 0.9911111111111112,
+          "recall": 0.9780701754385965,
+          "f1": 0.9845474613686535
+        },
+        {
+          "label": null,
+          "total": 500,
+          "precision": 0.8908765652951699,
+          "recall": 0.996,
+          "f1": 0.9405099150141643
+        }
+      ],
+      "macroF1": 0.9479310107623711,
+      "unknownRejection": 0.996,
+      "p50Ms": 0.0105829999999969,
+      "p95Ms": 0.0185830000000351,
+      "p99Ms": 0.0232499999999618,
+      "correct": 1137,
+      "dim": [
+        159,
+        200
+      ],
+      "falseAccepts": 2,
+      "falseRejects": 61,
+      "errors": {
+        "background": 13,
+        "unfamiliar": 1,
+        "very dim": 13,
+        "dim": 28,
+        "glare": 7,
+        "mixed": 1
+      }
+    },
+    "hybrid": {
+      "count": 1200,
+      "accuracy": 0.9475,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          215,
+          0,
+          0,
+          23
+        ],
+        [
+          0,
+          234,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          223,
+          5
+        ],
+        [
+          6,
+          1,
+          28,
+          465
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 238,
+          "precision": 0.9728506787330317,
+          "recall": 0.9033613445378151,
+          "f1": 0.9368191721132898
+        },
+        {
+          "label": "green",
+          "total": 234,
+          "precision": 0.9957446808510638,
+          "recall": 1,
+          "f1": 0.997867803837953
+        },
+        {
+          "label": "amber",
+          "total": 228,
+          "precision": 0.8884462151394422,
+          "recall": 0.9780701754385965,
+          "f1": 0.9311064718162839
+        },
+        {
+          "label": null,
+          "total": 500,
+          "precision": 0.9432048681541582,
+          "recall": 0.93,
+          "f1": 0.9365558912386707
+        }
+      ],
+      "macroF1": 0.9505873347515493,
+      "unknownRejection": 0.93,
+      "p50Ms": 0.002625000000023192,
+      "p95Ms": 0.012917000000015832,
+      "p99Ms": 0.018208999999956177,
+      "correct": 1137,
+      "dim": [
+        176,
+        200
+      ],
+      "falseAccepts": 35,
+      "falseRejects": 28,
+      "errors": {
+        "unfamiliar": 15,
+        "very dim": 13,
+        "mixed": 20,
+        "dim": 11,
+        "glare": 2,
+        "background": 2
+      }
+    },
+    "agreement": {
+      "count": 1200,
+      "accuracy": 0.9708333333333333,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          210,
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          234,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          223,
+          5
+        ],
+        [
+          0,
+          0,
+          2,
+          498
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 238,
+          "precision": 1,
+          "recall": 0.8823529411764706,
+          "f1": 0.9375
+        },
+        {
+          "label": "green",
+          "total": 234,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "amber",
+          "total": 228,
+          "precision": 0.9911111111111112,
+          "recall": 0.9780701754385965,
+          "f1": 0.9845474613686535
+        },
+        {
+          "label": null,
+          "total": 500,
+          "precision": 0.9378531073446328,
+          "recall": 0.996,
+          "f1": 0.9660523763336566
+        }
+      ],
+      "macroF1": 0.9720249594255775,
+      "unknownRejection": 0.996,
+      "p50Ms": 0.01183400000002166,
+      "p95Ms": 0.013000000000033651,
+      "p99Ms": 0.015833000000043285,
+      "correct": 1165,
+      "dim": [
+        176,
+        200
+      ],
+      "falseAccepts": 2,
+      "falseRejects": 33,
+      "errors": {
+        "unfamiliar": 1,
+        "very dim": 13,
+        "glare": 7,
+        "dim": 11,
+        "background": 2,
+        "mixed": 1
+      }
+    }
+  },
+  "auxiliary": {
+    "blink Hz": {
+      "total": 100,
+      "read": 92,
+      "mae": 0.022313448641915902
+    },
+    "digit": {
+      "total": 100,
+      "read": 84,
+      "mae": 0
+    },
+    "dial degrees": {
+      "total": 100,
+      "read": 100,
+      "mae": 0.23630000000000087
+    }
+  }
+}
