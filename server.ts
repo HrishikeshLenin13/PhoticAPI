@@ -225,6 +225,7 @@ const server = createServer(async (req, res) => {
         feed.seen.add(e.id);
         feed.events.unshift(e);
         if (feed.events.length > 2000) feed.seen.delete(feed.events.pop()!.id);
+        let message: string | undefined;
         for (const c of clients) {
           if (
             (c.device && c.device !== id) ||
@@ -232,7 +233,8 @@ const server = createServer(async (req, res) => {
             (c.region && c.region !== e.region_id)
           )
             continue;
-          if (!c.res.write("data: " + JSON.stringify(e) + "\n\n")) {
+          message ??= "data: " + JSON.stringify(e) + "\n\n";
+          if (!c.res.write(message)) {
             clients.delete(c);
             c.res.end();
           }

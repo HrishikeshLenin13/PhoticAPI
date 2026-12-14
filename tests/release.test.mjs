@@ -242,3 +242,20 @@ test("SSE fixture ignores heartbeat comments, handles split UTF-8, and validates
   await assert.rejects(firstEvent(reader([bytes.slice(0, 33)])), /closed/);
   await assert.rejects(firstEvent(reader([new TextEncoder().encode("data: invalid\n\n")])), SyntaxError);
 });
+test("closing reports unacknowledged state changes including the in-flight request exactly once", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => Response.json({ failed: 0 }));
+  const pub = new Publisher(
+    d,
+    false,
+    () => assert.fail(),
+    () => {},
+  );
+  const change = { ...event, event_type: "state.changed" };
+  pub.send([change], "synthetic", true);
+  await pub.ready();
+  pub.send([change, event], "synthetic", true);
+  pub.send([change], "synthetic", true);
+  assert.equal(pub.close(), 2);
+  assert.equal(pub.close(), 0);
+  await pub.ready();
+});

@@ -153,6 +153,7 @@ try {
         return {
           p50: quantile(times, 0.5),
           p95: quantile(times, 0.95),
+          p99: quantile(times, 0.99),
           max: times.at(-1),
           overOneSecond: times.filter((t) => t > 1000).length,
         };
@@ -165,7 +166,12 @@ try {
     regionsPerSecond: (readings.size * 1000) / elapsedMs,
     serverCount: events.length,
     storageCountVerified: true,
-    ms: { p50: quantile(latencies, 0.5), p95: quantile(latencies, 0.95), max: latencies.at(-1) },
+    ms: {
+      p50: quantile(latencies, 0.5),
+      p95: quantile(latencies, 0.95),
+      p99: quantile(latencies, 0.99),
+      max: latencies.at(-1),
+    },
     displayedFps: {
       samples: rates.length,
       mean: rates.reduce((a, b) => a + b, 0) / rates.length,

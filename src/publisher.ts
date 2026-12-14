@@ -1,7 +1,8 @@
 import type { Device, Observation, Source } from "./types.js";
 export class Publisher {
   private readonly key = crypto.randomUUID();
-  private readonly pending: { body: string; notify: boolean }[] = [];
+  private readonly pending: { body: string; notify: boolean; changes: number }[] = [];
+  private outstanding = 0;
   private active?: Promise<void>;
   private closed = false;
   private get headers() {
@@ -16,6 +17,7 @@ export class Publisher {
   ) {}
   send(events: Observation[], source: Source | null, monitoring: boolean) {
     if (this.closed) return;
+    this.outstanding += events.filter((e) => e.event_type === "state.changed").length;
     const { id, name, category, rules, regions } = this.device;
     const metadata = regions.map(({ id, name, x, y, w, h, mode, unit, examples }) => ({
       id,
@@ -40,6 +42,7 @@ export class Publisher {
         ? []
         : slice.filter((e) => e.rule_id && actions.has(e.rule_id)).map((e) => e.id);
       this.pending.push({
+        changes: slice.filter((e) => e.event_type === "state.changed").length,
         notify: !!webhooks.length,
         body: JSON.stringify({
           id,
@@ -62,7 +65,7 @@ export class Publisher {
   private async drain() {
     try {
       while (this.pending.length && !this.closed) {
-        const { body, notify } = this.pending.shift()!;
+        const { body, notify, changes } = this.pending.shift()!;
         const code = notify ? this.dispatch() : "";
         const response = await fetch("/sync", {
           method: "POST",
@@ -73,6 +76,7 @@ export class Publisher {
         });
         if (!response.ok) throw Error();
         const receipt = await response.json();
+        this.outstanding -= changes;
         if (!this.closed) this.onReceipt(receipt.failed);
       }
     } catch {
@@ -91,7 +95,7 @@ export class Publisher {
     return { event: event as Observation | undefined, path, status: response.status };
   }
   close() {
-    if (this.closed) return;
+    if (this.closed) return 0;
     this.closed = true;
     this.pending.length = 0;
     void fetch("/sync", {
@@ -100,5 +104,6 @@ export class Publisher {
       body: JSON.stringify({ id: this.device.id, remove: true }),
       keepalive: true,
     }).catch(() => {});
+    return this.outstanding;
   }
 }
