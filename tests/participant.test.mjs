@@ -17,6 +17,163 @@ test("participant module · irregular 2 Hz synthetic train", { skip: !temporalEn
   assert.ok(signature.vector.length > 0 && signature.vector.every(Number.isFinite));
   assert.ok(!extractTemporal(samples.slice(0, 1))?.reliable);
 });
+
+test("participant module · estimates frequency duty pulse and rejects noise or constant light", {
+  skip: !temporalEnabled,
+}, () => {
+  const square = (hz, duty, duration = 2400, dt = 20) => {
+    const period = 1000 / hz;
+    const samples = [];
+    for (let t = 0; t <= duration; t += dt) {
+      const phase = (t % period) / period;
+      const level = phase < duty ? 220 : 40;
+      const noise = t % 200 === 0 ? 3 : 0;
+      const data = new Uint8ClampedArray(16).fill(level + noise);
+      samples.push(sample({ data, width: 2, height: 2 }, t));
+    }
+    return samples;
+  };
+
+  const fast = extractTemporal(square(4, 0.25));
+  assert.ok(fast?.reliable);
+  assert.ok(Math.abs(fast.hz - 4) < 0.25);
+  assert.ok(fast.duty !== undefined);
+  assert.ok(Math.abs(fast.duty - 0.25) < 0.12);
+  assert.ok(fast.pulseMs !== undefined);
+  assert.ok(Math.abs(fast.pulseMs - 62.5) < 50);
+
+  const slow = extractTemporal(square(1, 0.7, 3200));
+  assert.ok(slow?.reliable);
+  assert.ok(Math.abs(slow.hz - 1) < 0.15);
+  assert.ok(slow.duty !== undefined);
+  assert.ok(Math.abs(slow.duty - 0.7) < 0.12);
+
+  const constant = Array.from({ length: 100 }, (_, i) => {
+    const data = new Uint8ClampedArray(16).fill(128);
+    return sample({ data, width: 2, height: 2 }, i * 30);
+  });
+  assert.equal(extractTemporal(constant), null);
+
+  const descending = [...square(2, 0.5)].reverse();
+  assert.equal(extractTemporal(descending), null);
+
+  const missing = square(2, 0.5).filter((_, i) => i < 10 || i > 118);
+  assert.ok(!extractTemporal(missing)?.reliable);
+});
+
+test("participant module · known frequencies duties boundaries and adversarial signals", {
+  skip: !temporalEnabled,
+}, () => {
+  const square = ({
+    hz,
+    duty,
+    dt = 10,
+    duration = 4000,
+    phaseOffset = 0,
+  }) => {
+    const period = 1000 / hz;
+    return Array.from({ length: Math.floor(duration / dt) + 1 }, (_, i) => {
+      const t = i * dt;
+      const phase = ((t / period + phaseOffset) % 1 + 1) % 1;
+      const data = new Uint8ClampedArray(16).fill(phase < duty ? 220 : 40);
+      return sample({ data, width: 2, height: 2 }, t);
+    });
+  };
+
+  for (const [hz, duty] of [[1, 0.25], [2, 0.5], [4, 0.1], [8, 0.75]]) {
+    const result = extractTemporal(square({ hz, duty, dt: 10 }));
+    assert.ok(result?.reliable, `${hz} Hz / ${duty} duty should be reliable`);
+    assert.ok(Math.abs(result.hz - hz) < 0.2, `${hz} Hz estimate: ${result.hz}`);
+    assert.ok(result.duty !== undefined, `${hz} Hz / ${duty} duty should expose pulse duty`);
+    assert.ok(Math.abs(result.duty - duty) < 0.12, `${hz} Hz duty estimate: ${result.duty}`);
+    assert.ok(result.pulseMs !== undefined);
+    assert.ok(Math.abs(result.pulseMs - (1000 * duty) / hz) < 45);
+  }
+
+  const shortPulse = extractTemporal(square({ hz: 2, duty: 0.04, dt: 5, duration: 3000 }));
+  assert.ok(shortPulse?.reliable);
+  assert.ok(Math.abs(shortPulse.hz - 2) < 0.2);
+  assert.ok(shortPulse.pulseMs !== undefined);
+  assert.ok(Math.abs(shortPulse.pulseMs - 20) <= 15);
+
+  const longPulse = extractTemporal(square({ hz: 1, duty: 0.9, dt: 10, duration: 4000 }));
+  assert.ok(longPulse?.reliable);
+  assert.ok(Math.abs(longPulse.hz - 1) < 0.15);
+  assert.ok(longPulse.duty !== undefined);
+  assert.ok(Math.abs(longPulse.duty - 0.9) < 0.12);
+
+  const beginsOn = extractTemporal(square({
+    hz: 2,
+    duty: 0.5,
+    dt: 20,
+    duration: 3000,
+    phaseOffset: 0.75,
+  }));
+  assert.ok(beginsOn?.reliable);
+  assert.ok(Math.abs(beginsOn.hz - 2) < 0.15);
+  assert.ok(beginsOn.duty !== undefined);
+  assert.ok(Math.abs(beginsOn.duty - 0.5) < 0.12);
+
+  const endsOn = extractTemporal(square({
+    hz: 1,
+    duty: 0.5,
+    dt: 10,
+    duration: 2250,
+  }));
+  assert.ok(endsOn?.reliable);
+  assert.ok(Math.abs(endsOn.hz - 1) < 0.15);
+
+  const irregular = square({ hz: 2, duty: 0.4, dt: 20, duration: 4000 });
+  const irregularSamples = irregular.filter((_, i) => i % 3 !== 0);
+  for (let i = 1; i < irregularSamples.length; i++) {
+    if (i % 2 === 0) irregularSamples[i] = { ...irregularSamples[i], t: irregularSamples[i].t + 11 };
+  }
+  const irregularResult = extractTemporal(irregularSamples);
+  assert.ok(irregularResult?.reliable);
+  assert.ok(Math.abs(irregularResult.hz - 2) < 0.3);
+
+  const withMissingFrames = square({ hz: 2, duty: 0.5, dt: 20, duration: 4000 })
+    .filter((sample) => sample.t < 1200 || sample.t > 1800);
+  const missingResult = extractTemporal(withMissingFrames);
+  assert.ok(missingResult?.reliable);
+  assert.ok(Math.abs(missingResult.hz - 2) < 0.15);
+  assert.ok(missingResult.duty !== undefined);
+  assert.ok(Math.abs(missingResult.duty - 0.5) < 0.12);
+
+  const isolatedSpike = square({ hz: 2, duty: 0.5, dt: 20, duration: 3000 })
+    .map((item, i) => i === 37 ? { ...item, mean: 255, median: 255, rgb: [255, 255, 255], bright: 1 } : item);
+  const spikeResult = extractTemporal(isolatedSpike);
+  assert.ok(spikeResult?.reliable);
+  assert.ok(Math.abs(spikeResult.hz - 2) < 0.15);
+
+  const consecutiveNoise = square({ hz: 2, duty: 0.5, dt: 20, duration: 3000 })
+    .map((item) =>
+      item.t >= 780 && item.t <= 900
+        ? { ...item, mean: 220, median: 220, rgb: [220, 220, 220], bright: 1 }
+        : item,
+    );
+  assert.equal(extractTemporal(consecutiveNoise), null);
+
+  const gradualDrift = Array.from({ length: 241 }, (_, i) => {
+    const level = 40 + i;
+    const data = new Uint8ClampedArray(16).fill(Math.min(255, level));
+    return sample({ data, width: 2, height: 2 }, i * 10);
+  });
+  assert.equal(extractTemporal(gradualDrift), null);
+
+  const underSampled = square({ hz: 8, duty: 0.5, dt: 250, duration: 4000 });
+  assert.equal(extractTemporal(underSampled), null);
+
+  assert.equal(extractTemporal(square({ hz: 2, duty: 0.5, dt: 20, duration: 100 })), null);
+  assert.equal(extractTemporal(Array.from({ length: 100 }, (_, i) => {
+    const data = new Uint8ClampedArray(16).fill(128);
+    return sample({ data, width: 2, height: 2 }, i * 30);
+  })), null);
+  assert.equal(extractTemporal([
+    sample({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(40) }, 100),
+    sample({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(220) }, 50),
+  ]), null);
+});
 test("participant module · rejects a one-frame spike and repeated decisions", {
   skip: !createMachine(),
 }, () => {
