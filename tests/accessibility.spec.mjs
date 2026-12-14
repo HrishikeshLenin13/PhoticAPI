@@ -24,6 +24,17 @@ test("automated WCAG A and AA audit across primary workspaces, dialogs and walkt
     for (const width of [320, 390, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 850 });
       const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (name === "dial") {
+        const sizes = await p.locator("#dial input").evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const { width, height } = node.getBoundingClientRect();
+            return { id: node.id, width, height };
+          }),
+        );
+        expect(sizes).toHaveLength(5);
+        for (const size of sizes)
+          if (size.width < 24 || size.height < 24) errors.push([name, width, size]);
+      }
       if (overflow > 1) errors.push([name, width, "overflow", overflow]);
     }
   }

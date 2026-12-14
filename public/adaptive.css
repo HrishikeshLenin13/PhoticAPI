@@ -172,3 +172,14 @@
     flex: 1 0 auto;
   }
 }
+
+/* Local Studio inspector. Keep dial controls usable as the split pane animates. */
+#editor #dial .assumptions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  padding-inline: 0;
+}
+#editor #dial input {
+  width: 100%;
+  min-width: 48px;
+  min-height: 32px;
+}

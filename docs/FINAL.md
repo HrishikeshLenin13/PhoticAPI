@@ -121,3 +121,5 @@ A [90-second run](DELIVERY-LOAD.json) overlapping browser regression work delive
 ### Release audit
 
 The local tests exercise scoped REST and streaming, all seven read-only MCP tools, invalid feeds and profile isolation, permission denial, camera loss, replay discontinuities, numeric readers, rules, checkpoint consent and malformed model responses. Webhook tests intercept the receiver. Recheck credentials and receiver authorization in your own environment. Public browser tests require no secondary requests, database, camera or model service. The migration regression exposed a race where an empty history could be reported before durable deletion. Studio now waits for the transaction and restores the in-memory log on failure. The 2,000-event retention limit still applies. An operator must separately remove exports.
+
+A repeated accessibility audit caught five dial fields shrinking to 22 px during pane resizing. Studio now wraps them to fit the inspector. The accessibility test also measures all five controls at 320, 390, 768, 1024 and 1440 pixels. Automated coverage cannot verify every screen reader or input device.
