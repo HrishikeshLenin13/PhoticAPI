@@ -1803,14 +1803,28 @@ input("search").oninput = history;
 select("period").onchange = history;
 click("json", () => download("events.json", filtered()));
 click("csv", () => download("events.csv", csv(filtered())));
-click("clear", () => {
+click("clear", async () => {
   if (!confirm("Clear the entire log for this device?")) return;
   monitor(false);
   turnOff();
-  d.events = [];
-  void persist();
-  recent();
-  history();
+  const device = d,
+    previous = device.events;
+  const button = input("clear");
+  button.disabled = true;
+  put("total", "Clearing history…");
+  device.events = [];
+  try {
+    if (!judging) await save(device);
+  } catch {
+    device.events = [...device.events, ...previous].slice(0, 2000);
+    toast("Could not clear history. Check browser storage and try again.");
+  } finally {
+    button.disabled = false;
+  }
+  if (device === d) {
+    recent();
+    history();
+  }
 });
 click("profile", () =>
   download("device.json", {
