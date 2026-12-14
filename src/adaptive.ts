@@ -59,3 +59,39 @@ export function decide(primary: Match, secondary: Color): string | null {
   if (!reviewable(primary) || !secondary || !colors.includes(secondary)) return null;
   return secondary;
 }
+
+// Reference lamp palette only. A reliable primary may survive an abstaining
+// prototype if the crop is uniform and its hue remains close under scalar gain.
+export function agreement(primary: Match, secondary: Color, x: Evidence): Color {
+  if (!validEvidence(x)) return null;
+  if (secondary && colors.includes(secondary))
+    return primary.reliable
+      ? primary.label === secondary
+        ? secondary
+        : null
+      : reviewable(primary)
+        ? secondary
+        : null;
+  if (!primary.reliable || secondary !== null) return null;
+  const [r, g, b, ...cells] = x;
+  const hi = Math.max(r, g, b),
+    range = hi - Math.min(r, g, b);
+  const deviation = cells.pop()!;
+  if (
+    range < 24 ||
+    range < 0.45 * hi ||
+    deviation > 0.12 * range ||
+    Math.max(...cells) - Math.min(...cells) > 0.15 * range
+  )
+    return null;
+  const hue = 60 * (hi === r ? (g - b) / range : hi === g ? 2 + (b - r) / range : 4 + (r - g) / range);
+  const lamp =
+    Math.abs(hue) <= 12
+      ? "red"
+      : Math.abs(hue - 36) <= 10
+        ? "amber"
+        : Math.abs(hue - 130) <= 20
+          ? "green"
+          : null;
+  return primary.label === lamp ? lamp : null;
+}
