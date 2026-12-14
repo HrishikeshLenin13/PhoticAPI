@@ -11,6 +11,8 @@ if (
   report.version !== model.version
 )
   throw Error("Unmatched frozen audit");
+const conflict = rows.find((r) => r.condition === "mixed" && r.primary.reliable);
+report.cases.push({ ...compact(conflict), condition: "mixed" });
 const images = report.cases.map((c) => {
   const row = rows.find((r) => JSON.stringify(compact(r)) === JSON.stringify(c));
   if (!row) throw Error("Unknown synthetic case");

@@ -54,7 +54,7 @@
           <h1>Give the physical world an API.</h1>
           <p>
             Teach a camera to read a light, display or dial.<br>
-            Get an event your software can use.
+            Get software events without modifying the machine.
           </p>
           <div class="actions">
             <a class="btn primary big" id="judge" href="#judge"
@@ -206,8 +206,8 @@
             <p id="auditReason"></p>
           </div>
         </div>
-        <p>On a separate 720-crop synthetic test, the Photic Engine got 583 right. With local review suggestions, 675 were correct. Both accepted 23 unfamiliar inputs. No Adaption model was used.</p>
-        <a class="featureLink" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/ADAPTIVE.md">Inspect the experiment <i data-icon="diagonal"></i></a>
+        <p>Select False accept to see what happens when two lights look like one. On 1,200 new synthetic crops, the original reader got 979 right, local review got 1,137 and agreement got 1,165. Agreement still accepted 2 of 500 unknowns.</p>
+        <a class="featureLink" href="https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/FINAL.md">Inspect the experiment <i data-icon="diagonal"></i></a>
       </section>
       <section class="wrap block" id="calculator">
         <div class="sectiontitle">
@@ -529,7 +529,7 @@ npm start</pre>
               >
               <p>Reconnect the camera to apply a new width or input.</p>
               <label id="timingControl" hidden
-                ><input id="timing" type="checkbox"> Use temporal signatures for this profile</label
+                ><input id="timing" type="checkbox"> Use temporal signatures for this profile · Experimental. Different blink rates can match. Avoid automating by frequency.</label
               >
               <label id="stateControl" hidden
                 ><input id="confirmations" type="checkbox"> Confirm state changes for this profile</label
@@ -712,7 +712,7 @@ npm start</pre>
                 <div>
                   <strong id="result" aria-live="polite" aria-atomic="true">Waiting</strong>
                   <div id="reason"></div>
-                  <div id="channels" class="tiny"></div>
+                  <div id="channels" class="tiny"></div><div id="captureTip" class="tiny"></div>
                 </div>
               </div>
               <div id="teach">
@@ -1147,7 +1147,7 @@ npm start</pre>
             <h3>How well does it generalize?</h3>
             <a class="btn" href="/evidence" download="PhoticAPI-evidence.json">Download JSON</a>
           </div>
-          <div id="jMetrics" role="status"></div>
+          <div id="jMetrics" role="status"></div><a class="featureLink" href="#secondLook">Compare dim and misleading signals on the overview</a>
           <p>
             The frozen holdout uses 48 new four-color palettes. Of 42 false accepts, 41 were unfamiliar
             colors and one was a shadow. The earlier crops were reused. These tests are synthetic.

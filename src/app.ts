@@ -295,6 +295,7 @@ const bench = field(
 function blank() {
   el("result").classList.remove("uncertain");
   put("channels", "");
+  put("captureTip", "");
   put("result", "Sampling…");
   put("reason", "Select a source and region");
   canvas("crop").getContext("2d")!.clearRect(0, 0, 32, 32);
@@ -395,11 +396,15 @@ function startSharing(events: Observation[] = []) {
 }
 function turnOff() {
   input("dispatchKey").value = "";
-  publisher?.close();
+  const outstanding = publisher?.close();
   publisher = undefined;
   sharing = false;
   put("share", "Enable sharing");
-  put("shareStatus", "Private");
+  const warning = outstanding
+    ? outstanding + " state changes unacknowledged. Check local history before retrying."
+    : "";
+  if (warning) toast(warning);
+  put("shareStatus", warning || "Private");
   if (judging) {
     input("jRead").disabled = false;
     put("jRead", "Share & read local API");
@@ -1414,8 +1419,11 @@ el("train").onsubmit = (e) => {
 let lastTwin = 0;
 function analyze(now: number) {
   if (judging && currentStep === 4) return;
-  if (!source || pending || drag || now - lastTick < 1000 / Number(select("fps").value) - 2) return;
-  lastTick = now;
+  if (!source || pending || drag) return;
+  const interval = 1000 / Number(select("fps").value);
+  if (now - lastTick < interval - 2) return;
+  // Keep the sampling deadline aligned across refresh jitter. Never replay missed frames.
+  lastTick = lastTick && now - lastTick < interval * 1.5 ? lastTick + interval : now;
   if (source === "synthetic") {
     renderFixture(feed, pattern(), scene, Math.max(0, now - fixtureStart));
     const fps = Number(select("fps").value);
@@ -1596,6 +1604,33 @@ function analyze(now: number) {
       put(
         "channels",
         numeric ? "" : "RGB " + s.rgb.map(Math.round).join(" · ") + "   /   luma " + Math.round(s.mean),
+      );
+      const span = t - (tr.samples[0]?.t ?? t);
+      put(
+        "captureTip",
+        judging || source === "synthetic"
+          ? ""
+          : issue
+            ? undersized
+              ? "Move closer or enlarge the selection."
+              : "Center the crop and reset scene lock."
+            : Math.max(...s.rgb) < 24
+              ? "Check for cover or low light. Compare with the powered state."
+              : Math.min(...s.rgb) > 240
+                ? "Reduce glare or lower exposure."
+                : Math.abs(dx) + Math.abs(dy) > 0.025
+                  ? "Stabilize the camera and check the crop."
+                  : numeric
+                    ? "Keep the full scale in frame. Verify against a second reading."
+                    : d.timing && span > 1000 && (1000 * (tr.samples.length - 1)) / span < 15
+                      ? "Low frame rate. Raise capture rate and check for missed pulses."
+                      : match.reason === "Ambiguous match"
+                        ? "Isolate one signal. Record distinct states again."
+                        : tr.model.length < 2
+                          ? "Teach a second example under different lighting."
+                          : !a.examples.some((e) => e.held)
+                            ? "Record a held-out example to check a fresh reading."
+                            : "",
       );
       plot(tr.values, numeric);
     }

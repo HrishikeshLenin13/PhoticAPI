@@ -16,7 +16,7 @@ const tour = [
   [
     standalone ? "From a light to a browser event" : "From a light to a local event",
     standalone
-      ? "Warning triggers a log rule with a five-second cooldown. Select Read browser API for a live event. The full studio also supports HTTP and streaming."
+      ? "Select Read browser API and compare event IDs. This consumer runs in your browser. External HTTP and streaming require local Studio."
       : "Warning triggers a log rule with a five-second cooldown. Select Share & read local API to fetch this session’s event from the local server.",
     "Read numbers",
   ],

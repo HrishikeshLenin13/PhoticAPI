@@ -1,4 +1,12 @@
-import { colors, decide, predict, reviewable, validEvidence, type Color } from "./adaptive.js";
+import {
+  agreement,
+  colors,
+  decide,
+  predict,
+  reviewable,
+  validEvidence,
+  type Color,
+} from "./adaptive.js";
 import { canvas, show, click, el, input, put, select } from "./ui.js";
 import { images, model, report } from "./weights.js";
 import type { Match } from "./types.js";
@@ -316,7 +324,9 @@ export function review() {
         " · Quadrant luma " +
         c.x.slice(3, 7).join(" / ") +
         " · Deviation " +
-        c.x[7],
+        c.x[7] +
+        " · Lamp agreement (advisory) · " +
+        label(agreement(c.primary, predict(model, c.x), c.x)),
     );
     put("reviewPrimary", label(c.primary.label));
     put("reviewLocal", reviewable(c.primary) ? label(secondary) : "Skipped");
@@ -494,7 +504,9 @@ export function review() {
             new Option(
               c.source
                 ? "Last uncertain observation"
-                : c.condition + " · Example " + (i + 1 - (latest ? 1 : 0)),
+                : (c.primary.reliable && c.expected === null ? "False accept" : c.condition) +
+                    " · Example " +
+                    (i + 1 - (latest ? 1 : 0)),
             ),
         ),
       );

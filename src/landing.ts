@@ -1,4 +1,4 @@
-import { predict, decide, reviewable } from "./adaptive.js";
+import { agreement, predict, decide, reviewable } from "./adaptive.js";
 import { model as reviewer, images, report } from "./weights.js";
 import { renderFixture, defaults } from "./simulation.js";
 import { readDigits } from "./digits.js";
@@ -13,7 +13,13 @@ import type { Device } from "./types.js";
 export function landing(fixture: () => Device) {
   const choiceField = el("auditChoice") as HTMLSelectElement;
   for (const c of report.cases)
-    choiceField.add(new Option(c.condition[0].toUpperCase() + c.condition.slice(1)));
+    choiceField.add(
+      new Option(
+        c.expected === null && c.primary.reliable
+          ? "False accept"
+          : c.condition[0].toUpperCase() + c.condition.slice(1),
+      ),
+    );
   function secondLook() {
     const i = choiceField.selectedIndex;
     const { x, primary, expected } = report.cases[i];
@@ -26,7 +32,15 @@ export function landing(fixture: () => Device) {
       "auditAnswer",
       "Primary · " + (primary.label ?? "Unknown") + "   →   Review · " + (next ?? "Unknown"),
     );
-    put("auditReason", primary.reason + " · Reference · " + (expected ?? "Unknown"));
+    put(
+      "auditReason",
+      "Agreement · " +
+        (agreement(primary, predict(reviewer, x), x) ?? "Unknown") +
+        " · " +
+        primary.reason +
+        " · Reference · " +
+        (expected ?? "Unknown"),
+    );
   }
   choiceField.onchange = secondLook;
   secondLook();

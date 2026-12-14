@@ -95,6 +95,8 @@ try {
           await expect(page.locator("#heroState")).toHaveText("Ready");
           await expect(page.locator("#adaptive,[data-tab=adaptive]")).toHaveCount(0);
           await expect(page.locator("#auditAnswer")).toHaveText(/Unknown.*amber/);
+          await page.selectOption("#auditChoice", { label: "False accept" });
+          await expect(page.locator("#auditReason")).toContainText("Agreement · Unknown");
           await page.selectOption("#auditChoice", { label: "Mixed" });
           await expect(page.locator("#auditAnswer")).toHaveText(/Unknown.*Unknown/);
           await page.selectOption("#auditChoice", { label: "Steady" });
