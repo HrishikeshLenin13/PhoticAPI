@@ -2,7 +2,7 @@
 
 The software is ready for synthetic review. The [rules](https://launchhacks-v.devpost.com/rules) require participant code and an attribution in the project description. Work in your own voice and record what you actually changed. A commit associated with your account does not establish who wrote the code.
 
-## 1. Open the project and write the two algorithms
+## 1. Verify the team’s two algorithms
 
 From this checkout, run the following in Terminal. Use the address it prints. If the studio is already running, use that instance or set `PORT=4321 npm start` in a new terminal. Keep the bearer token private.
 
@@ -15,9 +15,7 @@ npm start
 
 Open [the studio](http://127.0.0.1:4317), choose **Open Photic Studio → Try demo → Tutorial** and work through Timing, Changes and Integration. Read [the contracts and pseudocode](BUILD_YOUR_CORE.md), [types](../src/types.ts) and [conditional tests](../tests/participant.test.mjs).
 
-- Write [personal/temporal.ts](../personal/temporal.ts) yourself. Implement `extractTemporal` on ordered read-only samples, account for uneven timing and dropouts, and return reliable finite signatures or abstain. Choose the representation, edge handling, unit scaling and sufficiency criteria. Enable `temporalEnabled` only when ready.
-- Write [personal/transitions.ts](../personal/transitions.ts) yourself. Implement `createMachine` as an independent function per region. Decide how to handle candidate changes, startup, single-frame noise, prolonged uncertainty and loss. Return a Decision with previous, current and the supplied sample time when a change is confirmed.
-- Add your own tests and reasoning. Keep genuine incremental commits as you work. Ask for a review of your source diff, design choices and redacted test output before relying on those implementations. This release has no completed personal implementation to review.
+The team added [timing and transitions](https://github.com/HrishikeshLenin13/PhoticAPI/commit/e804871) and [clock-reset handling](https://github.com/HrishikeshLenin13/PhoticAPI/commit/0e4d87e). Both commits include Copilot co-authorship. Preserve them. Review [the timing implementation](../personal/temporal.ts), [state machine](../personal/transitions.ts) and [tests](../tests/participant.test.mjs) with the authors. Record the division of work and AI assistance accurately.
 
 In a second terminal, use the same project directory.
 
@@ -31,7 +29,7 @@ npm run e2e
 git diff -- personal tests
 ```
 
-After completing both modules, require all six participant contracts to run and pass with zero skips. Reload Tutorial and select **Run interface checks**. A literal-output fixture is only a wiring test. In a new studio profile open **Monitor → Capture settings** and enable both options. Teach new sequences. Confirm the actual `state.changed` events, timestamps and graph with the graph preview off. Compare against the spatial profile on your own evaluation material.
+Require all nine participant tests to run and pass with zero skips. Reload Tutorial and select **Run interface checks**. A literal-output fixture is only a wiring test. In a new Studio profile open **Monitor → Capture settings** and enable **Use temporal signatures for this profile** and **Confirm state changes for this profile**. Teach new sequences. Confirm the actual `state.changed` events, timestamps and graph with the graph preview off. Compare against the spatial profile on your own evaluation material.
 
 ## 2. Own the experiment
 
@@ -67,9 +65,9 @@ For the current branch, review `git diff -- personal tests` and stage only your 
 
 1. Follow the [filming plan](STORYBOARD.md). Caption the final recording. Check video permissions signed out. Keep the short synthetic walkthrough labeled as a separate software demonstration.
 2. Recheck [the public tour](https://photicapi.vercel.app/#judge) while signed out. It deliberately excludes personal hooks. Demonstrate those locally on camera. Only upload reviewed [static output](DEPLOYMENT.md) when updating the site. Never supply a localhost address as a public demo.
-3. Keep Adaption disabled pending organizer confirmation and applicable sponsor eligibility. No key, credit, remote run or sponsor prize claim is needed for this release.
+3. Use the [local synthetic audit](ADAPTIVE.md) independently. Keep sponsor uploads and training paused until eligibility, credit provenance, a quote and explicit approval are recorded. Do not delay the main submission for the [conditional sponsor demo](ADAPTION.md#conditional-demonstration).
 4. Open [LaunchHacks V](https://launchhacks-v.devpost.com/) and use the project submission form. Confirm the team, current deadlines, rules, eligible tools and required fields. Enter the title, pitch, narrative with direct AI attribution, technologies, source URL and actual video. Add approved screenshots and demo URL if applicable. Review as a judge, submit yourself and verify receipt.
 
-The [official deadline](https://launchhacks-v.devpost.com/rules) checked on December 13 is **December 15, 2026 at 8:00 pm Chicago time**. Confirm the December 11–15 creation window, team limit of four, personal eligibility, originality, permitted external tooling, AI attribution in the description, source link and accessible video. Sponsor eligibility is a separate question. Ask organizers for written confirmation before any Adaption use and obtain explicit authorization before any data transfer or credit use.
+The [official deadline](https://launchhacks-v.devpost.com/rules) checked on December 13 is **December 15, 2026 at 8:00 pm Chicago time**. Confirm the December 11–15 creation window, team limit of four, personal eligibility, originality, permitted external tooling, AI attribution in the description, source link and accessible video. Sponsor eligibility is a separate question. Ask organizers for written confirmation before any sponsor upload or training and obtain explicit authorization before any data transfer or credit use.
 
 Open [My projects](https://devpost.com/submit-to/21633-launchhacks-v/manage/submissions), select your entry, use the [draft](SUBMISSION.md) and [thumbnail](brand/devpost.png), complete your personal sections, remove drafting prompts, check the gallery and all URLs signed out, confirm applicable categories and submit yourself. Keep the submission confirmation. The project has not been submitted by Codex.

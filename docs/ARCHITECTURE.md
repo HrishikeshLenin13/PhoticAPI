@@ -19,9 +19,10 @@ flowchart TB
     G["Camera / replay / labeled fixture"] --> H["Region and optional registration"]
     H --> I["Spatial samples"]
     I --> J["Example comparison / digits / dial"]
-    I -. "participant timing hook pending" .-> J
+    I -. "optional temporal signatures" .-> J
     J --> K["signal.observed"]
-    K -. "participant confirmation hook pending" .-> L["state.changed"]
+    K -. "optional state confirmation" .-> L["state.changed"]
+    J -. "eligible steady lamp rejection" .-> Q["Adaptive Intelligence · manual review"]
     K --> M["Rules and bounded IndexedDB history"]
     L -.-> M
     M --> N["Opt-in loopback companion"]
@@ -76,6 +77,10 @@ On rejected spatial matches only, a [bounded gain fit](PHASE4.md) tests whether 
 
 ## State and rules
 
+The team added [temporal recognition](../personal/temporal.ts) and [transition confirmation](../personal/transitions.ts) in [e804871](https://github.com/HrishikeshLenin13/PhoticAPI/commit/e804871) and hardened clock resets in [0e4d87e](https://github.com/HrishikeshLenin13/PhoticAPI/commit/0e4d87e). Both commits include Copilot co-authorship. Each option is enabled per profile in Studio. The public tour keeps both hooks inert.
+
+The temporal reader estimates periods from like edges within segments. Inconsistent intervals or insufficient evidence can yield no signature. The transition machine establishes its initial state silently. A different reliable label requires at least three consecutive observations spanning at least 200 ms. Duplicate timestamps are ignored. A clock reversal resets the machine. A gap over one second or sustained unknown input can invalidate a confirmed state. The [contract tests](../tests/participant.test.mjs) exercise these cases on generated inputs.
+
 [Studio](../src/app.ts) keeps a three-second sample window capped at 140 frames, up to 240 plot samples, 50 examples per region and 2,000 events per profile. A typical observation arrives roughly once per source second per region. Rendering is throttled independently. A state change can be published at processing cadence only when the [participant factory](../personal/transitions.ts) explicitly emits it. The [graph](../src/insight.ts) aggregates these events by region and directed edge. Duration is measured from a supplied decision on the same sample clock. No decision means no duration.
 
 [Rule conditions](../src/automation.ts) consume logged events. Hold measures consecutive qualifying observations in wall time. A gap of at least 2.2 seconds breaks a hold. Cooldown allows repeats after its interval. A peer condition requires a reliable matching observation no older than three seconds, received through same-origin BroadcastChannel. An alert means a rule fired. It does not certify notification delivery. Unknown, low similarity, source loss and registration failures are explicit anomaly indicators. The optional [spatial outlier check](../src/anomaly.ts) adds a separate reason for rejection.
@@ -95,9 +100,15 @@ For steady visual regions, **Unusual appearances** can reject a match that is un
 
 [Profile import](../src/profiles.ts) validates known values and constructs new objects. Identity is regenerated, history ignored, rules disabled and peer bindings omitted. Recording IDs remain available for provenance. External readers must use the newly issued device and region IDs. The browser writes calibration as a snapshot and appends new history. Large training sets can still raise storage costs. There is no background daemon, multi-user isolation, guaranteed delivery or durable synchronization. See [the API trust model](API.md).
 
-## Offline experiment
+## Adaptive Intelligence
 
-The diagram below describes a proposed comparison. Live Adaption access is disabled. Only the local planner and test doubles are available.
+The [reviewer](../src/adaptive.ts) accepts a bounded vector of eight crop measurements. The local classifier compares a normalized feature vector with fitted color prototypes and rejects distant or closely competing matches. Review is restricted to weak, ambiguous or out-of-range spatial matches. A reliable primary label remains authoritative. A suggestion has no path to calibration, state machines, event history or rules.
+
+The [synthetic experiment](ADAPTIVE.md) uses grouped generated samples. Its [audit](ADAPTIVE.json) is independent of physical measurements. A separate optional checkpoint path requires a configured local model and explicit consent for a single sample. Keep the runtime on loopback without upstream forwarding. The sponsor account is outside the inference path. No AutoScientist run has been completed.
+
+## Participant recording workflow
+
+This separate diagram describes private evaluation with operator-assigned recording groups. Dashed sponsor steps remain pending eligibility, verified sponsor credits and approval. The optional Python runner currently permits offline planning only.
 
 ```mermaid
 flowchart LR
@@ -131,6 +142,11 @@ flowchart LR
     R --> E[Typed observations]
     E --> J[Judge session in memory]
     J --> A[Browser API for synthetic data]
+    R -->|Uncertain spatial crop| V[Eight numeric measurements]
+    V --> P[Local prototype reviewer]
+    V -->|One explicit consent| B[Optional loopback checkpoint]
+    P --> M[Manual review only]
+    B --> M
     E --> T[Device test in local studio]
     G[Operator reference] --> T
     T --> D[Local benchmark JSON]

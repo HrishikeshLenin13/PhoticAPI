@@ -22,7 +22,11 @@ Photic Studio runs locally. An operator can frame an indicator with an existing 
 
 The Optical State Compiler starts with a region the operator selects. A small spatial signature represents its color, variation and brightness across four quadrants. The Photic Engine compares that signature with labeled examples, checks ambiguity and reports a reason when it abstains. Numeric readers use the geometry of the display. The browser keeps local profiles and bounded event history. An optional Node companion serves JSON, Server-Sent Events and a read-only Photic MCP bridge.
 
-[Participant · Explain your own timing representation, state policy and tests in your words. Link your actual commits.]
+In Studio, the team added [timing recognition](https://github.com/HrishikeshLenin13/PhoticAPI/commit/e804871) and [clock-reset handling](https://github.com/HrishikeshLenin13/PhoticAPI/commit/0e4d87e). These options let a profile compare repeating patterns and wait for consistent evidence before reporting a change.
+
+Adaptive Intelligence gives the operator a second look at uncertain lamps. It compares eight measurements with color examples learned locally from generated signals. The operator can review a suggested color while the original event stays unchanged. The [separate synthetic audit](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/ADAPTIVE.md) covers the local methods.
+
+[Participant · Describe one decision you made, who implemented each part, and what your tests caught.]
 
 ## Challenges
 
@@ -31,6 +35,8 @@ A dim indicator can look far from its example. A previously unseen color can loo
 ## Accomplishments
 
 The team can demonstrate teaching, abstention, rule execution, browser delivery and a separate loopback consumer. In a frozen synthetic holdout, the earlier reader classified 8,973 of 9,600 crops correctly. The new reader classified 9,370 correctly, including 1,012 of 1,200 dim crops. False accepts fell from 199 to 42 among 6,000 unknowns. The remaining errors include 188 missed dim signals, 41 unfamiliar colors and one shadow. This measures generated pixels. Hardware performance remains unverified.
+
+On a separate 720-crop synthetic test, the local reviewer recovered 92 correct colors from uncertain cases. The combined score rose from 583 to 675 correct. Both methods still accepted 23 unknown inputs. This result uses only our local model.
 
 [Participant · Report independently checked hardware results with counts, conditions, reference method, exclusions and failures. Revise the validation status only after the work.]
 
@@ -46,13 +52,15 @@ The first proposed users are teaching labs with recurring, low-consequence check
 
 ## AI assistance and integrations
 
-OpenAI Codex generated most of the current implementation and assisted with the UI, optics, local service, synthetic fixtures, tests, artwork, evaluation, deployment and writing. [Participant · List the parts you personally designed, wrote and tested and any other tools used.] The complete assistance log is in [AI_USAGE.md](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/AI_USAGE.md). Adaption is disabled pending eligibility confirmation. Mocked integration checks used no sponsor credits and provide no sponsor results.
+OpenAI Codex generated most of the current implementation and assisted with the UI, optics, local service, synthetic fixtures, tests, artwork, evaluation, deployment and writing. [Participant · List the parts you personally designed, wrote and tested and any other tools used.] The complete assistance log is in [AI_USAGE.md](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/AI_USAGE.md). The timing and transition commits credit GitHub Copilot as co-author. The team inspected Adaption’s model catalog through MCP. No sponsor dataset was uploaded, no AutoScientist training ran and no sponsor performance is claimed.
 
 ## Built with
 
 TypeScript, JavaScript, HTML, CSS, Canvas, MediaDevices, IndexedDB, Web Locks, Node.js, Server-Sent Events, SVG, MCP, Playwright, Python for offline tooling, Blender and FFmpeg.
 
 ## Filing notes · keep separate from the description
+
+Keep the main entry independent of training. Only add a sponsor demonstration after the [approval and evidence checks](ADAPTION.md#conditional-demonstration) are complete.
 
 - [Website](https://photicapi.vercel.app/) · [Direct demo](https://photicapi.vercel.app/#judge) · [Source and history](https://github.com/HrishikeshLenin13/PhoticAPI) · [Evidence](https://github.com/HrishikeshLenin13/PhoticAPI/blob/main/docs/BENCHMARKS.md)
 - Use the [3:2 thumbnail](brand/devpost.png). Start the gallery with your real device and verified result. Add [Judge Mode](judge.png), [teaching](teaching.png), [event inspector](inspector.png) and [phone](judge-mobile.png).

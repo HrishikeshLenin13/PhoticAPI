@@ -58,3 +58,7 @@ On December 13, `a79c792` added the release README, Devpost draft and 20 screens
 ### December 13 interface release
 
 The redesign follows `6796c8e` and retains its recognition code, benchmark reports and personal modules. `cf40164` adapted the brand for light surfaces. `f69a9a7` added the interactive product tour and resizable Studio. `55b26f1` refreshed the social preview. `633847b` scoped tour navigation and added the browser and layout checks. The [release record](RELEASE.md) identifies the published document by hash.
+
+### December 14 · Adaptive Intelligence
+
+The checkout fast-forwarded to the team's December 13 commits `e804871` and `0e4d87e`. Their personal modules and contract tests were unchanged. Commit `b1712b0` froze the synthetic generator, model and validation policy before the independent audit. Commit `f8e9ac8` added consent checks, the loopback checkpoint bridge and the paired evaluator. Commit `2567beb` recorded the synthetic audit and reproducibility tests. Commit `9abd812` added Studio review and the public synthetic crop explorer. See [the assistance record](../AI_USAGE.md) and [the experiment](ADAPTIVE.md).

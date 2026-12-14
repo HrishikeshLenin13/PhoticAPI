@@ -38,6 +38,12 @@ flowchart LR
 
 The public build accepts only synthetic inputs. Studio adds camera and replay capture, an observational device twin, local persistence, training and held-out examples, a guided device test, rules and opt-in integrations. [Detailed architecture](docs/ARCHITECTURE.md) · [Prior work and differences](docs/RELATED_WORK.md) · [Teaching lab use case](docs/BUSINESS.md)
 
+## Can a second reader help when the first abstains?
+
+[Try a dim lamp](https://photicapi.vercel.app/#secondLook) or choose **Adaptive Intelligence** in Studio. A small local model learned color prototypes from 1,200 synthetic lamp crops. Its suggestions raised correct answers from **583 to 675 out of 720** on a separate synthetic audit, including 103 of 120 dim cases. Both methods falsely accepted the same 23 unknowns. The reviewer leaves device states and automations alone.
+
+[Reproduce the experiment](docs/ADAPTIVE.md) · [Inspect the matrix](docs/ADAPTIVE.json) · [Check the Adaption integration status](docs/ADAPTION.md). These are local results. The optional Adaption training experiment awaits eligibility, funding verification and approval.
+
 ## Can it reject a light it has never seen?
 
 We froze [four separate holdout seeds](https://github.com/HrishikeshLenin13/PhoticAPI/commit/d50b955) before the [reader change](https://github.com/HrishikeshLenin13/PhoticAPI/commit/3f2b003). Both readers saw the same generated crops at a 0.85 threshold.
@@ -79,7 +85,7 @@ Open [Photic Studio](http://127.0.0.1:4317/#devices). Choose **Try demo** for a 
 |---|---|
 | Find a command or saved device | ⌘ K or Ctrl K, then ↑ ↓ and Return. Escape closes the sheet |
 | Toggle the sidebar | ⌘ `\` or Ctrl `\` |
-| Switch workspaces | Option or Alt and 1–7 outside text fields |
+| Switch workspaces | Option or Alt and 1–8 outside text fields |
 | Resize an open pane | Drag a divider or focus it and use ← →. Enter or a double-click restores its width |
 | Inspect a reading | Open Event log and expand a row for its JSON |
 | Open camera and region actions | Right-click the viewport or use the toolbar’s ••• button |
@@ -133,7 +139,7 @@ The portable judge file is generated at `release/PhoticAPI-Judge.html`. [Release
 
 ## Authorship and limits
 
-OpenAI Codex generated most of this prototype, tests, fixtures and release materials under participant direction. The two [personal modules](personal) are intentionally inactive. The independent experiment, real-device film and final participant review remain outstanding. Six gated tests skip until the implementations exist. Adaption stays disabled. No sponsor result is claimed.
+OpenAI Codex generated most of this prototype, tests, fixtures and release materials under participant direction. The [personal modules](personal) are active in local Studio through team commits `e804871` and `0e4d87e`, which credit GitHub Copilot. The public tour isolates these hooks. The independent physical experiment, real-device film and final participant review remain outstanding. No Adaption training run or sponsor performance is claimed.
 
 [AI assistance](AI_USAGE.md) · [Development history](docs/HISTORY.md) · [Personal workshop](docs/BUILD_YOUR_CORE.md) · [Submission checklist](docs/HANDOFF.md) · [Rubric evidence](docs/RUBRIC.md)
 

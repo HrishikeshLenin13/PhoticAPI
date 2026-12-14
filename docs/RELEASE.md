@@ -4,7 +4,25 @@
 
 The synthetic release is distinct from a completed competition entry. This project started as StateLens. The [baseline](PHOTIC-BASELINE.md) and [history](HISTORY.md) preserve that provenance.
 
-## Interface release · December 13, 2026
+## Adaptive Intelligence · December 14, 2026
+
+[Explore a synthetic crop](https://photicapi.vercel.app/#secondLook) · [Experiment and commands](ADAPTIVE.md) · [Integration boundaries](ADAPTION.md)
+
+The team’s two personal modules are active in local Studio. The original public Judge Mode continues to use the isolated synthetic pipeline. The following results supersede the December 13 build checks.
+
+| Check | Observed result |
+|---|---|
+| Project | TypeScript, Biome and dependency audit passed. 50 Node tests passed with no skips, including all nine participant tests. Ten Python tests passed with local fixtures |
+| Chrome | 47 browser scenarios passed, including consent, disagreement, manual review and paired report checks. Automated accessibility checks include Adaptive Intelligence |
+| Layout | 29 captures at each of 390, 768, 1024 and 1440 CSS pixels. No horizontal document overflow or page errors reported. Narrow widths emulate layouts on desktop engines |
+| Standalone | File and static HTTP checks passed in Chromium, WebKit and Firefox. Narrow local Studio checks passed in WebKit and Firefox. The extracted portable package passed its smoke test |
+| Clean GitHub clone | Installed locked dependencies, ran checks, lint, unit tests, extracted runtime and public build. Reproduced the training JSONL, audit inputs and public document byte for byte. Timing measurements vary |
+| Public deployment | Signed-out Chrome sessions passed at all four review widths. Checks covered content and security headers, crop review, Judge Mode, teaching and recall, browser subscriber, evidence, reset, social image and 404 recovery |
+| Sponsor readiness | Read-only catalog discovery succeeded. The base and tuned checkpoint transports were tested with synthetic fixtures. No upload, estimate, training, real checkpoint or Adaption benefit was measured. Eligibility and funding checks remain open |
+
+The December 14 production HTML is 578,927 bytes with SHA-256 `f9bbb819ebbc1a36b74be064117aef14ab8fea6af0959fd5978a1ec3ec80671b`. The local benchmark is restricted to synthetic colors and cannot establish accuracy on physical devices. The untouched comparison partition remains reserved.
+
+## Previous interface release · December 13, 2026
 
 The [website](https://photicapi.vercel.app/) runs the synthetic reader in the browser. The [Judge Mode recording](judge-demo.mp4) uses the standalone HTML. The [Studio recording](synthetic-demo.mp4) uses the local companion. Both are scripted screen captures with captions and generated inputs. The [gallery](MEDIA.md) includes 20 product screenshots. The participant still needs to film equipment and verify the result.
 
