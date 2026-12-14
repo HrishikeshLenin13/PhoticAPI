@@ -1,3 +1,4 @@
+import { checkpointRoutes } from "./backend/checkpoint.js";
 import { evidence } from "./backend/evidence.js";
 import { createServer, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -95,6 +96,7 @@ setInterval(() => {
       c.res.end();
     }
 }, 15000).unref();
+const checkpoint = checkpointRoutes();
 let deliveries = 0;
 const server = createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -118,6 +120,10 @@ const server = createServer(async (req, res) => {
       path = url.pathname,
       q = url.searchParams;
     if (url.origin !== "http://" + host) return send(403, "Invalid host");
+    if (path === "/adaptive/status" || path === "/adaptive/verify") {
+      await checkpoint(path, req, send);
+      return;
+    }
     const owner = req.headers["x-statelens-feed"];
     const validOwner = typeof owner === "string" && /^[0-9a-f-]{36}$/.test(owner) && !retired.has(owner);
     if (path === "/sync" && req.method === "POST") {
