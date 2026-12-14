@@ -81,3 +81,9 @@ Codex reviewed the synthetic screenshots and captioned recordings, checked the p
 ### Interface redesign · December 13
 
 At the participant’s request, OpenAI Codex redesigned the website, Judge Mode and local workspace using the project’s own optical mark, instrument fixture and actual recognition outputs. Codex authored the presentation code, navigation, shortcuts, layout tests and documentation. The design references were [Apple](https://www.apple.com/), Apple’s [sidebar](https://developer.apple.com/design/human-interface-guidelines/sidebars) and [toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars) guidance and [Linear](https://linear.app/). The product screenshots use synthetic inputs. The participant retains the two personal algorithms and the physical evaluation design.
+
+### December 14 · Adaptive Intelligence
+
+Before this work, the team pushed `e804871` and `0e4d87e` with GitHub Copilot co-author trailers. They implement temporal recognition, state transitions and participant tests. Codex fast-forwarded to those commits and did not edit those files. Each contributor should describe and verify their own contribution.
+
+Under participant direction, OpenAI Codex generated the additional synthetic data, trained a local prototype model, evaluated it, and implemented the checkpoint adapter, consent workflow, Studio view, public crop explorer, automated tests and supporting documents. The Adaption connector provided read-only catalog and account discovery. No data was sent for training, no sponsor model was trained or queried for predictions, and no expense or sponsor improvement is claimed. The original hardware experiment and final submission remain with the team.

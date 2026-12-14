@@ -1,0 +1,660 @@
+{
+  "split": "audit",
+  "source": "synthetic",
+  "training": 1200,
+  "validation": 360,
+  "groups": 60,
+  "trainSha256": "6498b86a5e6791d7e2bde53b2b758d87e7158772dda1338b9e3d7a0e28f5ba8b",
+  "inputSha256": "51089413830c78d578a99ce2047ff6592ab550fea9830347f9922e1cb00fd55e",
+  "version": "Lamp prototypes · 5f7e36636130",
+  "results": [
+    {
+      "name": "Channel rule",
+      "count": 720,
+      "accuracy": 0.8416666666666667,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          140,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          137,
+          1
+        ],
+        [
+          46,
+          23,
+          44,
+          187
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 140,
+          "precision": 0.7526881720430108,
+          "recall": 1,
+          "f1": 0.8588957055214724
+        },
+        {
+          "label": "green",
+          "total": 142,
+          "precision": 0.8606060606060606,
+          "recall": 1,
+          "f1": 0.9250814332247557
+        },
+        {
+          "label": "amber",
+          "total": 138,
+          "precision": 0.7569060773480663,
+          "recall": 0.9927536231884058,
+          "f1": 0.8589341692789969
+        },
+        {
+          "label": null,
+          "total": 300,
+          "precision": 0.9946808510638298,
+          "recall": 0.6233333333333333,
+          "f1": 0.7663934426229508
+        }
+      ],
+      "macroF1": 0.8523261876620438,
+      "unknownRejection": 0.6233333333333333,
+      "p50Ms": 0.00041700000002720117,
+      "p95Ms": 0.0005419999999958236,
+      "coverage": 0.7388888888888889,
+      "abstention": 0.2611111111111111,
+      "falsePositiveRate": 0.37666666666666665,
+      "falseNegativeRate": 0.002380952380952381,
+      "wrongColorRate": 0,
+      "dim": 0.9916666666666667,
+      "byCondition": {
+        "steady": 1,
+        "dim": 1,
+        "very dim": 0.9833333333333333,
+        "overexposure": 1,
+        "glare": 1,
+        "noise": 1,
+        "background": 1,
+        "obstructed": 0,
+        "mixed": 0.38333333333333336,
+        "unfamiliar": 0.7333333333333333,
+        "reflection": 1,
+        "unlit": 1
+      }
+    },
+    {
+      "name": "Photic Engine",
+      "count": 720,
+      "accuracy": 0.8097222222222222,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          100,
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          113,
+          0,
+          29
+        ],
+        [
+          0,
+          0,
+          93,
+          45
+        ],
+        [
+          2,
+          2,
+          19,
+          277
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 140,
+          "precision": 0.9803921568627451,
+          "recall": 0.7142857142857143,
+          "f1": 0.8264462809917356
+        },
+        {
+          "label": "green",
+          "total": 142,
+          "precision": 0.9826086956521739,
+          "recall": 0.795774647887324,
+          "f1": 0.8793774319066148
+        },
+        {
+          "label": "amber",
+          "total": 138,
+          "precision": 0.8303571428571429,
+          "recall": 0.6739130434782609,
+          "f1": 0.744
+        },
+        {
+          "label": null,
+          "total": 300,
+          "precision": 0.7084398976982097,
+          "recall": 0.9233333333333333,
+          "f1": 0.8017366136034733
+        }
+      ],
+      "macroF1": 0.812890081625456,
+      "unknownRejection": 0.9233333333333333,
+      "p50Ms": 0.0024579999999900792,
+      "p95Ms": 0.013792000000023563,
+      "coverage": 0.45694444444444443,
+      "abstention": 0.5430555555555555,
+      "falsePositiveRate": 0.07666666666666666,
+      "falseNegativeRate": 0.2714285714285714,
+      "wrongColorRate": 0,
+      "dim": 0.25833333333333336,
+      "byCondition": {
+        "steady": 1,
+        "dim": 0.5166666666666667,
+        "very dim": 0,
+        "overexposure": 0.7666666666666667,
+        "glare": 0.85,
+        "noise": 1,
+        "background": 0.9666666666666667,
+        "obstructed": 1,
+        "mixed": 0.75,
+        "unfamiliar": 0.8666666666666667,
+        "reflection": 1,
+        "unlit": 1
+      }
+    },
+    {
+      "name": "Local prototypes",
+      "count": 720,
+      "accuracy": 0.9458333333333333,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          104,
+          0,
+          0,
+          36
+        ],
+        [
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          135,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          300
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 140,
+          "precision": 1,
+          "recall": 0.7428571428571429,
+          "f1": 0.8524590163934426
+        },
+        {
+          "label": "green",
+          "total": 142,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "amber",
+          "total": 138,
+          "precision": 1,
+          "recall": 0.9782608695652174,
+          "f1": 0.989010989010989
+        },
+        {
+          "label": null,
+          "total": 300,
+          "precision": 0.8849557522123894,
+          "recall": 1,
+          "f1": 0.9389671361502347
+        }
+      ],
+      "macroF1": 0.9451092853886667,
+      "unknownRejection": 1,
+      "p50Ms": 0.016875000000027285,
+      "p95Ms": 0.04875000000004093,
+      "coverage": 0.5291666666666667,
+      "abstention": 0.4708333333333333,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": 0.09285714285714286,
+      "wrongColorRate": 0,
+      "dim": 0.7833333333333333,
+      "byCondition": {
+        "steady": 1,
+        "dim": 0.7,
+        "very dim": 0.8666666666666667,
+        "overexposure": 1,
+        "glare": 0.85,
+        "noise": 0.9833333333333333,
+        "background": 0.95,
+        "obstructed": 1,
+        "mixed": 1,
+        "unfamiliar": 1,
+        "reflection": 1,
+        "unlit": 1
+      }
+    },
+    {
+      "name": "Hybrid review",
+      "count": 720,
+      "accuracy": 0.9375,
+      "classes": [
+        "red",
+        "green",
+        "amber",
+        null
+      ],
+      "matrix": [
+        [
+          120,
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          136,
+          2
+        ],
+        [
+          2,
+          2,
+          19,
+          277
+        ]
+      ],
+      "perClass": [
+        {
+          "label": "red",
+          "total": 140,
+          "precision": 0.9836065573770492,
+          "recall": 0.8571428571428571,
+          "f1": 0.916030534351145
+        },
+        {
+          "label": "green",
+          "total": 142,
+          "precision": 0.9861111111111112,
+          "recall": 1,
+          "f1": 0.993006993006993
+        },
+        {
+          "label": "amber",
+          "total": 138,
+          "precision": 0.8774193548387097,
+          "recall": 0.9855072463768116,
+          "f1": 0.9283276450511946
+        },
+        {
+          "label": null,
+          "total": 300,
+          "precision": 0.9264214046822743,
+          "recall": 0.9233333333333333,
+          "f1": 0.9248747913188647
+        }
+      ],
+      "macroF1": 0.9405599909320493,
+      "unknownRejection": 0.9233333333333333,
+      "p50Ms": 0.009166999999990821,
+      "p95Ms": 0.03329100000001972,
+      "coverage": 0.5847222222222223,
+      "abstention": 0.4152777777777778,
+      "falsePositiveRate": 0.07666666666666666,
+      "falseNegativeRate": 0.05238095238095238,
+      "wrongColorRate": 0,
+      "dim": 0.8583333333333333,
+      "byCondition": {
+        "steady": 1,
+        "dim": 0.85,
+        "very dim": 0.8666666666666667,
+        "overexposure": 1,
+        "glare": 0.9166666666666666,
+        "noise": 1,
+        "background": 1,
+        "obstructed": 1,
+        "mixed": 0.75,
+        "unfamiliar": 0.8666666666666667,
+        "reflection": 1,
+        "unlit": 1
+      }
+    }
+  ],
+  "cases": [
+    {
+      "group": "audit-1",
+      "condition": "dim",
+      "x": [
+        113.3,
+        71.4,
+        26.3,
+        76.3,
+        77.3,
+        77.4,
+        77.2,
+        3.3
+      ],
+      "expected": "amber",
+      "primary": {
+        "label": null,
+        "reason": "Below similarity threshold",
+        "similarity": 0.7674348906230617,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "very dim",
+      "x": [
+        87.2,
+        52.6,
+        17.6,
+        57.5,
+        57.3,
+        57.3,
+        57.5,
+        1.6
+      ],
+      "expected": "amber",
+      "primary": {
+        "label": null,
+        "reason": "Outside learned appearances",
+        "similarity": 0.7179516577802507,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-3",
+      "condition": "glare",
+      "x": [
+        254.5,
+        76.1,
+        68.8,
+        138.6,
+        97,
+        122.3,
+        96,
+        36.4
+      ],
+      "expected": "red",
+      "primary": {
+        "label": null,
+        "reason": "Below similarity threshold",
+        "similarity": 0.8491373420638239,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-1",
+      "condition": "mixed",
+      "x": [
+        151.7,
+        140.6,
+        73.1,
+        192.5,
+        83.6,
+        192.5,
+        83.8,
+        54.5
+      ],
+      "expected": null,
+      "primary": {
+        "label": null,
+        "reason": "Below similarity threshold",
+        "similarity": 0.7594628742202882,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "unfamiliar",
+      "x": [
+        225,
+        100.2,
+        49.7,
+        123.2,
+        123.3,
+        122.6,
+        123,
+        2.9
+      ],
+      "expected": null,
+      "primary": {
+        "label": null,
+        "reason": "Ambiguous match",
+        "similarity": 0.8627703198865393,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "unlit",
+      "x": [
+        14.9,
+        15,
+        11.7,
+        14.5,
+        14.5,
+        15,
+        14.8,
+        2
+      ],
+      "expected": null,
+      "primary": {
+        "label": null,
+        "reason": "Outside learned appearances",
+        "similarity": 0.5573209622582243,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-6",
+      "condition": "overexposure",
+      "x": [
+        255,
+        212.9,
+        55.7,
+        210.4,
+        210.3,
+        210.6,
+        210.7,
+        1.7
+      ],
+      "expected": "amber",
+      "primary": {
+        "label": null,
+        "reason": "Below similarity threshold",
+        "similarity": 0.8322604696532641,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "obstructed",
+      "x": [
+        37.2,
+        119.6,
+        49.3,
+        14.9,
+        179,
+        14.8,
+        179.4,
+        82.2
+      ],
+      "expected": null,
+      "primary": {
+        "label": null,
+        "reason": "Outside learned appearances",
+        "similarity": 0.6611176840592593,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "noise",
+      "x": [
+        205.1,
+        147.8,
+        35.7,
+        153.1,
+        148.8,
+        159.1,
+        146.5,
+        39
+      ],
+      "expected": "amber",
+      "primary": {
+        "label": "amber",
+        "similarity": 0.9036547290200859,
+        "reliable": true,
+        "reason": "Single frame"
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "reflection",
+      "x": [
+        112.2,
+        156.6,
+        125.9,
+        80.6,
+        209,
+        81.4,
+        208.7,
+        72.6
+      ],
+      "expected": null,
+      "primary": {
+        "label": null,
+        "reason": "Outside learned appearances",
+        "similarity": 0.7065818393928377,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-1",
+      "condition": "background",
+      "x": [
+        47.6,
+        167.1,
+        79.5,
+        115.4,
+        155,
+        115.1,
+        155.8,
+        42.3
+      ],
+      "expected": "green",
+      "primary": {
+        "label": null,
+        "reason": "Below similarity threshold",
+        "similarity": 0.8420167284386972,
+        "reliable": false
+      }
+    },
+    {
+      "group": "audit-0",
+      "condition": "steady",
+      "x": [
+        247.7,
+        47.8,
+        38.8,
+        89.8,
+        89.9,
+        89.6,
+        89.6,
+        0.9
+      ],
+      "expected": "red",
+      "primary": {
+        "label": "red",
+        "similarity": 0.9542582879375597,
+        "reliable": true,
+        "reason": "Single frame"
+      }
+    }
+  ],
+  "auxiliary": [
+    {
+      "kind": "blink Hz",
+      "count": 60,
+      "read": 57,
+      "tolerance": 0.2,
+      "correct": 57,
+      "mae": 0.018162780493134703
+    },
+    {
+      "kind": "digit",
+      "count": 60,
+      "read": 47,
+      "tolerance": 0,
+      "correct": 47,
+      "mae": 0
+    },
+    {
+      "kind": "dial degrees",
+      "count": 60,
+      "read": 60,
+      "tolerance": 2,
+      "correct": 60,
+      "mae": 0.24183333333333412
+    }
+  ],
+  "eligible": 345,
+  "recovered": 92,
+  "addedErrors": 0,
+  "credits": 0
+}

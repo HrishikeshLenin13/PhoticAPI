@@ -19,6 +19,8 @@
     "e2e": "playwright test",
     "format": "biome format --write backend src personal server.ts tests tools/*.mjs public/*.html public/*.css playwright.config.ts tsconfig.json biome.json",
     "mcp": "node tools/mcp.mjs",
+    "adaptive:prepare": "npm run build && node tools/experiment.mjs prepare",
+    "adaptive:audit": "npm run build && node tools/experiment.mjs audit",
     "bench": "node tools/bench.mjs",
     "package": "npm run build && node tools/package.mjs",
     "test:package": "npm run package && node tools/portable.mjs",

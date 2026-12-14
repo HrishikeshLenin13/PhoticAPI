@@ -1,5 +1,9 @@
 # Evidence ledger
 
+## December 14 · Local color review
+
+A [frozen prototype model and validation policy](ADAPTIVE-PLAN.json) yielded 675 correct out of 720 in hybrid review versus 583 for the primary on those same synthetic crops. Of 300 unknowns both falsely accepted 23. The model alone reached 681 correct but missed more known colors. [Methods, limitations and per-task results](ADAPTIVE.md) · [Raw metrics](ADAPTIVE.json). Training used no sponsor credits. This is a separate generated distribution from the earlier optical holdout below.
+
 ## PhoticAPI · December 12–13, 2026
 
 [Current held-out comparison](#frozen-candidate-3f2b003-vs-d7d2c10) · [Generation protocol](#photicapi-evaluation-protocol) · [Raw holdout](PHOTIC-LIGHT.json) · [Raw replay](PHOTIC-REPLAY.json)
