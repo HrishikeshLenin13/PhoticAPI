@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extractTemporal, temporalEnabled } from "../dist/personal/temporal.js";
 import { createMachine } from "../dist/personal/transitions.js";
-import { sample, unknown } from "../dist/src/optics.js";
+import { distance, sample, unknown } from "../dist/src/optics.js";
 
 test("participant module · irregular 2 Hz synthetic train", { skip: !temporalEnabled }, () => {
   const samples = [];
@@ -173,6 +173,100 @@ test("participant module · known frequencies duties boundaries and adversarial 
     sample({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(40) }, 100),
     sample({ width: 2, height: 2, data: new Uint8ClampedArray(16).fill(220) }, 50),
   ]), null);
+});
+
+test("participant temporal signatures · phase, frequency, duty, boundaries, and sampling", {
+  skip: !temporalEnabled,
+}, () => {
+  const signal = ({
+    hz,
+    duty = 0.5,
+    duration = 4000,
+    dt = 20,
+    phase = 0,
+    irregular = false,
+    noise = false,
+    missing = false,
+    spike = false,
+  }) => {
+    const period = 1000 / hz;
+    const samples = [];
+    let t = 0;
+    let i = 0;
+    while (t <= duration) {
+      const cyclePhase = ((t / period + phase) % 1 + 1) % 1;
+      let level = cyclePhase < duty ? 220 : 40;
+      if (noise) level += ((i * 17) % 7) - 3;
+      if (spike && i === 47) level = 255;
+      if (!(missing && t >= 1400 && t <= 1700)) {
+        const data = new Uint8ClampedArray(16).fill(level);
+        const item = sample({ data, width: 2, height: 2 }, t);
+        samples.push(item);
+      }
+      const step = irregular ? dt * (i % 3 === 0 ? 0.75 : i % 3 === 1 ? 1.25 : 1) : dt;
+      t += step;
+      i++;
+    }
+    return samples;
+  };
+  const similarity = (a, b) => Math.max(0, 1 - distance(a.vector, b.vector));
+  const extract = (options) => {
+    const result = extractTemporal(signal(options));
+    assert.ok(result?.reliable, `expected reliable signature for ${JSON.stringify(options)}`);
+    return result;
+  };
+
+  const phases = [0, 0.17, 0.39, 0.63, 0.86].map((phase) =>
+    extract({ hz: 2, duty: 0.4, duration: 3600, dt: 20, phase }),
+  );
+  const phaseSimilarities = phases.slice(1).map((other) => similarity(phases[0], other));
+  assert.ok(Math.min(...phaseSimilarities) > 0.9, `phase similarities: ${phaseSimilarities}`);
+
+  const hz2 = extract({ hz: 2, duty: 0.5, duration: 3600, dt: 20 });
+  const hz3 = extract({ hz: 3, duty: 0.5, duration: 3600, dt: 20 });
+  const hzSimilarity = similarity(hz2, hz3);
+  const sameHzSimilarity = similarity(
+    hz2,
+    extract({ hz: 2, duty: 0.5, duration: 3600, dt: 20, phase: 0.37 }),
+  );
+  assert.ok(hzSimilarity < 0.8, `2 Hz / 3 Hz similarity: ${hzSimilarity}`);
+  assert.ok(sameHzSimilarity - hzSimilarity > 0.2);
+
+  const frequencies = [0.5, 1, 2, 3, 4, 8, 12].map((hz) =>
+    extract({ hz, duty: 0.5, duration: Math.max(4000, 6 * (1000 / hz)), dt: 10 }),
+  );
+  for (let i = 0; i < frequencies.length; i++) {
+    for (let j = i + 1; j < frequencies.length; j++) {
+      const score = similarity(frequencies[i], frequencies[j]);
+      assert.ok(score < 0.9, `frequency pair ${[0.5, 1, 2, 3, 4, 8, 12][i]} / ${[0.5, 1, 2, 3, 4, 8, 12][j]} similarity: ${score}`);
+    }
+  }
+
+  const duty25 = extract({ hz: 2, duty: 0.25, duration: 4000, dt: 10 });
+  const duty75 = extract({ hz: 2, duty: 0.75, duration: 4000, dt: 10 });
+  assert.ok(similarity(duty25, duty75) < 0.85);
+
+  const boundaryA = extract({
+    hz: 2, duty: 0.4, duration: 3200, dt: 20, phase: 0.05,
+  });
+  const boundaryB = extract({
+    hz: 2, duty: 0.4, duration: 3470, dt: 20, phase: 0.72,
+  });
+  assert.ok(similarity(boundaryA, boundaryB) > 0.9);
+
+  const uniformSampling = extract({ hz: 2, duty: 0.4, duration: 3600, dt: 20 });
+  const variedSampling = extract({
+    hz: 2, duty: 0.4, duration: 3600, dt: 20, irregular: true,
+  });
+  assert.ok(similarity(uniformSampling, variedSampling) > 0.85);
+
+  const noisy = extract({
+    hz: 2, duty: 0.4, duration: 3600, dt: 20, noise: true, spike: true, missing: true,
+  });
+  assert.ok(similarity(uniformSampling, noisy) > 0.8);
+
+  assert.equal(extractTemporal(signal({ hz: 2, duty: 0.5, duration: 500, dt: 20 })), null);
+  assert.equal(extractTemporal(signal({ hz: 8, duty: 0.5, duration: 4000, dt: 250 })), null);
 });
 test("participant module · rejects a one-frame spike and repeated decisions", {
   skip: !createMachine(),

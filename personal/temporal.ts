@@ -19,6 +19,21 @@ const deviationFromMedian = (values: number[], center: number): number => {
   return median(values.map((value) => Math.abs(value - center)));
 };
 
+const MIN_HZ = 0.1;
+const MAX_HZ = 20;
+const FREQUENCY_BASIS_SIZE = 12;
+const LOG_MIN_HZ = Math.log(MIN_HZ);
+const LOG_HZ_SPACING = Math.log(MAX_HZ / MIN_HZ) / (FREQUENCY_BASIS_SIZE - 1);
+const LOG_HZ_SIGMA = LOG_HZ_SPACING * 0.5;
+
+const encodeFrequency = (hz: number): number[] => {
+  const logHz = Math.log(hz);
+  return Array.from({ length: FREQUENCY_BASIS_SIZE }, (_, i) => {
+    const distance = (logHz - (LOG_MIN_HZ + i * LOG_HZ_SPACING)) / LOG_HZ_SIGMA;
+    return Math.exp(-0.5 * distance * distance);
+  });
+};
+
 const otsuThreshold = (values: number[]): number => {
   const bins = new Array<number>(256).fill(0);
   for (const value of values) {
@@ -59,7 +74,9 @@ export function extractTemporal(window: readonly Sample[]): Temporal | null {
       !Number.isFinite(sample.mean) ||
       !Number.isFinite(sample.median) ||
       !Number.isFinite(sample.deviation) ||
-      !sample.rgb?.every(Number.isFinite)
+      !sample.rgb ||
+      sample.rgb.length < 3 ||
+      !sample.rgb.every(Number.isFinite)
     ) {
       return null;
     }
@@ -94,6 +111,8 @@ export function extractTemporal(window: readonly Sample[]): Temporal | null {
   let totalRisingEdges = 0;
   let totalFallingEdges = 0;
   const intervals: number[] = [];
+  const onRgb: number[][] = [];
+  const offRgb: number[][] = [];
 
   for (const current of segments) {
     if (current.length < 8) continue;
@@ -110,6 +129,10 @@ export function extractTemporal(window: readonly Sample[]): Temporal | null {
     const separation = high - low;
     const lowThreshold = midpoint - separation * 0.15;
     const highThreshold = midpoint + separation * 0.15;
+    for (let i = 0; i < filtered.length; i++) {
+      if (filtered[i] >= highThreshold) onRgb.push(current[i].rgb.slice(0, 3));
+      else if (filtered[i] <= lowThreshold) offRgb.push(current[i].rgb.slice(0, 3));
+    }
 
     let state: 0 | 1 = filtered[0] >= midpoint ? 1 : 0;
     let candidate: 0 | 1 = state;
@@ -173,7 +196,7 @@ export function extractTemporal(window: readonly Sample[]): Temporal | null {
 
   const period = median(intervals);
   const hz = 1000 / period;
-  if (!Number.isFinite(hz) || hz < 0.1 || hz > 20) return null;
+  if (!Number.isFinite(hz) || hz < MIN_HZ || hz > MAX_HZ) return null;
 
   const periodMedianDeviation = deviationFromMedian(intervals, period);
   const periodCv = period ? periodMedianDeviation / period : 1;
@@ -203,32 +226,23 @@ export function extractTemporal(window: readonly Sample[]): Temporal | null {
     }
   }
 
-  const means = valid.map((sample) => sample.mean).filter(Number.isFinite);
-  const deviations = valid.map((sample) => sample.deviation).filter(Number.isFinite);
-  const brights = valid.map((sample) => sample.bright).filter(Number.isFinite);
-  const rgb = valid.reduce(
-    (sum, sample) => [
-      sum[0] + (Number.isFinite(sample.rgb[0]) ? sample.rgb[0] : 0),
-      sum[1] + (Number.isFinite(sample.rgb[1]) ? sample.rgb[1] : 0),
-      sum[2] + (Number.isFinite(sample.rgb[2]) ? sample.rgb[2] : 0),
-    ],
-    [0, 0, 0],
-  );
-
-  const averageMean = median(means) / 255;
-  const averageDeviation = median(deviations) / 255;
-  const averageBright = median(brights);
+  if (!onRgb.length || !offRgb.length) return null;
+  const stateRgb = (values: number[][]) =>
+    [0, 1, 2].map((channel) => median(values.map((color) => color[channel])) / 255);
+  const dutyAvailable = duty !== undefined;
+  const pulseAvailable = pulseMs !== undefined;
+  const normalizedPulse = pulseMs !== undefined
+    ? Math.log(pulseMs / 20) / Math.log(10000 / 20)
+    : 0.5;
   const vector = [
-    Math.max(0, Math.min(1, hz / 20)),
+    ...encodeFrequency(hz),
     duty ?? 0.5,
-    pulseMs === undefined ? 0.5 : Math.max(0, Math.min(1, pulseMs / 2000)),
+    dutyAvailable ? 1 : 0,
+    Math.max(0, Math.min(1, normalizedPulse)),
+    pulseAvailable ? 1 : 0,
     Math.max(0, Math.min(1, periodCv)),
-    Math.max(0, Math.min(1, averageMean)),
-    Math.max(0, Math.min(1, averageDeviation)),
-    Math.max(0, Math.min(1, averageBright)),
-    Math.max(0, Math.min(1, rgb[0] / valid.length / 255)),
-    Math.max(0, Math.min(1, rgb[1] / valid.length / 255)),
-    Math.max(0, Math.min(1, rgb[2] / valid.length / 255)),
+    ...stateRgb(offRgb),
+    ...stateRgb(onRgb),
   ];
   if (!vector.length || !vector.every(Number.isFinite)) return null;
 
