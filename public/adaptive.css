@@ -183,3 +183,17 @@
   min-width: 48px;
   min-height: 32px;
 }
+#editor #numeric .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
+  gap: 10px;
+}
+#editor #numeric .row label {
+  display: grid;
+  min-width: 0;
+}
+#editor #numeric .row input {
+  width: 100%;
+  min-width: 48px;
+  min-height: 32px;
+}
