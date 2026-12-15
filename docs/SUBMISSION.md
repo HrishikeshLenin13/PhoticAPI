@@ -38,7 +38,7 @@ The team can demonstrate teaching, abstention, rule execution, browser delivery 
 
 On a separate 720-crop synthetic test, the local reviewer recovered 92 correct colors from uncertain cases. The combined score rose from 583 to 675 correct. Both methods still accepted 23 unknown inputs. This result uses only our local model.
 
-We asked what happens when the first reader is confident and wrong. In a new 1,200-crop synthetic evaluation, the hybrid accepted 35 of 500 unknowns. An advisory check cut that to two while rejecting five additional known signals. We kept the decision with the operator. We also found that shifting the phase of a 2 Hz light could break recognition even when the frequency estimate was correct. We are limiting the demonstration to spatial recognition.
+We asked what happens when the first reader is confident and wrong. In a new 1,200-crop synthetic evaluation, the hybrid accepted 35 of 500 unknowns. An advisory check cut that to two while rejecting five additional known signals. We kept the decision with the operator. Our teammate’s [timing revision](https://github.com/HrishikeshLenin13/PhoticAPI/commit/b896b19) raised correct decisions from 4 to 11 on 12 synthetic diagnostic cases. A 2 Hz signal matched at all four tested phases. At 20 frames per second, 18 Hz still looked like 2 Hz. We would need independent information about the source or a faster camera to resolve that ambiguity.
 
 [Participant · Report independently checked hardware results with counts, conditions, reference method, exclusions and failures. Revise the validation status only after the work.]
 

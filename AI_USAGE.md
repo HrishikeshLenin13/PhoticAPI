@@ -91,3 +91,7 @@ Under participant direction, OpenAI Codex generated the additional synthetic dat
 ## December 14 · final engineering review
 
 OpenAI Codex implemented the advisory hue and agreement check, generated synthetic evaluations, added the false accept demonstration, capture advice, timing diagnostics, scheduling changes, sharing notices, history-clear fix and tests, and drafted the final engineering and submission updates. The two participant source files and participant contract tests were preserved. Git account association is separate from personal authorship. No hardware capture, sponsor upload, sponsor training or Devpost submission was performed by Codex.
+
+## Final teammate integration
+
+OpenAI Codex preserved the team’s b896b19 revision and its Copilot trailer, reran the application diagnostics, strengthened external regression assertions and updated local calibration layout, documentation, verification and release materials. Codex made no edits to the participant algorithms or participant tests during this integration. The team must confirm personal authorship and independent measurements.

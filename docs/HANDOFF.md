@@ -1,6 +1,6 @@
 # Participant release checklist
 
-**First review [the failed timing cases](FINAL.md#timing-failure-and-teammate-correction-specification).** Keep frequency-based claims out of the film until the authors revise and independently verify their algorithms. Use a steady indicator, the second terminal and the supplied mixed-color counterexample for the main demonstration.
+**First review [the timing results](FINAL.md#timing-and-sampling-limits).** Revision b896b19 passed 11 of 12 synthetic decisions. Label any timing demonstration as generated until independently checked on camera. Use a steady indicator, the second terminal and the supplied mixed-color counterexample for the main demonstration.
 
 The software is ready for synthetic review. The [rules](https://launchhacks-v.devpost.com/rules) require participant code and an attribution in the project description. Work in your own voice and record what you actually changed. A commit associated with your account does not establish who wrote the code.
 
@@ -31,7 +31,7 @@ npm run e2e
 git diff -- personal tests
 ```
 
-Require all nine participant tests to run and pass with zero skips. Reload Tutorial and select **Run interface checks**. A literal-output fixture is only a wiring test. In a new Studio profile open **Monitor → Capture settings** and enable **Use temporal signatures for this profile** and **Confirm state changes for this profile**. Teach new sequences. Confirm the actual `state.changed` events, timestamps and graph with the graph preview off. Compare against the spatial profile on your own evaluation material.
+Require all ten participant tests to run and pass with zero skips. Reload Tutorial and select **Run interface checks**. A literal-output fixture is only a wiring test. In a new Studio profile open **Monitor → Capture settings** and enable **Use temporal signatures for this profile** and **Confirm state changes for this profile**. Teach new sequences. Confirm the actual `state.changed` events, timestamps and graph with the graph preview off. Compare against the spatial profile on your own evaluation material.
 
 ## 2. Own the experiment
 

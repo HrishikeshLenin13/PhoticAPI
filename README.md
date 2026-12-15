@@ -2,7 +2,7 @@
 
 [Final engineering evidence](docs/FINAL.md) · [Try the false accept](https://photicapi.vercel.app/#secondLook) · [Physical test](docs/PHYSICAL_TESTING.md)
 
-On 1,200 new **synthetic** lamp crops, the advisory policy got 1,165 right versus 1,137 for the existing hybrid. False accepts fell from 35 to 2 while known-color rejections rose from 28 to 33. No automatic override. Blink-rate discrimination failed the phase audit. Hardware validation is pending.
+On 1,200 new **synthetic** lamp crops, the advisory policy got 1,165 right versus 1,137 for the existing hybrid. False accepts fell from 35 to 2 while known-color rejections rose from 28 to 33. No automatic override. The [teammate timing revision](https://github.com/HrishikeshLenin13/PhoticAPI/commit/b896b19) passed 11 of 12 synthetic decisions. Four 2 Hz phases scored 100% similarity. At 20 fps, 18 Hz still appeared as 2 Hz. Hardware validation is pending.
 
 **Give the physical world an API.**
 
@@ -143,7 +143,7 @@ The portable judge file is generated at `release/PhoticAPI-Judge.html`. [Release
 
 ## Authorship and limits
 
-OpenAI Codex generated most of this prototype, tests, fixtures and release materials under participant direction. The [personal modules](personal) are active in local Studio through team commits `e804871` and `0e4d87e`, which credit GitHub Copilot. The public tour isolates these hooks. The independent physical experiment, real-device film and final participant review remain outstanding. No Adaption training run or sponsor performance is claimed.
+OpenAI Codex generated most of this prototype, tests, fixtures and release materials under participant direction. The [personal modules](personal) are active in local Studio through team commits `e804871`, `0e4d87e` and `b896b19`, which credit GitHub Copilot. The public tour isolates these hooks. The independent physical experiment, real-device film and final participant review remain outstanding. No Adaption training run or sponsor performance is claimed.
 
 [AI assistance](AI_USAGE.md) · [Development history](docs/HISTORY.md) · [Personal workshop](docs/BUILD_YOUR_CORE.md) · [Submission checklist](docs/HANDOFF.md) · [Rubric evidence](docs/RUBRIC.md)
 

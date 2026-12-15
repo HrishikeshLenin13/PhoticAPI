@@ -1,6 +1,6 @@
 # PhoticAPI 0.5 · release record
 
-[December 14 engineering review](FINAL.md) supersedes older measurements only for the explicitly paired trials. See [handoff](HANDOFF.md) before recording. Agreement is advisory, timing discrimination remains unreliable and hardware evidence is missing.
+[December 14 engineering review](FINAL.md) supersedes older measurements only for the explicitly paired trials. See [handoff](HANDOFF.md) before recording. Agreement is advisory, 18 Hz aliases to 2 Hz at 20 fps despite 11/12 correct synthetic timing decisions and hardware evidence is missing.
 
 [Website](https://photicapi.vercel.app/) · [Direct tour](https://photicapi.vercel.app/#judge) · [Source](https://github.com/HrishikeshLenin13/PhoticAPI) · [Physical test checklist](PHYSICAL_TESTING.md)
 
@@ -14,7 +14,7 @@ The team’s two personal modules are active in local Studio. The original publi
 
 | Check | Observed result |
 |---|---|
-| Project | TypeScript, Biome and dependency audit passed. 50 Node tests passed with no skips, including all nine participant tests. Ten Python tests passed with local fixtures |
+| Project | TypeScript, Biome and dependency audit passed. 54 Node tests passed with no skips, including all ten participant tests. Ten Python tests passed with local fixtures |
 | Chrome | 47 browser scenarios passed, including consent, disagreement, manual review and paired report checks. Automated accessibility checks include Adaptive Intelligence |
 | Layout | 29 captures at each of 390, 768, 1024 and 1440 CSS pixels. No horizontal document overflow or page errors reported. Narrow widths emulate layouts on desktop engines |
 | Standalone | File and static HTTP checks passed in Chromium, WebKit and Firefox. Narrow local Studio checks passed in WebKit and Firefox. The extracted portable package passed its smoke test |
@@ -22,7 +22,7 @@ The team’s two personal modules are active in local Studio. The original publi
 | Public deployment | Signed-out Chrome sessions passed at all four review widths. Checks covered content and security headers, crop review, Judge Mode, teaching and recall, browser subscriber, evidence, reset, social image and 404 recovery |
 | Sponsor readiness | Read-only catalog discovery succeeded. The base and tuned checkpoint transports were tested with synthetic fixtures. No upload, estimate, training, real checkpoint or Adaption benefit was measured. Eligibility and funding checks remain open |
 
-The December 14 production HTML is 578,927 bytes with SHA-256 `f9bbb819ebbc1a36b74be064117aef14ab8fea6af0959fd5978a1ec3ec80671b`. The local benchmark is restricted to synthetic colors and cannot establish accuracy on physical devices. The untouched comparison partition remains reserved.
+The December 14 production HTML is 584,800 bytes with SHA-256 `c6f664262e3081b3da17cb00f78959e2ec78416f02ad088fe435fd8eb4644382`. The local benchmark is restricted to synthetic colors and cannot establish accuracy on physical devices. The untouched comparison partition remains reserved.
 
 ## Previous interface release · December 13, 2026
 

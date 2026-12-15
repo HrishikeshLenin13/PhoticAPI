@@ -1,6 +1,15 @@
 # Physical-device checklist
 
-**Suggested subjects.** Frame a USB keyboard’s Caps Lock indicator with the MacBook camera. Independently check the mode by typing a letter in a blank document. An unlit lamp may be indistinguishable from cover. Record that result as a limitation. For a second subject, try a kitchen timer with aligned seven-segment digits and independently record its displayed number. Use a fresh lighting session for evaluation. Keep timing disabled for these spatial tests.
+## Five-minute first check with a keyboard
+
+Use a USB or wireless keyboard with a visible Caps Lock light, a MacBook camera and a blank TextEdit document. Put the keyboard on a stable stand facing the camera. Alternatively, use a kitchen timer with a large seven-segment display and follow the numeric section below. This is a practice walkthrough. Write your own test plan and freeze the test conditions before collecting competition measurements.
+
+1. In Terminal run `cd "$HOME/Documents/StateLens"`, then `PORT=4321 npm start`. Open [Studio on port 4321](http://127.0.0.1:4321/#devices). Keep the terminal and its token out of video. Choose **New device**, name it Keyboard and click **Create device**. Choose **Camera** and allow video.
+2. Press Caps Lock and type a lowercase letter without Shift in TextEdit. Verify that it appears uppercase. Return to Studio. Draw a small box around the lamp. Check the enlarged crop. Choose **Visual state**, then **Lock scene** once the keyboard is stable. Leave timing off.
+3. Enter **Caps on** and press **Record 3s**. Keep the light still until recording completes. Toggle Caps Lock off. Very dark signals may correctly be treated as unknown. Do not teach a dark crop as an off state unless there is enough visible evidence to distinguish it from cover.
+4. For a new observation, have a helper toggle the key or do it yourself. Verify the case by typing in TextEdit first. Write down the expected state, time and lighting without looking at the prediction. Return to Studio, select **Start monitoring → Device test**, declare an actual device and enter a new group, condition and independently verified target. Use Unknown for a deliberate obstruction with no visible reference. Never relabel an error after seeing the prediction.
+5. Press **Measure interval**. Keep this tab visible and the state unchanged. Use **Download benchmark** before changing the profile. Save the JSON privately. Document misses, interruptions and unexpected accepts. Treat successive frames of one interval as correlated. Count separate trials and frames separately.
+6. For the film, enable **Developer → Enable sharing** and follow [the second-terminal commands](API.md#connect-another-program) with BASE set to http://127.0.0.1:4321. Show one matching observation ID in the event log and terminal. Disable sharing and disconnect when done.
 
 **No physical validation has been performed.** These are operating instructions for exercising the software. The participant chooses and documents the research question, cases, labels, repetitions, recording groups, split assignments, scoring and acceptance criteria in [the evidence ledger](BENCHMARKS.md).
 
