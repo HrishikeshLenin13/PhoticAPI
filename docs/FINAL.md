@@ -90,16 +90,27 @@ BENCH_SECONDS=20 node tools/stream-bench.mjs
 
 The same 100 groups each supplied three auxiliary inputs. Single digits returned 84/100 readings with zero absolute error on those 84. Dials returned 100/100 with 0.2363° mean absolute error. Blink frequency estimates returned 92/100 with 0.0223 Hz mean absolute error on those 92. An estimate alone does not establish classifier accuracy.
 
-## Timing failure and teammate correction specification
+## Timing and sampling limits
 
-[Diagnostic traces](TIMING.json) · [Runner](../tools/timing-audit.mjs) · [Participant tests](../tests/participant.test.mjs)
+[Current diagnostic traces](TIMING.json) · [Earlier traces](TIMING-before.json) · [Runner](../tools/timing-audit.mjs) · [Teammate revision](https://github.com/HrishikeshLenin13/PhoticAPI/commit/b896b19)
 
-We trained a single 2 Hz label using train with timing enabled, then called extractTemporal and classify at 0.85. Each regular sequence has 61 samples over three seconds at 20 fps, with 4×4 gray pixels at 40 or 221 and 50% duty. Twelve diagnostic cases include phase offsets, jitter, dropped frames, a steady negative and aliasing. **Only 4/12 decisions matched the intended label or rejection.** All eleven blinking trials returned measurements. Including the alias, mean absolute errors were 1.468 Hz, 1.56 percentage points of duty and 23.99 ms of pulse width. A steady signal abstained.
+**11/12 correct, up from 4/12 on the same synthetic diagnostic cases.** This is regression evidence on known cases. It is neither a blind test nor a hardware accuracy estimate. Studio trains a single 2 Hz label with timing enabled, extracts each temporal signature and passes it to the application classifier at 0.85. Each regular sequence contains 61 samples over three seconds at 20 fps, with 4×4 gray pixels at 40 or 221 and 50% duty.
 
-* Same rate, half-cycle shift scored 38.68%. A one-sample majority flips median brightness and bright fraction. Dropping every seventh frame starting at index three also caused rejection.
-* The wrong 2.5 Hz rate scored 97.97%. Scaling frequency by 20 and pulse width by 2,000 gives small distances relative to the other components. At 20 fps the sampled 18 Hz sequence matched 2 Hz perfectly.
-* Teammates should review [temporal.ts](../personal/temporal.ts). Use complete-cycle, time-weighted low and high summaries independent of start phase. Compare periods with relative tolerance tied to sampling uncertainty. Estimate pulse and duty from paired edges. Require several supported cycles and flag gaps, insufficient resolution and unstable periods. Two identical sampled sequences cannot be separated without an acquisition constraint or another sampling rate. Declare a supported frequency range and retest at higher rates.
-* Re-run all four phase offsets, jitter and gaps, require rejection of distinct supported rates and steady light, then use unseen frequencies and separate hardware recordings. Report misses and coverage. The regression suite checks instrumentation and transition contracts. It does not certify discrimination. Keep timing off for the demonstration until those checks pass.
+| Probe | Previous similarity | Revised similarity | Revised decision |
+|---|---:|---:|---|
+| 2 Hz at 0 and ¼ cycle | 100% | 100% | Both accepted |
+| 2 Hz at ½ and ¾ cycle | 38.68% | 100% | Both accepted |
+| 2 Hz with 12 ms alternating jitter | 100% | 100% | Accepted |
+| 2 Hz with every seventh sample dropped starting at index 3 | 69.24% | 97.50% | Accepted |
+| 2.5 Hz | 97.97% | 63.20% | Rejected |
+| 1, 3 and 4 Hz | All above threshold | All below threshold | All rejected |
+| Steady | No signature | No signature | Rejected |
+| 18 Hz | 100% | 100% | Incorrectly accepted as 2 Hz |
+
+The [teammate implementation](../personal/temporal.ts) separates light and dark color medians and places frequency on a logarithmic basis. This removes the earlier dependence on which brightness occupied one extra frame in these probes. The underlying measurements still have error. Across all eleven blinking trials, including the alias, mean absolute errors were 1.468 Hz, 1.56 percentage points of duty and 23.99 ms of pulse width.
+
+**Operating guidance.** Only the listed sampled conditions were checked here. For a controlled demonstration use a known slow 2 Hz source with half-cycle illumination, about 20 actual processed frames per second and a stable three-second window. Confirm cadence from the preview and independent pulse timing. Require several complete cycles and multiple samples in both states. A target frame rate does not guarantee delivered cadence. Long exposure, dropped frames and short pulses can hide edges. The extractor’s 0.1–20 Hz guard is not a supported camera range. At 20 fps the Nyquist boundary is 10 Hz. An 18 Hz source can produce a sampled 2 Hz rhythm. Software cannot resolve this from the observed rate alone. Restrict source bandwidth independently or acquire faster than twice the highest relevant frequency with additional margin for short pulses. If the source rate is unknown, avoid frequency-based automation. Do not claim physical discrimination from a generated sequence.
+
 * [Transitions](../personal/transitions.ts) matched five of five scripted traces. Clean and duplicate timestamp inputs each changed once after 200 ms, a spike produced no change, a rewind reinitialized silently, and a long gap invalidated A before recovering B 300 ms after the first post-gap sample. These are synthetic input clock times. Confirm whether silent reinitialization on rewind matches consumer expectations.
 
 ## Capture and delivery
@@ -123,3 +134,9 @@ A [90-second run](DELIVERY-LOAD.json) overlapping browser regression work delive
 The local tests exercise scoped REST and streaming, all seven read-only MCP tools, invalid feeds and profile isolation, permission denial, camera loss, replay discontinuities, numeric readers, rules, checkpoint consent and malformed model responses. Webhook tests intercept the receiver. Recheck credentials and receiver authorization in your own environment. Public browser tests require no secondary requests, database, camera or model service. The migration regression exposed a race where an empty history could be reported before durable deletion. Studio now waits for the transaction and restores the in-memory log on failure. The 2,000-event retention limit still applies. An operator must separately remove exports.
 
 A repeated accessibility audit caught five dial fields shrinking to 22 px during pane resizing. Studio now wraps them to fit the inspector. The accessibility test also measures all five controls at 320, 390, 768, 1024 and 1440 pixels. Automated coverage cannot verify every screen reader or input device.
+
+### Release integration check
+
+After integrating b896b19, the [20-second Studio run](DELIVERY-RELEASE.json) processed a synthetic scene at 20.0 mean fps. Four subscribers received the same 160 event IDs and the stored log matched. First reader p50 / p95 / p99 measured 13 / 33 / 40 ms. This is a spatial monitoring check during concurrent verification. It does not measure the time to acquire a temporal signature or resolve the historical stall.
+
+The Studio numeric reader and dial calibration fields now wrap independently. The accessibility test measures their touch targets at five widths and waits for finite animations to settle before running the automated page audit.

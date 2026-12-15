@@ -1,0 +1,86 @@
+{
+  "source": "synthetic",
+  "chrome": "159.0.8154.59",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "workload": "Foreground, 800x480, 20 fps target, scene lock, one learned LED and seven overlapping untrained crops. Same-host browser UTC event creation to Node SSE receipt. Millisecond resolution. Excludes camera acquisition and physical detection.",
+  "elapsedMs": 20623,
+  "regions": 8,
+  "received": 160,
+  "subscribers": 4,
+  "diagnostics": {
+    "scope": "Reader process timer intervals at 20 ms resolution and host one-minute load. Includes delays outside the application. All subscribers run in this same Node process.",
+    "hostLoad": {
+      "start": 21.19140625,
+      "end": 29.955078125
+    },
+    "readerTimerMs": {
+      "p50": 21.102591,
+      "p95": 29.720575,
+      "max": 65.634303
+    },
+    "deliveryBySubscriberMs": [
+      {
+        "p50": 13,
+        "p95": 33,
+        "p99": 40,
+        "max": 40,
+        "overOneSecond": 0
+      },
+      {
+        "p50": 14,
+        "p95": 33,
+        "p99": 41,
+        "max": 42,
+        "overOneSecond": 0
+      },
+      {
+        "p50": 14,
+        "p95": 35,
+        "p99": 42,
+        "max": 43,
+        "overOneSecond": 0
+      },
+      {
+        "p50": 15,
+        "p95": 36,
+        "p99": 43,
+        "max": 43,
+        "overOneSecond": 0
+      }
+    ]
+  },
+  "identicalStreamIds": true,
+  "rssAndHeapSamples": [
+    {
+      "second": 0,
+      "browserHeapMiB": 3.47,
+      "serverRssMiB": 50.42,
+      "nodes": 4603,
+      "jsEventListeners": 212
+    },
+    {
+      "second": 21,
+      "browserHeapMiB": 3.22,
+      "serverRssMiB": 46.81,
+      "nodes": 3349,
+      "jsEventListeners": 188
+    }
+  ],
+  "memoryScope": "Samples before explicit GC. Chrome page JS heap, DOM node and listener allocations, companion RSS. Excludes video/GPU memory. Not peak allocation or a leak test.",
+  "regionsPerSecond": 7.758328080298695,
+  "serverCount": 160,
+  "storageCountVerified": true,
+  "ms": {
+    "p50": 13,
+    "p95": 33,
+    "p99": 40,
+    "max": 40
+  },
+  "displayedFps": {
+    "samples": 20,
+    "mean": 20,
+    "min": 20,
+    "max": 20
+  }
+}

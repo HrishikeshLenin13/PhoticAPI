@@ -149,3 +149,7 @@ The development run with the candidate below reduced wrong accepts from 118 to 3
 |Replay|Photic Engine|7,107 / 7,200 (98.71%)|0.9824|1,113|6 / 4,800|
 
 The holdout still has 188 dim misses, 41 accepted unseen colors and one accepted shadow. The replay retains 87 dim misses, three unseen colors and all three shadow errors. No wrong known label occurred on either set. There is no claim that all uncertainty can be detected. Four fresh seeds and new perturbations test generalization within the same simulator, not transfer to household or lab equipment.
+
+## Final timing update
+
+[Revision b896b19 on the same 12 probes](FINAL.md#timing-and-sampling-limits) yielded 11 correct decisions versus four previously. The previously published frequency error is distinct from classifier decisions. An 18 Hz alias remains at 20 fps.

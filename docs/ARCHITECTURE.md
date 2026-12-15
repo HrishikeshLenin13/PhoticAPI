@@ -158,3 +158,18 @@ flowchart LR
 ```
 
 The [static entry point](../tools/public.mjs) accepts the synthetic branch only. It embeds the reviewed artwork and evidence, excludes storage, publication and personal implementations, and binds the compiled script to its hash. The [field recorder](../src/field.ts) uses the current studio source, requires a reference before starting and stops on interruption. The [report builder](../src/trials.ts) stores derived measurements in tab memory. It does not send reports to the companion. The [interactive tutorial](../src/tutorial.ts) exercises installed interfaces on its own synthetic input, without device history or downstream effects.
+
+## Revised temporal path
+
+Local Studio uses [revision b896b19](https://github.com/HrishikeshLenin13/PhoticAPI/commit/b896b19). The public tour isolates participant code. [Sampling conditions and measured limitations](FINAL.md#timing-and-sampling-limits).
+
+```mermaid
+flowchart LR
+  A[Timestamped samples] --> B[Segment gaps and find pulse edges]
+  B --> C[Light and dark RGB medians]
+  B --> D[Log frequency basis and pulse features]
+  C --> E[Compare taught and live signatures]
+  D --> E
+  E --> F[Match or abstain]
+  F --> G[Optional transition confirmation]
+```

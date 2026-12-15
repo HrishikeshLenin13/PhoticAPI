@@ -14,7 +14,15 @@ test("agreement flags the mixed false accept without changing the primary", () =
 test("classifier phase and alias diagnostics cover every trial and preserve transition boundaries", () => {
   const { trials, transitions: t } = audit();
   assert.equal(trials.length, 12);
-  assert.equal(trials[0].label, "2 Hz");
+  for (const trial of trials) {
+    if (trial.hz === 18) {
+      // At 20 fps the generated samples alias. Do not mistake this for 18 Hz detection.
+      assert.equal(trial.estimate, 2);
+      continue;
+    }
+    assert.equal(trial.correct, true, JSON.stringify(trial));
+    if (trial.hz === 2 && trial.mode === "regular") assert.equal(trial.similarity, 1);
+  }
   assert.equal(trials[9].label, null);
   for (const trial of trials) assert.ok(trial.similarity === null || Number.isFinite(trial.similarity));
   assert.deepEqual(t.clean, [{ previous: "A", current: "B", at: 500 }]);
